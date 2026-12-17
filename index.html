@@ -709,12 +709,16 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
 #track .returns-question > :not(h3) {opacity:var(--lesson-opacity,1)}
 #track .returns-question[data-waiting="true"] > :not(h3) {visibility:hidden}
 @media(max-width:799px) {
-  .card-grid:has(.returns-question:not([hidden])) .track,
-  #track .returns-question:not([hidden]) {display:contents}
-  .returns-question h3 {grid-row:1}
-  .returns-question .lesson-copy {grid-row:3}
-  .returns-question .answer-box {grid-row:4}
-  .card-grid:has(.returns-question:not([hidden])) .nav {grid-row:5}
+  /* Let the chart move down as the space above it opens. */
+  #card-one:has(:is(.returns-question,#result):not([hidden])) {overflow-anchor:none}
+  #track .returns-question[data-intro] > :not(h3),
+  #card-one[data-target-intro] #target-edit,
+  #card-one[data-target-intro] #result > :not(h3) {display:none}
+  #card-one[data-opening] :is(#target-edit,#track) {
+    overflow:clip; min-height:0; pointer-events:none;
+  }
+  #card-one[data-opening] :is(#result,.returns-question) {flex-shrink:0}
+  #track .returns-question:not([data-intro]) > :not(h3) {opacity:1;visibility:visible}
 }
 #target-edit {border-block:1px solid var(--line);padding:8px 0 3px;margin-top:2px}
 .assumptions {display:grid;grid-template-columns:1.3fr 1.45fr 1fr 1.2fr 1fr .85fr;gap:12px}
@@ -1333,7 +1337,102 @@ function formatMoneyInput(i) {
   };
   i.setSelectionRange(cursorPosition(startDigits), cursorPosition(endDigits));
 }
+// On phones, keep the existing picture until the last numeric field loses focus
+// and the keyboard has finished resizing the visible viewport.
+const phoneViewport = globalThis.visualViewport;
+const phoneLayout = () => innerWidth < 800 ||
+  (innerWidth <= 1000 && matchMedia('(pointer: coarse)').matches);
+let phoneField = null, pendingPlot = false, plotTimer = 0;
+let fullHeight = phoneViewport?.height || innerHeight, keyboardOpen = false;
+function cancelPlotWait() {
+  clearTimeout(plotTimer);
+  pendingPlot = false;
+}
+function watchNumber(field) {
+  field.setAttribute('enterkeyhint','done');
+  field.addEventListener('focus', () => {
+    if (!phoneLayout() && !pendingPlot) return;
+    clearTimeout(plotTimer);
+    phoneField = field;
+    if (yrsRaf || wrkRaf) finishMotion();
+  });
+}
+function holdPlot() {
+  if (!phoneField && !phoneLayout()) return false;
+  clearTimeout(plotTimer);
+  pendingPlot = true;
+  return true;
+}
+function numberDone(field) {
+  if (phoneField === field) phoneField = null;
+  if (pendingPlot) waitForKeyboard();
+  else refresh();
+}
+function waitForKeyboard() {
+  clearTimeout(plotTimer);
+  if (phoneField || !pendingPlot) return;
+  plotTimer = setTimeout(() => {
+    if (!pendingPlot || phoneField) return;
+    const box = $('viz-spend').getBoundingClientRect();
+    const top = phoneViewport?.offsetTop || 0;
+    if (phoneLayout() && (box.top < top || box.bottom > top + (phoneViewport?.height || innerHeight))) {
+      $('viz-spend').scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
+      if (!reduce) {
+        // Start after the scroll settles, including longer jumps from the editor.
+        let last = box.top, stable = 0, checks = 0;
+        const settle = () => {
+          if (!pendingPlot || phoneField) return;
+          const now = $('viz-spend').getBoundingClientRect().top;
+          stable = Math.abs(now-last)<1 ? stable+1 : 0;
+          last = now;
+          if (stable >= 2 || ++checks >= 18) playEditedPlot();
+          else plotTimer = setTimeout(settle,50);
+        };
+        plotTimer = setTimeout(settle,50);
+        return;
+      }
+    }
+    playEditedPlot();
+  }, 300);
+}
+function playEditedPlot() {
+  pendingPlot = false;
+  if (!reduce && idx === 0 && S.spendSet) {
+    // A repeated spending edit has the same bar height. Restart its fill.
+    $('stack').classList.add('instant');
+    cols[0].classList.remove('on');
+    void cols[0].offsetWidth;
+    $('stack').classList.remove('instant');
+  }
+  refresh();
+  if (idx===3 && canReplay(idx)) {
+    // The income split was already explained on entry. Keep both inputs
+    // visible and replay only the effect of the edited rates.
+    stopMotion();
+    motionControl(true);
+    yrsGrowIn(true);
+  } else if (canReplay(idx)) showYears(idx,true);
+  else if (!reduce && idx === CHANGE) {
+    $('yrs').animate?.([{opacity:.55},{opacity:1}], {duration:350});
+  }
+}
+phoneViewport?.addEventListener('resize', () => {
+  const h = phoneViewport.height;
+  if (phoneField && phoneViewport.scale === 1) {
+    if (fullHeight - h > 120) keyboardOpen = true;
+    // Some Android keyboards dismiss without firing blur.
+    else if (keyboardOpen && h >= fullHeight - 60) {
+      keyboardOpen = false;
+      phoneField.blur();
+    }
+  } else if (!phoneField) {
+    keyboardOpen = false;
+    fullHeight = h;
+  }
+  if (pendingPlot) waitForKeyboard();
+});
 inputs.forEach(i => {
+  watchNumber(i);
   i.addEventListener('input', () => {
     clearTimeout(chartTimer);
     i.setCustomValidity('');
@@ -1344,7 +1443,7 @@ inputs.forEach(i => {
     if (idx===CHANGE && i.dataset.bind==='monthly' && !Number(raw)) return;
     if (i.dataset.bind === 'monthly' && idx === 0 && !Number(raw)) {
       S.spendSet = false; $('next').disabled = true;
-      updateText(model()); drawSpend(); return;
+      updateText(model()); if (!holdPlot()) drawSpend(); return;
     }
     const blankZero = i.dataset.bind === 'other' || i.dataset.bind === 'saved';
     if ((raw === '' || raw === '.') && !blankZero) return;
@@ -1367,13 +1466,14 @@ inputs.forEach(i => {
     const m = model();
     updateText(m);
     syncScen(m);
+    if (holdPlot()) return;
     const bind = i.dataset.bind;
     chartTimer = setTimeout(() => { refresh(); if (bind === 'age' || bind === 'retire' || bind === 'end') flashAges(); }, 450);
   });
   i.addEventListener('focus', () => {
     if (i.dataset.bind === 'saved' && !S.saved) { i.value = ''; sizeInput(i); }
   });
-  i.addEventListener('blur', () => { i.setCustomValidity(''); syncInputs(); refresh(); });
+  i.addEventListener('blur', () => { i.setCustomValidity(''); syncInputs(); numberDone(i); });
   i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) i.blur(); });
 });
 
@@ -1405,7 +1505,7 @@ kindChips.forEach(c => c.addEventListener('click', () => {
   const firstContribution = idx === 8 && model().emp === 0;
   S[c.dataset.kind] = !S[c.dataset.kind];
   syncChips(); refresh();
-  if (firstContribution && canReplay(8)) showYears(8, true);
+  if (!pendingPlot && firstContribution && canReplay(8)) showYears(8, true);
 }));
 presetChips.forEach(c => c.addEventListener('click', () => {
   if(wrkRaf)finishMotion();
@@ -1874,6 +1974,7 @@ const toStage = () => $('card').scrollIntoView({ behavior: smooth, block: 'start
 
 function refresh() {
   clearTimeout(chartTimer);
+  if (pendingPlot) return;
   if (idx >= 2 && !yrsRaf && !wrkRaf) {
     const showPlot = S.spendSet && S.monthly > 0;
     const plotVisible = !$('yrs').hasAttribute('hidden');
@@ -2353,10 +2454,53 @@ function targetPending(value) {
   cardOne.style.setProperty('--detail-opacity', value ? 0 : 1);
   if (value) $('yrs').setAttribute('aria-label', 'Calculating your starting balance at retirement.');
 }
-function tgtFinal() { targetPending(false); tgtDraw(tgtGeom()); }
-function tgtAnimate() {
+let mobileExpansion = [];
+function resetMobileLayout() {
+  delete cardOne.dataset.targetIntro;
+  delete cardOne.dataset.opening;
+  for (const animation of mobileExpansion) animation.cancel();
+  mobileExpansion = [];
+}
+function expandMobileLayout() {
+  const target = !!cardOne.dataset.targetIntro;
+  if (!target && !slides[3].dataset.intro) return;
+  const headingHeight = track.getBoundingClientRect().height;
+  delete slides[3].dataset.intro;
+  delete cardOne.dataset.targetIntro;
+  if (reduce || innerWidth >= 800 || !track.animate) return;
+  const fullHeight = track.getBoundingClientRect().height;
+  if (fullHeight <= headingHeight) return;
+  cardOne.dataset.opening = 'true';
+  // Hold the completed chart briefly, then reveal the content at reading speed.
+  const timing = {delay:350, fill:'backwards', duration:1500, easing:'cubic-bezier(.37,0,.63,1)'};
+  const opening = track.animate([
+    {height:headingHeight+'px'}, {height:fullHeight+'px'}
+  ], timing);
+  mobileExpansion = [opening];
+  if (target) {
+    const editor = $('target-edit');
+    const editorHeight = editor.getBoundingClientRect().height;
+    mobileExpansion.push(editor.animate([
+      {height:'0px',paddingBlock:'0px',borderBlockWidth:'0px',opacity:0},
+      {height:editorHeight+'px',opacity:1}
+    ], timing));
+  }
+  opening.onfinish = () => {
+    if (mobileExpansion[0] === opening) resetMobileLayout();
+  };
+}
+function tgtFinal() {
+  targetPending(false);
+  tgtDraw(tgtGeom());
+  expandMobileLayout();
+}
+function tgtAnimate(replay=false) {
   const t = tgtGeom(), t0 = performance.now();
   if (!t.m.W) { yrsFinal(); return; }
+  if (!replay && innerWidth < 800 && !reduce) {
+    cardOne.dataset.targetIntro = 'true';
+    cardOne.scrollIntoView({block:'start',behavior:'instant'});
+  }
   targetPending(true);
   const SQ = 1150, P0 = 1050, pileEnd = 3680, answerAt = 4500;
   const STAG = Math.min(105, 1510 / Math.max(1, t.n - 1));
@@ -2384,6 +2528,7 @@ function tgtAnimate() {
   frame(t0);
 }
 function yrsFinal() {
+  if (idx === 3) expandMobileLayout();
   showReturnLesson();
   cancelAnimationFrame(yrsRaf); yrsRaf = 0;
   if (idx === REVEAL) tgtFinal(); else yrsDraw(yrsGeom());
@@ -2421,14 +2566,15 @@ function showReturnLesson(opacity=1) {
   question.dataset.waiting = String(opacity === 0);
   question.style.setProperty('--lesson-opacity', opacity);
 }
-function yrsGrowIn() {
+function yrsGrowIn(edit=false) {
   const t0 = performance.now(), m = model(), f = yrsFrac();
   const readAt=f ? 5900 : 2100, growAt=readAt+1800;
+  const startAt=edit ? growAt : 0;
   const canGrow=m.W>0 && m.rr!==0 && m.N>1;
   const ease=t=>{const x=clamp01(t);return x*x*(3-2*x)};
   cancelAnimationFrame(yrsRaf);
   const frame=now=>{
-    const t=Math.max(0,now-t0), hold=f>0 && t<1100;
+    const t=startAt+Math.max(0,now-t0), hold=f>0 && t<1100;
     const move=f ? ease((t-1450)/2800) : 1;
     const layout=f ? ease((t-2450)/1800) : ease(t/1250);
     showReturnLesson(ease((t-readAt)/650));
@@ -2831,6 +2977,8 @@ function motionControl(playing) {
   $('motion-text').textContent = playing ? 'Skip animation' : 'Replay animation';
 }
 function stopMotion() {
+  resetMobileLayout();
+  delete slides[3].dataset.intro;
   showReturnLesson();
   cancelAnimationFrame(yrsRaf); cancelAnimationFrame(wrkRaf); cancelAnimationFrame(flashRaf);
   yrsRaf = wrkRaf = flashRaf = 0;
@@ -2854,7 +3002,8 @@ function showYears(i, replay = false) {
     $('stack').style.visibility = '';
     return;
   }
-  const forward = replay || i === vizPrev + 1;
+  const forward = replay || i === vizPrev + 1 ||
+    (innerWidth < 800 && i === REVEAL && vizPrev < REVEAL);
   const animate = !reduce && forward && canReplay(i);
   motionControl(animate);
   $('stack').style.visibility = 'hidden';
@@ -2871,11 +3020,15 @@ function showYears(i, replay = false) {
   }
   wrkLv = null;
   if (animate && i === 2) yrsFromStack();
-  else if (animate && i === 3) yrsGrowIn();
-  else if (animate && i === REVEAL) tgtAnimate();
+  else if (animate && i === 3) {
+    if (!replay) slides[3].dataset.intro = 'true';
+    yrsGrowIn();
+  }
+  else if (animate && i === REVEAL) tgtAnimate(replay);
   else yrsFinal();
 }
 $('motion-control').addEventListener('click', () => {
+  if (pendingPlot) { cancelPlotWait(); refresh(); }
   if (yrsRaf || wrkRaf) finishMotion();
   else if (canReplay(idx)) showYears(idx, true);
 });
@@ -2938,8 +3091,10 @@ function applyEditor(values){
   const before=model().T;
   for(const [k,v] of Object.entries(values)){ S[k]=v;scenEdited(k,v); }
   S.spendSet=true;
-  syncInputs();fillEditor();editStatus();refresh();
-  if(!reduce && model().T!==before){
+  syncInputs();fillEditor();editStatus();
+  if (pendingPlot) updateText(model());
+  refresh();
+  if(!pendingPlot && !reduce && model().T!==before){
     for(const node of [document.querySelector('.target-amount'),$('yrs')]){
       node.animate?.([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
     }
@@ -2947,6 +3102,7 @@ function applyEditor(values){
 }
 for(const key of editKeys){
   const field=$('adjust-'+key), cash=key==='monthly'||key==='other', rate=key==='inflation'||key==='retReturn';
+  watchNumber(field);
   field.addEventListener('focus',()=>field.select());
   field.addEventListener('input',()=>{
     clearTimeout(chartTimer);
@@ -2959,15 +3115,19 @@ for(const key of editKeys){
     if(key==='retire' && (v<=S.age||v>=model().end))return editStatus('Retirement must be after your current age and before savings end.');
     if(key==='end' && v<=model().retire)return editStatus('Choose an age after retirement.');
     editStatus();
+    if(phoneField || phoneLayout())return;
     chartTimer=setTimeout(()=>{if(idx===REVEAL)applyEditor({[key]:v});},350);
   });
   field.addEventListener('blur',()=>{
     clearTimeout(chartTimer);
     if(idx!==REVEAL)return;
     const raw=field.value.replace(/,/g,'').trim();
-    if(editHint.classList.contains('error')) {fillEditor();editStatus();return;}
-    if(Number(raw)!==S[key]) applyEditor({[key]:Number(raw)});
-    else fillEditor();
+    if(editHint.classList.contains('error')) {fillEditor();editStatus();}
+    else if(Number(raw)!==S[key]) {
+      holdPlot();
+      applyEditor({[key]:Number(raw)});
+    } else fillEditor();
+    if (phoneField===field || pendingPlot) numberDone(field);
   });
   field.addEventListener('keydown',e=>{
     if(e.key==='Escape'){clearTimeout(chartTimer);fillEditor();editStatus();field.blur();}
@@ -2977,6 +3137,7 @@ for(const key of editKeys){
 $('restore-values').addEventListener('click',()=>{if(originalAnswers)applyEditor(originalAnswers)});
 function setIndex(i) {
   if (i === idx) return;
+  cancelPlotWait();phoneField=null;keyboardOpen=false;
   if(i===CHANGE) planBaseline={...S};
   const previousIndex = idx;
   if(previousIndex===CHANGE && i!==CHANGE){
@@ -3044,6 +3205,7 @@ track.addEventListener('keydown', e => {
 
 sizeCharts();
 addEventListener('resize', () => {
+  if (innerWidth >= 800 && (mobileExpansion.length || cardOne.dataset.targetIntro)) resetMobileLayout();
   sizeCharts();
   if (!document.activeElement?.matches('[data-bind]')) {
     if (yrsRaf || wrkRaf) finishMotion();
@@ -3053,6 +3215,7 @@ addEventListener('resize', () => {
 // Text wrapping, help panels and font loading can resize the plot without a window resize.
 if (typeof ResizeObserver !== 'undefined') {
   const chartObserver = new ResizeObserver(() => {
+    if (pendingPlot) return;
     if (idx >= 2 && !$('yrs').hasAttribute('hidden') && !yrsRaf && !wrkRaf) {
       if (idx >= 5) wrkFinal(); else yrsFinal();
     }
