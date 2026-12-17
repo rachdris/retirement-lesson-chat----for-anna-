@@ -1,0 +1,2826 @@
+<!doctype html>
+<html lang="en" data-kit="b">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How much do I need to retire? | Pinecone by Stanford</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0c3441;
+    --accent: #37798A; /* New Sky, darkened for text (4.9:1 on white) */
+    --sky: #5C9DAE;    /* New Sky, for fills and rules only */
+    --cardinal: #8C1515; --fog: #DAD7CB;
+    --chart-sky: var(--sky); --gold: #c9a35b; --returns: #F5E6C3; --returns-edge: #947029; --axis: #C9D1D4;
+    --savings: #37798a;
+    --other-income: #91aa8d;
+    --mist: #eef2f1;
+    --paper: #ffffff;
+    --muted: color-mix(in srgb, var(--ink) 68%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 14%, var(--paper));
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Source Sans 3", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); font-weight: 600; }
+
+  .hero { display: flex; flex-direction: column; justify-content: center; padding: 7vh 24px 1vh; max-width: 1240px; margin: 0 auto; }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; }
+  .hero-text h1, .hero-text .lede { max-width: 820px; }
+  .hero-row { display: flex; align-items: center; gap: 40px; margin-top: 12px; }
+  .hero-row .two-steps { flex: none; width: 42%; max-width: 460px; }
+  .hero-row .hero-fig { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .intro { max-width: 1240px; margin: 0 auto; padding: 0 24px 6vh; overflow: hidden; }
+  .intro-copy h2 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; margin: 0 0 4px; text-wrap: balance; }
+  .hero-grid { display: flex; align-items: center; gap: 40px; }
+  .intro-copy { flex: none; width: 42%; max-width: 460px; }
+  .hero-fig { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; will-change: transform, opacity; }
+  .hero-fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(38px, 6.4vw, 76px); line-height: 1.04; margin: 0; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); margin: 0; max-width: 620px; text-wrap: pretty; }
+  .intro-copy { display: flex; flex-direction: column; gap: 12px; font-size: 18px; }
+  .intro-copy p { margin: 0; text-wrap: pretty; }
+  .two-steps { display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+  .two-steps h2 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; margin: 8px 0 0; text-wrap: balance; }
+  .two-steps p { margin: 0; color: var(--muted); text-wrap: pretty; }
+  .guess-step { gap: 10px; padding-top: 8px; }
+  .guess-step h2 { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--muted); margin: 0; }
+  .guess-step > p { font-size: 15px; color: var(--muted); }
+  .guess-step .fill { background: var(--mist); border: 0; padding: 12px 14px; }
+  .guess-step .sentence { font-size: 16px; color: var(--muted); }
+  .guess-step .cta { font-size: 14px; padding: 8px 16px; background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .guess-step .cta:hover { background: var(--mist); color: var(--ink); }
+  .prompt { display: flex; align-items: center; gap: 10px; margin-top: 12px !important; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 600; }
+  .prompt span { width: 28px; height: 28px; flex: none; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  .cue { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .cue span { width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+
+  .scrolly { display: flex; flex-direction: row; align-items: flex-start; max-width: 1240px; margin: 0 auto; }
+  .steps { width: 35%; max-width: 410px; flex: none; display: flex; flex-direction: column; padding: 0 20px 0 24px; }
+  .stage { flex: 1; min-width: 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 8vh 20px 24px 8px; }
+  .stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .stage-head { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; transition: opacity .25s ease; }
+  .stage-head.swap { opacity: 0; }
+  .stage-head h2 { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; margin: 0; text-wrap: balance; }
+  @media (min-width: 600px) {
+    .stage-head { padding-left: 0; }
+    .stage-head[data-part="1"] { margin-left: calc(var(--px, 300) * 1px + 8px); }
+    .stage-head[data-part="2"] { width: calc(var(--px, 300) * 1px - 8px); align-items: flex-end; text-align: right; }
+  }
+  .chart-note { text-align: center; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+  .chart-note span { display: block; color: var(--muted); font-weight: 600; }
+  .over-note { margin: 0 0 4px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--sky) 14%, var(--paper)); color: var(--ink); font-size: 15px; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
+  .over-note span { display: block; font-weight: 500; color: var(--muted); font-size: 14px; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13px; font-weight: 600; color: var(--muted); transition: opacity .3s; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .step { display: flex; flex-direction: column; gap: 36px; min-height: 100vh; padding: 14vh 0 16vh; opacity: .4; transition: opacity .35s ease; }
+  .step.active, .step:focus-within { opacity: 1; }
+  .q { display: flex; flex-direction: column; gap: 12px; }
+  .gate { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .result { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 18vh; }
+  .result:focus { outline: none; }
+  .cta { font: 700 16px var(--sans); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: background .2s; }
+  .cta:hover { background: var(--accent); }
+  .cta:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cta[disabled] { background: var(--accent); cursor: default; }
+  .link { font: 600 15px var(--sans); color: var(--muted); background: none; border: 0; padding: 8px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .guess-line { font-size: 17px; }
+  .slide h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--muted); margin: 0; text-wrap: balance; }
+  .slide h3:has(+ .fill, + .summary) { font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 700; color: var(--ink); padding-top: 16px; border-top: 1px solid var(--line); }
+  .slide h3 + .fill { background: transparent; border-radius: 0; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+  .slide .h-serif { font-family: var(--serif); font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--ink); padding-top: 0; border: 0; }
+  .slide p, .slide li { margin: 0; text-wrap: pretty; }
+  .slide ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .lead { color: var(--muted); }
+
+  .fill { background: var(--mist); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .sentence { font-family: var(--serif); font-size: 19px; line-height: 1.7; font-weight: 400; margin: 0; }
+  /* Fields always show as a white box with an underline, so they read as editable before anything is typed */
+  .field { display: inline-flex; align-items: baseline; gap: 1px; border-bottom: 2px solid var(--sky); color: var(--accent); font-weight: 600; padding: 0 4px; background: var(--paper); border-radius: 4px 4px 0 0; cursor: text; }
+  .field input { font: inherit; color: inherit; background: transparent; border: 0; outline: 0; padding: 0; text-align: center; }
+  .field:focus-within { border-bottom-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sky) 30%, transparent); }
+  .change-row .field { background: var(--mist); }
+  .w-money { width: 5.2ch; } .w-age { width: 2.4ch; } .w-pct { width: 2.6ch; }
+  .out { font-size: 15px; color: var(--muted); }
+  .out b { color: var(--ink); }
+  .big { font-family: var(--serif); font-size: 36px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+  .k-gold { background: color-mix(in srgb, var(--gold) 32%, var(--paper)); padding: 0 4px; border-radius: 4px; font-weight: 700; color: var(--ink); }
+  .k-ink { background: var(--ink); color: var(--paper); padding: 0 5px; border-radius: 4px; font-weight: 700; }
+
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .note { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .note p:not(.kicker) { color: var(--ink); }
+  .more { border-top: 1px solid var(--line); padding-top: 10px; }
+  .more summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--accent); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s ease; }
+  .more[open] summary::before { transform: rotate(45deg); }
+  .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .more-body { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; font-size: 16px; color: var(--muted); }
+  .more-body b { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 600 15px var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip[data-kind] { display: inline-flex; align-items: center; gap: 8px; }
+  .chip[data-kind]::before { content: ""; width: 14px; height: 14px; flex: none; border: 1.5px solid currentColor; border-radius: 3px; display: grid; place-items: center; font-size: 11px; line-height: 1; }
+  .chip[data-kind][aria-pressed="true"]::before { content: "\2713"; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .group-label { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .hint { font-size: 14px; color: var(--muted); margin-top: -6px !important; }
+  [hidden] { display: none !important; }
+
+  .summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  #plan .summary + .info-note { margin: -2px 0 10px; }
+  .summary div { flex: 1 1 150px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .summary small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .summary strong { font-family: var(--serif); font-size: 24px; line-height: 1.1; }
+  .summary div > span { font-size: 14px; color: var(--muted); }
+  .summary div > span b { color: var(--ink); }
+  .goal .kicker { color: var(--accent); }
+  .next { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+  .next small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .next span { font-family: var(--serif); font-size: 19px; color: var(--accent); }
+  .next { border-left: 3px solid var(--sky); }
+
+  .eq { font-family: var(--serif); font-size: 18px; color: var(--ink); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 !important; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.3; }
+  .frac > span + span { border-top: 1.5px solid var(--ink); width: 100%; text-align: center; }
+  .eq sup { font-size: .7em; }
+  .defs { margin: 0; padding-left: 18px !important; display: flex; flex-direction: column; gap: 6px; }
+ .eq-box { background: var(--mist); border: 1px solid var(--line); border-radius: 10px; padding: 20px 16px; display: flex; justify-content: safe center; max-width: 100%; overflow-x: auto; }
+ .eq-box .eq { justify-content: center; flex-wrap: nowrap; white-space: nowrap; font-variant-numeric: tabular-nums; }
+ .eq .paren { font-size: 2.2em; font-weight: 300; line-height: 1; }
+ .math-sub { color: var(--ink); font-weight: 700; }
+ .math-steps { margin: 0; padding-left: 22px; width: 100%; max-width: none; display: flex; flex-direction: column; gap: 8px; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+  .filled { font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .chips-row .hint { margin: 0 !important; }
+  .setups summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--accent); }
+  .setups summary::-webkit-details-marker { display: none; }
+  .setups summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s ease; }
+  .setups[open] summary::before { transform: rotate(45deg); }
+  .setups summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .setups[open] > .presets { margin-top: 10px; }
+  .setups > .link { padding-left: 0; }
+  .presets small { font-size: 14px; color: var(--muted); margin-right: 2px; }
+  .chip.sm { font-size: 14px; padding: 4px 12px; }
+  .scen { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-left: 3px solid var(--sky); border-radius: 12px; padding: 14px 16px; background: var(--paper); }
+  .scen .chip:disabled { opacity: .4; cursor: default; }
+  .scen-out { font-size: 16px; min-height: 1.5em; }
+  .scen-out b { color: var(--ink); }
+
+  /* Site chrome from the Pinecone Figma: Stanford bar, header, breadcrumb, footer */
+  .site-w { max-width: 1240px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .sbar { background: var(--cardinal); color: #fff; font-size: 13px; font-weight: 600; }
+  .sbar .site-w { padding-block: 6px; }
+  .site-head { border-bottom: 1px solid var(--fog); background: var(--paper); }
+  .site-head .site-w { display: flex; align-items: center; gap: 40px; min-height: 72px; padding-block: 10px; }
+  .site-logo { display: flex; align-items: center; gap: 8px; color: var(--cardinal); text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: .04em; }
+  .site-nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
+  .site-nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .site-search { margin-left: auto; display: flex; align-items: center; gap: 8px; border: 1px solid var(--fog); border-radius: 8px; padding: 0 12px; min-height: 40px; width: 220px; color: var(--muted); }
+  .site-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 16px var(--sans); color: var(--ink); }
+  .site-search:focus-within { border-color: var(--sky); }
+  .crumbs { font-size: 14px; color: var(--muted); padding-block: 16px 0; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--line); }
+  .crumbs a { color: var(--muted); font-weight: 600; text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+  .site-foot { background: var(--ink); color: #fff; margin-top: 4vh; }
+  .site-foot .site-w { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  .site-foot b { display: block; font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+  .site-foot span { font-size: 14px; color: var(--fog); }
+  .site-foot nav { display: flex; gap: 22px; font-size: 15px; }
+  .site-foot a { color: #fff; }
+  @media (max-width: 799px) { .site-nav { display: none; } .site-head .site-w { gap: 16px; } .site-search { width: auto; flex: 0 1 180px; } }
+  @media (max-width: 599px) { .site-w { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); } }
+
+  @media (max-width: 599px) {
+    .hero { padding: 5vh 20px 3vh; }
+    .intro { padding: 2vh 20px 8vh; }
+    .hero-grid { flex-direction: column; align-items: stretch; gap: 24px; }
+    .intro-copy { width: 100%; max-width: none; }
+  .hero-row { flex-direction: column; align-items: stretch; gap: 24px; }
+  .hero-row .two-steps { width: 100%; max-width: none; }
+    .intro-copy { font-size: 17px; }
+    .sentence { font-size: 19px; }
+    .scrolly { flex-direction: column-reverse; }
+    .stage { position: sticky; top: 0; height: auto; width: 100%; z-index: 2; background: var(--paper); padding: 10px 8px 6px; border-bottom: 1px solid var(--line); gap: 4px; }
+    .stage-head h2 { font-size: 20px; }
+    .steps { width: 100%; max-width: none; padding: 0 20px; }
+    .step { min-height: 60vh; padding-top: 4vh; }
+    .step:first-child { padding-top: 6vh; }
+  }
+
+  .cards { max-width: 1240px; margin: 0 auto 8vh; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: var(--paper); scroll-margin-top: 12px; }
+  .card-head { display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+  .card-head > div { margin-right: auto; }
+  .card-head h2 { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; margin: 2px 0 0; text-wrap: balance; }
+  .card-sum { font-family: var(--serif); font-weight: 700; color: var(--accent); }
+  .card[data-state="open"] .card-link { display: none; }
+  .card[data-state="done"] .card-head, .card[data-state="idle"] .card-head { border-bottom: 0; }
+  .card[data-state="done"] .card-grid, .card[data-state="idle"] .card-grid { display: none; }
+  .card .stage-head { display: none; }
+  .out:empty { display: none; }
+  .term { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .term[aria-expanded="true"] { font-weight: 700; }
+  .term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (min-width: 800px) {
+    .intro-copy.guess-step { width: 100%; max-width: none; display: grid; grid-template-columns: 1fr minmax(340px, 460px); align-items: center; column-gap: 40px; }
+    .guess-step .guess-text { grid-column: 1; grid-row: 1; }
+    .guess-step .fill { grid-column: 2; grid-row: 1; }
+  }
+  .card-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .card .stage { position: static; height: auto; margin: 0; justify-content: center; padding: 24px 20px 20px 0; border-right: 1px solid var(--line); border-bottom: 0; background: var(--paper); gap: 10px; }
+  .stage-head[data-part] { margin-left: 0; width: auto; align-items: flex-start; text-align: left; padding-left: 0; }
+  .pane { display: flex; flex-direction: column; min-width: 0; background: color-mix(in srgb, var(--mist) 35%, var(--paper)); }
+  .progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 2px; }
+  .dots { display: flex; gap: 6px; }
+  .dots[hidden] { display: none; }
+  .dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; transition: background .2s, transform .2s; }
+  .dot[aria-current="true"] { background: var(--ink); transform: scale(1.25); }
+  .dot.done { background: color-mix(in srgb, var(--ink) 35%, var(--paper)); }
+  .dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .track { flex: none; min-width: 0; }
+  .slide { min-width: 0; padding: 8px 20px 10px; margin: 0; }
+  .slide[hidden] { display: none; }
+  .slide h3:has(+ .fill, + .summary) { border-top: 0; padding-top: 0; }
+  .slide .fill { background: var(--paper); border: 1px solid var(--line); }
+  #track > .q > .fill:not(.goal) { background: transparent; border: 0; border-radius: 0; padding: 0; }
+  #track > .q > .fill:not(.goal) > * { flex-shrink: 0; }
+  #track > .q > .fill .sentence:has(input) { background: var(--mist); color: var(--ink); border-radius: 10px; padding: 12px 14px; }
+  .guess-step .sentence::before, #track > .q > .fill .sentence:has(input)::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  @media (min-width: 800px) {
+    .q > .fill > details.more { border: 0; padding: 0; }
+    .q > .fill > details.more > summary { display: none; }
+    .q > .fill > details.more > .more-body { padding: 0; }
+  }
+  .dot:disabled { opacity: .35; cursor: not-allowed; }
+  .card-link:disabled { opacity: .55; cursor: not-allowed; text-decoration: none; }
+  .slide h3 + .fill { padding: 10px 12px; border-radius: 12px; border-bottom: 1px solid var(--line); }
+  .nav { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px 12px; border-top: 1px solid var(--line); background: var(--paper); }
+  .nav .link[disabled], .nav .cta[disabled] { visibility: hidden; }
+  #go-two { display: none; }
+  .change-grid { display: grid; gap: 14px; }
+  .change-col { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 12px 14px; }
+  .change-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; }
+  .change-row .field { font-size: 16px; }
+  .change-col .chips { gap: 6px; }
+  @media (min-width: 640px) { .change-grid { grid-template-columns: 1fr 1fr; } }
+  .swipe { display: none; margin: 0; width: 100%; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+  @media (pointer: coarse) { .nav .link, .nav .cta { min-height: 44px; } }
+  @media (max-width: 799px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .card .stage { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 28px 12px 0; }
+    .progress, .nav { padding-left: 14px; padding-right: 14px; }
+    .slide { padding: 6px 14px 8px; }
+  }
+  @media (max-width: 599px) {
+    .cards { padding: 0 20px; }
+    .card-head { padding: 14px 16px; flex-wrap: wrap; gap: 6px 12px; }
+    body { font-size: 18px; }
+    .lede { font-size: 19px; }
+    .intro-copy, .guess-step .sentence { font-size: 18px; }
+    .guess-step h2, .guess-step > p { font-size: 17px; }
+    .slide h3 { font-size: 16px; }
+    .out, .more-body, .scen-out, .change-row { font-size: 17px; }
+    .more summary, .chip, .link, .cta, .guess-step .cta { font-size: 16px; }
+    .hint, .summary div > span, .swipe { font-size: 15px; }
+    .sentence { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cue span { animation: none; } .step, .stage-head { transition: none; } }
+  /* Guess card: one panel instead of a loose line plus a grey box */
+  .intro .guess-step { background: color-mix(in srgb, var(--mist) 55%, var(--paper)); border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px; gap: 18px; }
+  .guess-step .guess-text { display: flex; flex-direction: column; gap: 6px; }
+  .guess-step .guess-text .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .guess-step .opt { font-size: 11px; letter-spacing: .06em; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--paper); }
+  .guess-step .guess-text h2 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; color: var(--ink); line-height: 1.2; margin: 0; }
+  .guess-step .guess-text p:not(.eyebrow) { font-size: 16px; color: var(--muted); }
+  .guess-step .fill { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .guess-step .fill .sentence { font-size: 20px; color: var(--ink); }
+  .guess-step .fill .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .guess-step .cta { background: var(--ink); color: var(--paper); border: 0; font-size: 15px; padding: 10px 18px; }
+  .guess-step .cta:hover { background: color-mix(in srgb, var(--ink) 85%, var(--paper)); color: var(--paper); }
+  .guess-step .cta:disabled { background: var(--mist); color: var(--muted); }
+  @media (min-width: 800px) { .intro .guess-step { padding: 32px 36px; column-gap: 56px; } }
+  /* Target slide: fill the card so the math accordion sits at the bottom */
+  .track { flex: 1 1 auto; display: flex; flex-direction: column; }
+  #result.slide { flex: 1 1 auto; }
+  #result > details.more { margin-top: auto; }
+  #result .big { font-size: 48px; margin-bottom: 6px; }
+  @media (max-width: 599px) { #result .big { font-size: 42px; } }
+  #plan .goal-month { margin: -4px 0 0; font-size: 17px; color: var(--ink); }
+  .info { display: inline-flex; vertical-align: -3px; margin-left: 2px; padding: 2px; border: 0; background: none; color: var(--accent); cursor: pointer; border-radius: 50%; }
+  .info:hover, .info[aria-expanded="true"] { color: var(--ink); }
+  .info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (pointer: coarse) { .info { padding: 8px; margin: -8px -6px -8px -4px; } }
+  .info-note { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--mist); font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .info-note[hidden] { display: none; }
+  .next-page { margin-top: 8px; }
+  .switch { position: relative; flex: none; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 25%, var(--paper)); cursor: pointer; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); box-shadow: 0 1px 2px rgba(12,52,65,.3); transition: transform .2s; }
+  .switch[aria-pressed="true"] { background: var(--ink); }
+  .switch[aria-pressed="true"]::after { transform: translateX(16px); }
+  .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #change .scen { margin-top: 4px; }
+  .scen .chip[aria-pressed="true"]::before { content: "\2713  "; }
+  @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+  .legend i.lg-dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dotted var(--ink); opacity: .6; vertical-align: 3px; }
+  /* Compact guess bar */
+  .intro .guess-step { padding: 14px 18px; gap: 10px; border-radius: 12px; }
+  .guess-step .guess-text { gap: 2px; }
+  .guess-step .guess-text .eyebrow { font-size: 11px; gap: 8px; }
+  .guess-step .opt { font-size: 10px; padding: 1px 6px; }
+  .guess-step .guess-text h2 { font-size: 18px; line-height: 1.3; }
+  .guess-step .guess-text p:not(.eyebrow) { font-size: 14px; }
+  .guess-step .fill { background: transparent; border: 0; padding: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .guess-step .fill .sentence { font-size: 17px; }
+  .guess-step .fill .row { gap: 6px 14px; }
+  .guess-step .cta { font-size: 14px; padding: 7px 14px; }
+  @media (min-width: 800px) {
+    .intro .guess-step { padding: 16px 24px; column-gap: 32px; grid-template-columns: 1fr auto; }
+  }
+  .hero { padding-bottom: 28px; }
+  /* Every section shares the site grid (1240px with 24px gutters), so edges line up with the logo and breadcrumbs */
+  .hero, .intro, .cards { max-width: 1240px; }
+  #hero { padding: 0; }
+  .hero-text h1 { max-width: 980px; }
+  .hero-text .lede { max-width: 760px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card .stage { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 28px 12px 0; }
+  @media (min-width: 800px) { .card .stage { padding: 20px 8px 14px 0; } }
+  .fill-pill { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--mist); border: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 600; }
+  .fill-pill::before { content: ""; width: 14px; height: 14px; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .card:not([data-state="open"]) .fill-pill { display: none; }
+  /* v4: chart removed, one placeholder visual per question */
+  #chart, #legend, #chart-note, #save-note { display: none !important; }
+  .viz-ph { min-height: 220px; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--mist) 45%, var(--paper)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; padding: 24px; }
+  .viz-ph p { margin: 0; max-width: 520px; text-wrap: balance; }
+  .viz-t { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--ink); }
+  .viz-d { font-size: 15px; color: var(--muted); }
+  @media (min-width: 800px) { .viz-ph { min-height: 300px; } }
+  /* v4.2: questions left, visual right; input right after the question, explanation below as help */
+  @media (min-width: 800px) {
+    .card-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    .slide p, .slide li, .more-body { max-width: 62ch; }
+    .pane { order: -1; }
+    .card .stage { border-bottom: 0; border-left: 1px solid var(--line); padding: 20px 0 20px 20px; justify-content: flex-start; }
+    .viz-ph { flex: 1; min-height: 340px; }
+  }
+  .q > .fill > details.more .more-body { color: var(--muted); font-size: 15px; }
+  /* Question card: larger type and roomier side padding */
+  .q > .fill > details.more .more-body, .q .out { font-size: 17px; }
+  @media (min-width: 800px) {
+    .card .progress { padding: 20px 32px 2px; }
+    .card .slide { padding: 8px 32px 12px; }
+    .card .nav { padding: 12px 32px 16px; }
+    .slide h3:has(+ .fill, + .summary) { font-size: 24px; }
+    .sentence { font-size: 21px; }
+  }
+  @media (min-width: 800px) {
+    .card .stage { border-left: 0; padding: 0 0 0 20px; }
+    .viz-ph { min-height: 0; height: 100%; }
+    .card .nav { background: transparent; }
+  }
+  /* Q1 visual: one bar fills with the monthly amount */
+  .viz-ph[hidden], .viz[hidden] { display: none !important; }
+  .viz { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; min-height: 300px; }
+  @media (min-width: 800px) { .viz { height: 100%; min-height: 500px; max-height: 660px; flex: none; position: sticky; top: 0; } .card .pane { min-height: 500px; } }
+  .stack { display: flex; flex-direction: column; align-items: center; width: 100%; --yh: 202px; }
+  @media (min-width: 800px) { .stack { --yh: 310px; } }
+  /* Q1: a row of 12 months, read left to right like the year bars that follow */
+  /* Q1: one bar. It fills with the monthly amount, then 11 filled copies slide out beside it while the total
+     counts up, then all 12 close up into one block: a year. Adapted from the Vercel "month tape" prototype. */
+  .tape { width: 100%; --cw: 20px; --gap: 5px; --yw: 84px; }
+  @media (min-width: 800px) { .tape { --cw: 34px; --gap: 6px; --yw: 118px; } }
+  /* Last beat: the closed-up year narrows into one year bar, the same shape question 3 builds on */
+  .tape.bar .col.one, .tape.bar .col.shown { width: calc(var(--yw) / 12); transition: width .7s cubic-bezier(.5, 0, .2, 1); }
+  .tape.bar .col + .col::before { opacity: 0; transition: opacity .4s ease; }
+  .cols { display: flex; justify-content: center; height: var(--yh); }
+  .col { position: relative; flex: none; width: var(--cw); overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--savings) 8%, var(--paper)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--savings) 28%, var(--paper)); transition: width .3s ease, margin .5s cubic-bezier(.5, 0, .2, 1), opacity .25s ease, border-radius .5s ease; }
+  .col:not(.one) { width: 0; opacity: 0; }
+  .col.shown { width: var(--cw); margin-left: var(--gap); opacity: 1; }
+  .tape.merged .col.shown { margin-left: 0; }
+  .tape.merged .col { border-radius: 0; }
+  .tape.merged .col:first-child { border-radius: 6px 0 0 6px; }
+  .tape.merged .col:last-child { border-radius: 0 6px 6px 0; }
+  .tape.bar .col:first-child { border-radius: 4px 0 0 4px; }
+  .tape.bar .col:last-child { border-radius: 0 4px 4px 0; }
+  .tape.merged .col + .col::before { content: ""; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--paper) 40%, transparent); }
+  .col-fill { position: absolute; inset: 0; background: var(--savings); transform: scaleY(0); transform-origin: bottom; transition: transform .75s cubic-bezier(.3, .7, .3, 1); }
+  .col.on .col-fill, .col:not(.one) .col-fill { transform: scaleY(1); }
+  .col-inc { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--inc, 0%); background: var(--other-income); transition: height .6s cubic-bezier(.3, .7, .3, 1); }
+  .col.one::after { content: ""; position: absolute; z-index: 3; inset: 0; border: 2px solid var(--ink); border-radius: 4px; opacity: 0; transition: opacity .3s ease; }
+  .tape.focus-one .col.one::after { opacity: 1; }
+  .brace { width: calc(12 * var(--cw)); margin: 6px auto 0; text-align: center; opacity: 0; transition: opacity .4s ease .2s, width .7s cubic-bezier(.5, 0, .2, 1); }
+  .tape.bar .brace { width: var(--yw); }
+  .brace::before { transition: opacity .4s ease; }
+  .tape.bar .brace::before { opacity: 0; }
+  .brace b { margin-left: -100px; margin-right: -100px; }
+  .brace::before { content: ""; display: block; height: 8px; border: 1.5px solid var(--muted); border-top: 0; border-radius: 0 0 6px 6px; }
+  .brace b { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tape.merged .brace { opacity: 1; }
+  .stack-cap { margin: 12px 0 0; max-width: 220px; text-align: center; font-size: 14px; color: var(--muted); }
+  .stack-cap[hidden] { display: none; }
+  .stack-total .dash { font-weight: 400; color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }
+  .stack-total { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stack-total span { font-family: var(--sans, inherit); font-size: 15px; font-weight: 600; color: var(--accent); }
+  .calc { display: block; margin-top: 6px; }
+  .calc-l { font-family: var(--sans); font-size: 17px; color: var(--muted); }
+  .calc-v { display: inline-block; min-width: 4ch; padding: 0 4px; border-bottom: 2px solid var(--sky); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .calc-v .dash { color: var(--muted); font-weight: 400; }
+  .tape.year .col.one { width: var(--yw); }
+  .stack-top { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; }
+  .stack-top .stack-total { margin: 0; text-align: center; text-wrap: balance; font-size: clamp(27px, 9.6cqw, 38px); }
+  .stack { container-type: inline-size; }
+  .stack-top { margin-bottom: 14px; }
+  .stack-total span { font-size: clamp(15px, 5.1cqw, 20px); }
+  .stack-top .stack-inc { font-size: clamp(14px, 4.5cqw, 17px); }
+  .stack-inc { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); transition: opacity .4s ease; }
+  .stack-inc[hidden] { display: none; }
+  .stack-inc.sav { margin-top: 2px; }
+  .stack-inc.sav i { background: var(--savings); }
+  .stack-inc i { width: 12px; height: 12px; border-radius: 3px; background: var(--other-income); }
+  .stack.instant .col, .stack.instant .col-fill, .stack.instant .col-inc, .stack.instant .col::after, .stack.instant .brace { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .col, .col-fill, .col-inc, .col::after, .brace { transition: none; } }
+  /* Q3 visual: the stack becomes the first bar, one bar per year of retirement */
+  .viz { position: relative; }
+  .yrs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .yrs[hidden] { display: none; }
+
+  /* Prototype only: UI kit switcher. Each kit overrides the colour tokens. */
+  html[data-kit] { --serif: var(--sans); }
+  html[data-kit] body { background: var(--page); }
+  html[data-kit] svg text { font-family: var(--sans); }
+  html[data-kit] .cta { background: var(--accent); }
+  html[data-kit] .card, html[data-kit] .card .stage { background: transparent; }
+  html[data-kit] .card .pane { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  html[data-kit] .cta:hover { background: var(--hover); color: var(--accent); }
+  html[data-kit] .hero { background: linear-gradient(120deg, var(--g1), var(--g2)); border-radius: 16px; margin: 16px auto 24px; max-width: calc(1240px - 48px); width: calc(100% - 48px); padding: 6vh 40px; }
+  html[data-kit] h1 { font-weight: 700; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; }
+  html[data-kit] h1 em { font-style: normal; }
+  @media (max-width: 599px) { html[data-kit] .hero { width: calc(100% - 32px); padding: 32px 20px; margin: 12px auto 16px; } }
+  html[data-kit="a"] { --ink: #12302c; --accent: #0f6b5c; --sky: #5fae9f; --mist: #eaf5f3; --hover: #e3f2ef; --page: #f7fafa; --g1: #eaf7f1; --g2: #e2edfa; --savings: #0f6b5c; --other-income: #eaa38f; }
+  html[data-kit="b"] { --ink: #1b2e4f; --accent: #1b2e4f; --sky: #6fa8d6; --chart-sky: #B2B5D9; --mist: #e8eef8; --hover: #e8eef8; --page: #f7f8fb; --g1: #e5f2fb; --g2: #f1e8fa; --savings: #45658A; --other-income: #B2B5D9; --gold: #F5E6C3; --axis: #1b2e4f; }
+  html[data-kit="b"] #next { background: var(--cardinal); color: white; }
+  html[data-kit="b"] #next:hover:enabled { background: #6f1010; }
+  html[data-kit="b"] .hero h1 em, html[data-kit="b"] .card-head .eyebrow,
+  html[data-kit="b"] #stage-n, html[data-kit="b"] .change-col > .kicker { color: var(--cardinal); }
+  html[data-kit="b"] .guess-step .sentence::before,
+  html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before,
+  html[data-kit="b"] .fill-pill::before { background-color: var(--cardinal); }
+  html[data-kit="c"] { --ink: #2e2d29; --accent: #8c1515; --sky: #6fa8b8; --mist: #f4f4f2; --hover: #fbe8e8; --page: #ffffff; --g1: #eaf7f1; --g2: #e2edfa; --savings: #2e7d74; --other-income: #b6b1a9; }
+  html[data-kit="d"] { --ink: #2b1f22; --accent: #a8001e; --sky: #6fa8b8; --mist: #fce9e4; --hover: #fcf0eb; --page: #fff8f6; --g1: #fdece6; --g2: #ece8fa; --savings: #2e7d74; --other-income: #e7a7a0; }
+  html[data-kit="c"] .site-head { background: var(--accent); border-color: var(--accent); }
+  html[data-kit="c"] .site-logo, html[data-kit="c"] .site-nav a { color: #fff; }
+  html[data-kit="c"] .site-search { background: #fff; border-color: #fff; }
+  html[data-kit] .site-logo { color: var(--accent); }
+  html[data-kit="c"] .site-logo { color: #fff; }
+  .kit-switch { position: fixed; z-index: 50; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; align-items: center; padding: 6px; max-width: calc(100% - 24px); background: #fff; border: 1px solid #d5dbdd; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font: 600 13px "Source Sans 3", system-ui, sans-serif; color: #33444b; }
+  .kit-switch span { padding: 0 6px 0 8px; }
+  .kit-switch label { position: relative; cursor: pointer; }
+  .kit-switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .kit-switch b { display: block; font-weight: 600; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+  .kit-switch input:checked + b { background: #1d2d33; color: #fff; }
+  .kit-switch input:focus-visible + b { outline: 2px solid #37798a; outline-offset: 2px; }
+  @media (max-width: 599px) { .kit-switch { flex-wrap: nowrap; bottom: 8px; } .kit-switch span, .kit-switch i { display: none; } .kit-switch b { padding: 6px 10px; } body { padding-bottom: 64px; } }
+  .kit-switch i { font-style: normal; }
+  /* Keep controls below the plot and the text outside its moving layers. */
+  #viz-spend { width: 100%; min-width: 0; --controls: 0px; }
+  #viz-spend.has-controls { --controls: 46px; }
+  #viz-spend .yrs { inset: 0 0 auto; width: 100%; height: calc(100% - var(--controls)); }
+  .motion-control { position: absolute; bottom: 4px; right: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 38px; border: 0; background: transparent; color: var(--accent); font: 600 14px/1.25 var(--sans); border-radius: 20px; cursor: pointer; }
+  .motion-control:hover { background: var(--mist); }
+  .motion-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .motion-control svg { width: 16px; height: 16px; }
+  .motion-control[data-playing="true"] .replay-icon, .motion-control[data-playing="false"] .skip-icon { display: none; }
+  .chart-intro { position: absolute; top: 17px; left: 22px; right: 22px; color: var(--ink); font-size: 17px; line-height: 1.4; pointer-events: none; text-wrap: pretty; }
+  .chart-intro p { margin: 0; max-width: 55ch; }
+  .chart-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font: 600 14px/1.35 var(--sans); color: var(--muted); }
+  .chart-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-key span::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--savings); }
+  .chart-key .income-key::before { background: var(--other-income); }
+  .chart-key .growth-key::before { background: var(--returns); border: 1px dashed var(--returns-edge); box-sizing: border-box; }
+  #result { position: relative; }
+  html[data-kit="b"] :is(.field:has(.w-money), .stack-total, .calc-v, .big, .card-sum, .goal-month b, .stack-inc span, svg .money-label) {
+    font-family: "DM Sans", var(--sans);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-kit="b"] .field .w-money { font: inherit; }
+  #card-one #result > :not(h3):not(#building-target):not(.target-amount) { opacity: var(--detail-opacity, 1); }
+  #card-one.revealing #result > :not(h3):not(#building-target):not(.target-amount) { visibility: hidden; }
+  #building-target { font-size: 19px; line-height: 1.45; }
+  #card-one.building #result > :not(h3):not(#building-target), #card-one.building #sum-one { visibility: hidden; }
+  #building-target:empty { display: none; }
+  #result .big { overflow-wrap: anywhere; }
+  #card-one #result > :not(h3):not(#building-target), #card-one #sum-one { opacity: var(--answer-opacity, 1); }
+  .calc-v[data-out="yearSpend"] { max-width: 100%; font-size: .91em; }
+  .chart-intro { text-wrap: balance; }
+  #chart-caption { line-height: 1.35; }
+  #viz-spend { container-type: inline-size; }
+  @container (max-width: 405px) {
+    .chart-intro { top: 12px; left: 14px; right: 14px; font-size: 15px; }
+    .chart-key { gap: 4px 12px; font-size: 13px; margin-top: 6px; }
+  }
+  @media (max-width: 799px) {
+    .card .stage { padding: 10px 0 14px; min-width: 0; }
+    .card .card-grid { grid-template-columns: minmax(0,1fr); }
+    #viz-spend[data-plot="true"] { min-height: 380px; }
+    #building-target { font-size: 17px; }
+    .motion-control { min-height: 42px; right: 6px; bottom: 2px; }
+    #result .big { font-size: clamp(30px, 9vw, 42px); }
+  }
+  @media (max-width: 540px) {
+    .chart-intro { left: 14px; right: 14px; top: 12px; font-size: 15px; }
+    .chart-key { gap: 4px 12px; font-size: 13px; margin-top: 6px; }
+    #viz-spend[data-plot="true"] { min-height: 398px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .stack-inc, .motion-control { transition: none; }
+  }
+/* Guided layout */
+body { padding:0; background:#f7f8fb; }
+.mast,.credit { display:flex; justify-content:space-between; align-items:center; max-width:1176px; margin:auto; padding:20px 28px; color:var(--muted); font-size:15px }
+.mast .site-logo { color:var(--ink); font-size:19px; letter-spacing:.06em; text-decoration:none }
+.mast span {font-family:Georgia,serif}
+html[data-kit] .hero {max-width:1120px;width:calc(100% - 56px)}
+.cards {max-width:1176px; padding:0 28px; margin:0 auto; gap:14px}
+html[data-kit] .cards .card { background:white; border-radius:20px; box-shadow:0 5px 24px #162b4f09; padding:0 clamp(20px,3.3vw,46px) 26px }
+.card-head {padding:24px 0 10px; gap:12px; flex-wrap:wrap}
+.card-head > div { display:flex;gap:14px; align-items:center; flex-wrap:wrap;row-gap:4px }
+html[data-kit="b"] .card-head .eyebrow {font-size:15px;color:#546984;letter-spacing:0;text-transform:none;font-weight:600}
+.card-head h2 {font:600 19px/1.3 var(--sans);padding-left:14px;border-left:1px solid #cfdae7;margin:0}
+html[data-kit] .cards .card:not([data-state="open"]) {
+  padding-block:0;
+  box-shadow:0 2px 12px #162b4f06, inset 0 0 0 1px #e8edf5;
+}
+.card:not([data-state="open"]) .card-head {padding:20px 0}
+.card[data-state="idle"] .card-link:disabled {font-size:14px;color:#546984;opacity:1;cursor:default}
+#result .inflation-note {margin:8px 0 2px;padding-top:14px;border-top:1px solid #e6ebf3}
+#result .inflation-note h4 {margin:0 0 5px;font-size:18px;line-height:1.3;color:var(--ink)}
+#result .inflation-note p {font-size:16px;line-height:1.5;color:#394e69}
+@media(max-width:600px){
+  .card:not([data-state="open"]) .card-head {gap:8px;padding:16px 0}
+  .card:not([data-state="open"]) .card-head > div {width:100%}
+  .card-head .card-sum {margin-right:auto}
+}
+.card-head .card-sum {font-size:16px}
+.card[data-state="open"] .card-sum {display:none}
+.card .nav #next:disabled {min-height:46px}
+.card #viz-spend[data-plot="true"] .stack {position:absolute;pointer-events:none}
+.card .stage {overflow:visible}
+.card .slide p:empty:not(.big) {margin:0}
+.card .slide details[hidden] {display:none!important}
+.card .progress {padding:0;position:relative}
+#prog-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.dots {width:100%; gap:6px}
+.dots .dot {height:22px;flex:1;transform:none;border:none;border-radius:4px;background:transparent;display:grid;align-items:center}
+.dots .dot[hidden] {display:none!important}
+.dots .dot:disabled {opacity:1}
+.dot:after {content:"";display:block;height:4px;border-radius:3px;background:#e6ebf3}
+.dot.done:after,.dot[aria-current=true]:after {background:var(--savings)}
+.dot[aria-current=true]:after {background:var(--ink)}
+html[data-kit] .cards .card .pane {border:none;overflow:visible;border-radius:0;min-height:0;justify-content:center; padding:26px 0}
+.card .track {flex:0 0 auto}
+.card .slide {padding:0;gap:18px}
+.card .slide h3,.card .slide .h-serif {font-size:clamp(24px,2.3vw,32px);line-height:1.18;letter-spacing:-.018em;text-wrap:balance;margin:0}
+.card .slide h3:focus {outline:none}
+#track > .q > .fill .sentence:has(input) {padding:0;background:none;line-height:1.9}
+html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-color:#647a93;width:14px;height:14px}
+.field {background:#f1f5fa;border-bottom:2px solid #8a9fba;border-radius:5px 5px 0 0;padding:0 6px;line-height:1.5}
+.field:focus-within {color:var(--cardinal);border-color:var(--cardinal);box-shadow:0 0 0 2px #8c151516}
+.calc {margin-top:12px;font-size:17px}
+.calc-v {border:none;padding:0;font-size:17px!important}
+.card .q > .fill > details.more,.card #result > details.more {padding:0;border:none;margin:0}
+.card .q > .fill > details.more > summary,.card #result .more summary {display:flex;min-height:40px;color:#3b5c80;font-size:16px}
+.card .q > .fill > details.more .more-body,.card .more-body {padding:6px 0 12px;font-size:16px}
+.more summary::before {content:"+";border:1px solid #a1b2c6;border-radius:50%;width:18px;height:18px;line-height:16px;text-align:center;transform:none;flex:none}
+.more[open] summary::before {content:"−";transform:none}
+.card .nav {margin-top:24px;padding:0;border:none;background:none}
+#next {min-width:118px;min-height:46px;padding:12px 23px}
+#next:disabled {visibility:visible;opacity:1;background:#e7ebf2!important;color:#586a80!important;cursor:not-allowed}
+.cards .card .stage {padding:0;min-width:0;border:0;align-self:stretch;background:transparent}
+.card #viz-spend {border:none;background:linear-gradient(145deg,#f3f8fc,#f4f4fb);border-radius:14px;min-height:430px}
+.card-grid {gap:clamp(24px,4.5vw,62px);margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.chart-key {font-size:15px;gap:5px 14px}
+#edit-one {font-size:17px}
+.card .slide h3:has(+ .lesson-copy) {color:var(--ink)}
+.chart-intro {font-size:16px}
+.card .stack-cap {max-width:260px;font-size:15px}
+.card .stack {--yh:258px}
+.card .tape {--yw:104px}
+.stack-total span {color:var(--muted)}
+.card #result {gap:8px}
+.card #result .big {font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;margin:8px 0 0}
+.card #result #building-target {font-size:17px;color:var(--muted)}
+.card #result > .row {display:none}
+#result [data-out="targetLine"] {margin-bottom:8px}
+.change-grid {grid-template-columns:minmax(0,1fr)}
+.credit {font-size:14px;justify-content:center;text-align:center;padding-bottom:32px}
+@media(max-width:799px){
+ html[data-kit] .hero {width:calc(100% - 24px);padding:26px 20px}
+ .mast span {font-size:14px}
+ .cards {padding:0 12px}
+ html[data-kit] .cards .card {padding:0 18px 18px}
+ .card-head {padding:18px 0 4px}
+ .card-head > div {gap:8px}
+ .card-head h2 {font-size:16px;padding-left:8px}
+ .card-grid {gap:14px;margin-top:10px}
+ html[data-kit] .cards .card .pane {display:contents}
+ .card .track {grid-row:1}
+ .card .stage {grid-row:2}
+ .card .nav {grid-row:3;margin:0}
+ .card .slide {gap:12px}
+ .card #viz-spend[data-plot="false"] {min-height:215px;padding:14px}
+ .card #viz-spend[data-plot="true"] {min-height:400px}
+ .card .stack {--yh:126px}
+ .card .tape {--yw:66px}
+ .card .chart-intro {font-size:15px}
+ .card .slide h3 {font-size:23px}
+ .card .sentence {font-size:18px}
+ .card .nav #next {padding:11px 16px;min-width:90px}
+}
+  .site-w {max-width:1176px;padding-inline:28px}
+  .card .slide .lesson-tip {font-size:17px;line-height:1.45;color:#445b75;margin:6px 0 0;text-wrap:pretty}
+  .lesson-tip strong {color:var(--ink);font-weight:600}
+  .card .fill .lesson-tip + details.more {margin-top:-4px}
+  .site-foot {margin-top:48px}
+  @media (max-width:799px) {
+    .site-w {padding-inline:20px}
+    .site-head .site-w {flex-wrap:wrap;gap:8px 12px}
+    .site-head .site-nav {display:flex;order:3;width:100%;justify-content:space-between;gap:8px;font-size:15px}
+    .site-head .site-search {flex:1 1 110px;min-width:0;max-width:210px}
+    .site-head .site-search input {width:100%}
+    .card .slide .lesson-tip {font-size:16px}
+  }
+  .card .lesson-copy {display:grid;gap:10px;color:#394e69;font-size:17px;line-height:1.48}
+  .lesson-copy b,.lesson-copy a {color:var(--ink)}
+  .lesson-copy a {text-underline-offset:3px}
+  #track > .q > .fill.answer-box {background:#edf3fb;border-radius:14px;padding:17px 19px;gap:6px}
+  #track .answer-box .field {background:white;border-bottom-color:#7891af}
+  #track .answer-box .field:focus-within {border-bottom-color:var(--cardinal)}
+  #track .answer-box .out {font-size:16px;color:#445b75}
+  #track .answer-box .calc {margin-top:8px;line-height:1.45}
+  .card .slide h3:has(+ .lesson-copy) {padding:0;border:none}
+  .card .stage #viz-spend {background:linear-gradient(145deg,#f6f9fd,#f7f7fc)}
+  @media(max-width:799px){
+    .card .lesson-copy {font-size:16px;gap:8px}
+    #track > .q > .fill.answer-box {padding:13px 14px}
+  }
+body {padding-bottom:72px}
+html[data-kit="b"] .card-head .eyebrow {color:var(--cardinal)}
+html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-color:var(--cardinal)}
+html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:white!important;opacity:.58}
+#review-toggle {border:0;background:none;color:var(--muted);font:600 14px var(--sans);cursor:pointer;padding:6px 0;white-space:nowrap}
+#review-toggle:hover {text-decoration:underline}
+#review-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+#review-strip button {padding:6px 10px;text-align:left;cursor:pointer;background:transparent;border:0;border-radius:8px;font:400 14px/1.3 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+#review-strip button:hover,#review-strip button:focus-visible {background:var(--mist)}
+#review-strip strong {display:block;color:var(--ink);font:600 18px/1.4 "DM Sans",var(--sans);font-variant-numeric:tabular-nums}
+#review-strip button:hover strong {text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#review-strip .added {animation:review-in .35s ease-out}}
+@keyframes review-in {from{opacity:0;transform:translateY(3px)}}
+@media(max-width:720px){#review-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#review-strip button{padding:4px}#review-strip strong{font-size:16px}}
+#plan {gap:16px;container-type:inline-size}
+#plan h3 {color:var(--ink)}
+.plan-amount {display:grid;gap:6px;line-height:1.4}
+#plan .annual-share {color:var(--cardinal);line-height:1.15;margin:5px 0;overflow-wrap:anywhere}
+.annual-share strong {font:600 clamp(32px,12cqw,54px)/1.1 "DM Sans",var(--sans);letter-spacing:-.04em}
+.annual-share span {font-weight:600;font-size:21px;white-space:nowrap}
+.plan-duration {font-size:15px;color:var(--muted)}
+.monthly-share .info {color:var(--cardinal)}
+.contributions {width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(14px,4cqw,17px);font-variant-numeric:tabular-nums}
+.contributions th,.contributions td {padding:9px 0;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.contributions th:first-child {width:36%;text-align:left}
+.contributions th {font-weight:600}
+.contributions thead th {font-size:.9em;color:var(--muted)}
+.contributions td {font-family:"DM Sans",var(--sans);font-weight:600}
+.contributions tfoot>* >* {border:none;color:var(--ink);font-weight:700}
+.contributions i {display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--savings)}
+.contributions tr:nth-child(2) i {background:var(--chart-sky)}
+#plan .more {border:none;padding:0}
+#plan .more summary {font-size:16px}
+@container(max-width:320px){.contributions thead th:first-child {font-size:0}.contributions i{margin-right:4px;width:8px;height:8px}}
+#next {white-space:normal;min-width:0;text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="sbar"><div class="site-w">Stanford University</div></div>
+<div class="site-head">
+  <div class="site-w">
+    <a class="site-logo" href="#">
+      <svg aria-hidden="true" width="22" height="26" viewBox="0 0 20 26"><path d="M10 1.5c4 2.6 6.2 6.6 6.2 11.2C16.2 19 13.6 23.3 10 25 6.4 23.3 3.8 19 3.8 12.7 3.8 8.1 6 4.1 10 1.5Z" fill="currentColor"/><path d="M4.4 9.5 10 12.8l5.6-3.3M4.1 15.2 10 18.6l5.9-3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PINECONE
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="#">Topics</a><a href="#">Library</a><a href="#">Tools</a><a href="#">About</a></nav>
+    <label class="site-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input type="search" placeholder="Search this site" aria-label="Search this site" /></label>
+  </div>
+</div>
+<nav class="crumbs site-w" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Topics</a></li><li aria-current="page">Retirement</li></ol></nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Retirement</p>
+    <h1>How much do I need to retire, and <em>how do I get there?</em></h1>
+    <p class="lede">The amount you&rsquo;ll need to retire is different for everyone. Follow these <b>two steps</b> to estimate how much you&rsquo;ll need to have saved and make a plan to reach your goal.</p>
+  </div>
+</header>
+
+<section class="intro" id="hero">
+  <div class="hero-grid">
+  </div>
+</section>
+
+<main class="cards" id="card" role="region" aria-roledescription="carousel" aria-label="Retirement calculator">
+  <section class="card" id="card-one" data-state="open" aria-labelledby="card-one-t">
+  <header class="card-head">
+    <div><p class="eyebrow">Step 1 of 2</p><h2 id="card-one-t">Find your target number</h2></div>
+    <span class="card-sum" id="sum-one"></span>
+    <button class="link card-link" type="button" id="edit-one">Edit step one</button>
+  </header>
+  <button type="button" id="review-toggle" aria-controls="review-strip" aria-expanded="true" hidden>Hide answers</button>
+  <div id="review-strip" role="group" aria-label="Completed answers. Select an answer to edit it." hidden></div>
+  <div class="card-grid">
+    <figure class="stage" aria-label="Visual for this question">
+    <div class="stage-head" id="stage-head" data-part="1" aria-live="polite">
+      <p class="eyebrow" id="stage-n">Step One</p>
+      <h2 id="stage-t">Find your target number</h2>
+    </div>
+    <p class="over-note" id="over-note" hidden></p>
+    <div class="viz" id="viz-spend" hidden>
+      <svg class="yrs" id="yrs" role="img" hidden></svg>
+      <div id="chart-intro" class="chart-intro" hidden>
+        <p id="chart-caption" role="status" aria-atomic="true"></p>
+        <div class="chart-key" id="chart-key" aria-hidden="true">
+          <span class="income-key" id="income-key">Other income</span>
+          <span id="savings-key">From savings</span>
+          <span class="growth-key" id="growth-key">From returns</span>
+        </div>
+      </div>
+      <button hidden type="button" class="motion-control" id="motion-control" aria-controls="yrs" data-playing="false">
+        <svg class="replay-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7.1 7.1 0 1 1 1 6M3 3v5h5"/></svg>
+        <svg class="skip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l9 6-9 6zM16 4v12"/></svg>
+        <span id="motion-text">Replay animation</span>
+      </button>
+      <div class="stack" id="stack" role="img" aria-label="No monthly amount yet"><div class="stack-top"><p class="stack-total" id="stack-total"></p><p class="stack-inc" id="stack-inc" hidden><i></i><span id="stack-inc-t"></span></p><p class="stack-inc sav" id="stack-sav" hidden><i></i><span id="stack-sav-t"></span></p></div><div class="tape" id="tape"><div class="cols" id="cols"><div class="col one"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div><div class="col"><i class="col-fill"></i><i class="col-inc"></i></div></div><div class="brace"><b id="brace-t"></b></div></div><p class="stack-cap" id="stack-cap">Enter your monthly spending to see a full year.</p></div>
+    </div>
+    <div class="viz-ph" id="viz-ph" aria-live="polite"><p class="eyebrow">Visual placeholder</p><p class="viz-t" id="viz-t"></p><p class="viz-d" id="viz-d"></p></div>
+    <svg id="chart" hidden viewBox="0 0 600 400" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">Your savings balance by age. The chart updates after you finish editing an answer.</desc></svg>
+<div class="chart-note" id="chart-note" hidden></div>
+<div class="chart-note" id="save-note" hidden></div>
+    <figcaption class="legend" id="legend">
+      <span><i style="background:var(--ink)"></i>You add</span>
+      <span id="lg-emp" hidden><i style="background:var(--chart-sky)"></i>Employer adds</span>
+      <span><i style="background:var(--gold)"></i>Growth adds</span>
+      <span id="lg-ghost" hidden><i class="lg-dash"></i>Your answers</span>
+    </figcaption>
+  </figure>
+    <div class="pane">
+      <div class="progress"><p class="kicker" id="prog-label" aria-live="polite"></p><div class="dots" id="dots"></div></div>
+      <div class="track" id="track"></div>
+      <div class="nav">
+        <button class="link" type="button" id="back">&larr; Back</button>
+        <button class="cta" type="button" id="next">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+  </section>
+  <section class="card" id="card-two" data-state="idle" aria-labelledby="card-two-t">
+  <header class="card-head">
+    <div><p class="eyebrow">Step 2 of 2</p><h2 id="card-two-t">Plan how to get there</h2></div>
+    <button class="link card-link" type="button" id="edit-two" disabled>Complete step one first</button>
+  </header>
+  <div class="card-grid"></div>
+  </section>
+  <a class="next next-page" href="#"><small>Next lesson</small><span>Risks in retirement planning &rarr;</span></a>
+  <div id="stash" hidden><div class="steps">
+    <section class="step active" data-step="one">
+<div class="q">
+      <h3>How much do you expect to spend in retirement?</h3>
+      <div class="lesson-copy"><p>Think about how much you would need each month to live comfortably in retirement. For example, if $5,000 a month ($60,000 a year) would cover your needs and wants, that&rsquo;s your starting point.</p>
+            <p>Not sure? Start with what you spend now.</p>
+            <p>Use today&rsquo;s dollars, even though prices will be higher by the time you retire. You&rsquo;ll account for inflation later in this step.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">I&rsquo;d spend about <label class="field">$<input class="w-money" data-bind="monthly" data-type="money" inputmode="numeric" aria-label="Monthly spending in retirement" /></label> a month, in today&rsquo;s dollars.<span class="calc"><span class="calc-l">Annual spending:</span> <output class="calc-v" data-out="yearSpend" aria-live="polite"></output></span></p>
+        
+      </div>
+</div>
+<div class="q">
+      <h3>Will you have other income in retirement, besides your savings?</h3>
+      <div class="lesson-copy"><p>Other income sources can include Social Security, a pension, rental income or part-time work.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">Other income will cover <label class="field">$<input class="w-money" data-bind="other" data-type="money" inputmode="numeric" aria-label="Other monthly income in retirement" /></label> a month.<span class="calc"><span class="calc-l">Annual other income:</span> <output class="calc-v" data-out="yearOther" aria-live="polite"></output></span></p>
+        <p class="out">Enter 0 if none.</p>
+        
+      </div>
+</div>
+<div class="q">
+      <h3>How long do you expect to be retired?</h3>
+      <div class="lesson-copy"><p>Many people plan to retire at 65, and Americans who reach 65 can expect to live about 20 more years on average, according to the <a href="https://www.cdc.gov/nchs/products/databriefs/db548.htm" target="_blank" rel="noopener">CDC</a>. Many live longer, so planning for 25 or 30 years is reasonable.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">I&rsquo;d like to retire at <label class="field"><input class="w-age" data-bind="retire" data-type="int" inputmode="numeric" aria-label="Retirement age" /></label> and plan for my savings to last until <label class="field"><input class="w-age" data-bind="end" data-type="int" inputmode="numeric" aria-label="Age savings should last until" /></label>.</p>
+        
+      </div>
+</div>
+<div class="q">
+      <h3>What yearly return do you expect your investments to earn in retirement?</h3>
+      <div class="lesson-copy"><p>In retirement, many people shift toward safer investments with lower returns. <b>A 4% return before inflation is a common assumption.</b></p>
+            <p>The Federal Reserve aims for <a href="https://www.federalreserve.gov/economy-at-a-glance-inflation-pce.htm" target="_blank" rel="noopener">2%</a> annual inflation. At that rate, prices double about every 35 years.</p>
+            <p>Subtract expected inflation from your expected return to plan in today&rsquo;s dollars.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">I expect a <label class="field"><input class="w-pct" data-bind="retReturn" data-type="pct" inputmode="decimal" aria-label="Expected return in retirement, percent" />%</label> yearly return, and I&rsquo;ll plan for <label class="field"><input class="w-pct" data-bind="inflation" data-type="pct" inputmode="decimal" aria-label="Expected inflation, percent" />%</label> inflation.</p>
+        
+      </div>
+</div>
+    <div class="gate">
+      <button class="cta" type="button" id="reveal-btn">Reveal my target number</button>
+      <p class="out">Your chart is waiting. Reveal the number when your answers look right.</p>
+    </div>
+    <div class="result" id="result" tabindex="-1" hidden>
+      <h3 class="h-serif">Your target number</h3>
+      <p id="building-target" role="status"></p>
+      <p class="big target-amount" data-out="target" aria-live="polite"></p>
+      <p data-out="targetLine"></p>
+      <p class="guess-line" data-out="guessLine" data-out-wrap="guessLine"></p>
+      <div class="inflation-note" data-out-wrap="compareLine">
+        <h4>Why inflation matters</h4>
+        <p data-out="compareLine"></p>
+      </div>
+      <details class="more">
+        <summary>See the math</summary>
+        <div class="more-body">
+          <div class="eq-box"><p class="eq"><i>PV</i> = <span class="frac"><span><i>C</i></span><span><i>r</i></span></span><span class="paren">(</span>1 &minus; <span class="frac"><span>1</span><span>(1 + <i>r</i>)<sup><i>T</i></sup></span></span><span class="paren">)</span>(1 + <i>r</i>)</p></div>
+          <ul class="defs">
+            <li><i>PV</i> = the retirement number (what you&rsquo;re solving for)</li>
+            <li><i>C</i> = <span data-out="mathC"></span> (yearly spending your savings cover)</li>
+            <li><i>r</i> = <span data-out="mathR"></span> (a <span data-out="rr"></span> return after inflation)</li>
+            <li><i>T</i> = <span data-out="mathT"></span> (years of retirement)</li>
+          </ul>
+          <p class="math-sub">With the numbers filled in:</p>
+          <div class="eq-box" data-out="mathEq"></div>
+          <ol class="math-steps" data-out="mathSteps"></ol>
+        </div>
+      </details>
+      <div class="row"><button class="cta" type="button" id="go-two">Plan how to get there &darr;</button></div>
+    </div>
+    </section>
+    <section class="step" data-step="two" id="two" hidden>
+<div class="q">
+      <h3>How many years do you have until retirement?</h3>
+      <div class="lesson-copy"><p>The further away retirement is, the less you have to save each year due to <b>compound growth</b>, where you earn a return on both your contributions and your past earnings.</p>
+            <p>Waiting to save means you will have to save more each year to reach the same target.</p>
+<p>Your retirement age is filled in from step one. You can change it here.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">I&rsquo;m <label class="field"><input class="w-age" data-bind="age" data-type="int" inputmode="numeric" aria-label="Current age" /></label> now and want to retire at <label class="field"><input class="w-age" data-bind="retire" data-type="int" inputmode="numeric" aria-label="Retirement age" /></label>.</p>
+        
+        
+      </div>
+</div>
+<div class="q">
+      <h3>How much do you have saved for retirement so far, across all your accounts?</h3>
+      <div class="lesson-copy"><p>Include workplace plans, IRAs and other investment accounts you&rsquo;ve set aside for retirement.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">I&rsquo;ve saved <label class="field">$<input class="w-money" data-bind="saved" data-type="money" inputmode="numeric" aria-label="Current retirement savings" /></label> so far.</p>
+        <p class="out">Enter 0 if you haven&rsquo;t started saving yet.</p>
+      </div>
+</div>
+<div class="q">
+      <h3>What yearly return do you expect your investments to earn while you work?</h3>
+      <div class="lesson-copy"><p>While saving for retirement, people often hold more stocks. Historically, U.S. stocks have grown around 10% a year before inflation, making 6% to 8% after inflation a common assumption for retirement savings invested mostly in stocks.</p>
+            <p>Your return depends on what you invest in (stocks, bonds, cash), how you <button class="term" type="button" aria-expanded="false" aria-controls="term-div">diversify</button> risk and what you pay in <button class="term" type="button" aria-expanded="false" aria-controls="term-fees">fees</button>.</p>
+            <p class="info-note" id="term-div" hidden><b>Diversifying</b> spreads your money across many investments, so your returns are less volatile.</p>
+            <p class="info-note" id="term-fees" hidden><b>Fees</b> add up over time and eat into your returns.</p></div>
+      <div class="fill answer-box">
+        <p class="sentence">While I work, I expect a <label class="field"><input class="w-pct" data-bind="workReturn" data-type="pct" inputmode="decimal" aria-label="Expected return before retirement, percent" />%</label> yearly return, and I&rsquo;ll plan for <label class="field"><input class="w-pct" data-bind="inflation" data-type="pct" inputmode="decimal" aria-label="Expected inflation, percent" />%</label> inflation.</p>
+        <p class="out">That&rsquo;s <b data-out="rwPct"></b> a year in today&rsquo;s dollars.</p>
+        
+      </div>
+</div>
+<div class="q">
+      <h3>Does your employer put money into your workplace retirement account?</h3>
+      <div class="lesson-copy"><p>In many jobs, your employer will add money to your account, but often only if you put in some of your own. This is called an <b>employer match</b>. Some employers also add a set percentage of your pay automatically.</p>
+            <p>For example, say your employer matches 100% of what you put in, up to 5% of your pay. If you contribute 5%, your employer adds another 5%.</p>
+            <p>Your yearly savings amount stays the same. The match reduces how much you need to contribute yourself.</p>
+            <p>Workplace retirement accounts go by different names, such as 401(k), 403(b), 457(b) or Thrift Savings Plan.</p></div>
+      <div class="fill answer-box">
+        <div class="chips-row">
+          <div class="chips" role="group" aria-label="What your employer puts in" aria-describedby="emp-hint">
+            <button class="chip" type="button" id="chip-none" aria-pressed="true">Nothing</button>
+            <button class="chip" type="button" data-kind="hasMatch" aria-pressed="false">A match</button>
+            <button class="chip" type="button" data-kind="hasAuto" aria-pressed="false">A set % of my pay</button>
+          </div>
+          <p class="hint" id="emp-hint">Select all that apply.</p>
+        </div>
+        <p class="sentence" id="emp-sentence" hidden>I earn <label class="field">$<input class="w-money" data-bind="salary" data-type="money" inputmode="numeric" aria-label="Yearly pay" /></label> a year.<span id="row-match"> My employer matches <label class="field"><input class="w-pct" data-bind="matchPct" data-type="pct" inputmode="decimal" aria-label="Match rate, percent" />%</label> of what I put in, up to <label class="field"><input class="w-pct" data-bind="matchCap" data-type="pct" inputmode="decimal" aria-label="Match limit, percent of pay" />%</label> of my pay<span id="row-match2" hidden>, then <label class="field"><input class="w-pct" data-bind="match2Pct" data-type="pct" inputmode="decimal" aria-label="Second match rate, percent" />%</label> of what I put in on the next <label class="field"><input class="w-pct" data-bind="match2Cap" data-type="pct" inputmode="decimal" aria-label="Second match limit, percent of pay" />%</label></span></span><span id="row-auto"><span id="auto-and">, and adds</span><span id="auto-lead"> My employer adds</span> <label class="field"><input class="w-pct" data-bind="autoPct" data-type="pct" inputmode="decimal" aria-label="Automatic contribution, percent of pay" />%</label> of my pay automatically</span>.</p>
+        <p class="out" data-out="empLine"></p>
+        <p class="out" data-out="matchNote"></p>
+        <details class="setups" id="row-setups" hidden>
+          <summary>Common match setups</summary>
+          <div class="presets" role="group" aria-label="Common match setups">
+            <button class="chip sm" type="button" data-preset="100,6">100% up to 6%</button>
+            <button class="chip sm" type="button" data-preset="50,6">50% up to 6%</button>
+            <button class="chip sm" type="button" data-preset="100,4">100% up to 4%</button>
+            <button class="chip sm" type="button" data-preset="100,3,50,2">100% of 3%, then 50% of 2%</button>
+          </div>
+          <button class="link" type="button" id="toggle-match2">+ Add a second level</button>
+        </details>
+        
+      </div>
+</div>
+<div class="q" id="plan">
+      <h3>Your retirement savings plan</h3>
+      <div class="plan-amount">
+        <p>To reach your target of <strong data-out="target"></strong> by age <span data-out="retire"></span>, your share is</p>
+        <p class="annual-share" aria-live="polite"><strong data-out="ownYearly"></strong> <span>a year</span></p>
+        <p class="monthly-share">About <strong data-out="ownMonthly"></strong> a month <button class="info" type="button" aria-expanded="false" aria-controls="mo-note-2" aria-label="Why monthly and annual amounts differ"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/></svg></button></p>
+        <p class="info-note" id="mo-note-2" hidden data-out="moNote2"></p>
+        <p class="plan-duration">In today&rsquo;s dollars for the next <span data-out="toGo"></span>.</p>
+      </div>
+      <table class="contributions" aria-label="Estimated contributions by deposit schedule">
+        <thead><tr><th scope="col">Contributions</th><th scope="col">Annual</th><th scope="col">Monthly</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i></i>You</th><td data-out="ownYearly"></td><td data-out="ownMonthly"></td></tr>
+          <tr><th scope="row"><i></i>Employer</th><td data-out="empYearly"></td><td data-out="empMonthly"></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td data-out="planAnnual"></td><td data-out="planMonthly"></td></tr></tfoot>
+      </table>
+      <p class="out" data-out="planLine"></p>
+      <details class="more">
+        <summary>See the math</summary>
+        <div class="more-body">
+          <div class="eq-box"><p class="eq"><i>FV</i> = <span class="frac"><span><i>C</i></span><span><i>r</i></span></span><span class="paren">(</span>(1 + <i>r</i>)<sup><i>T</i></sup> &minus; 1<span class="paren">)</span></p></div>
+          <ul class="defs">
+            <li><i>FV</i> = <span data-out="mathFV"></span></li>
+            <li><i>C</i> = the yearly savings (what you&rsquo;re solving for)</li>
+            <li><i>r</i> = <span data-out="mathRw"></span> (a <span data-out="rwPct"></span> return after inflation)</li>
+            <li><i>T</i> = <span data-out="mathN"></span> (years until retirement)</li>
+          </ul>
+          <p class="math-sub">With the numbers filled in:</p>
+          <div class="eq-box" data-out="mathEqTwo" data-out-wrap="mathEqTwo"></div>
+          <ol class="math-steps" data-out="mathTwo"></ol>
+        </div>
+      </details>
+
+</div>
+<div class="q change" id="change">
+      <h3 class="h-serif">Change inputs or try a scenario</h3>
+      <p class="out">Adjust any answer here. The chart and your plan update as you type.</p>
+      <div class="change-grid">
+        <div class="change-col">
+          <p class="kicker">Step one: your target</p>
+          <div class="change-row"><span>Spending a month in retirement</span><span class="field">$<input class="w-money" data-bind="monthly" data-type="money" inputmode="numeric" aria-label="Monthly spending in retirement" /></span></div>
+          <div class="change-row"><span>Other monthly income</span><span class="field">$<input class="w-money" data-bind="other" data-type="money" inputmode="numeric" aria-label="Other monthly income in retirement" /></span></div>
+          <div class="change-row"><span>Retirement age</span><span class="field"><input class="w-age" data-bind="retire" data-type="int" inputmode="numeric" aria-label="Retirement age" /></span></div>
+          <div class="change-row"><span>Savings last until age</span><span class="field"><input class="w-age" data-bind="end" data-type="int" inputmode="numeric" aria-label="Age savings should last until" /></span></div>
+          <div class="change-row"><span>Return in retirement</span><span class="field"><input class="w-pct" data-bind="retReturn" data-type="pct" inputmode="decimal" aria-label="Expected return in retirement, percent" />%</span></div>
+          <div class="change-row"><span>Inflation</span><span class="field"><input class="w-pct" data-bind="inflation" data-type="pct" inputmode="decimal" aria-label="Expected inflation, percent" />%</span></div>
+        </div>
+        <div class="change-col">
+          <p class="kicker">Step two: your savings</p>
+          <div class="change-row"><span>Current age</span><span class="field"><input class="w-age" data-bind="age" data-type="int" inputmode="numeric" aria-label="Current age" /></span></div>
+          <div class="change-row"><span>Saved so far</span><span class="field">$<input class="w-money" data-bind="saved" data-type="money" inputmode="numeric" aria-label="Current retirement savings" /></span></div>
+          <div class="change-row"><span>Return while working</span><span class="field"><input class="w-pct" data-bind="workReturn" data-type="pct" inputmode="decimal" aria-label="Expected return before retirement, percent" />%</span></div>
+          <div class="change-row"><span id="sw-match-l">Employer match</span><button class="switch" type="button" data-kind="hasMatch" aria-pressed="false" aria-labelledby="sw-match-l"></button></div>
+          <div class="change-row"><span id="sw-auto-l">Employer adds a set % of pay</span><button class="switch" type="button" data-kind="hasAuto" aria-pressed="false" aria-labelledby="sw-auto-l"></button></div>
+          <div class="change-row" data-show-when="employer"><span>Yearly pay</span><span class="field">$<input class="w-money" data-bind="salary" data-type="money" inputmode="numeric" aria-label="Yearly pay" /></span></div>
+          <div class="change-row" data-show-when="hasMatch"><span>Match rate</span><span class="field"><input class="w-pct" data-bind="matchPct" data-type="pct" inputmode="decimal" aria-label="Match rate, percent" />%</span></div>
+          <div class="change-row" data-show-when="hasMatch"><span>Match limit, % of pay</span><span class="field"><input class="w-pct" data-bind="matchCap" data-type="pct" inputmode="decimal" aria-label="Match limit, percent of pay" />%</span></div>
+          <div class="change-row" data-show-when="match2"><span>Then matches</span><span class="field"><input class="w-pct" data-bind="match2Pct" data-type="pct" inputmode="decimal" aria-label="Second match rate, percent" />%</span></div>
+          <div class="change-row" data-show-when="match2"><span>Of the next, % of pay</span><span class="field"><input class="w-pct" data-bind="match2Cap" data-type="pct" inputmode="decimal" aria-label="Second match limit, percent of pay" />%</span></div>
+          <div class="change-row" data-show-when="hasAuto"><span>Automatic, % of pay</span><span class="field"><input class="w-pct" data-bind="autoPct" data-type="pct" inputmode="decimal" aria-label="Automatic contribution, percent of pay" />%</span></div>
+        </div>
+      </div>
+      <div class="scen">
+        <p class="group-label" id="scen-q">Try a scenario</p>
+        <div class="chips" role="group" aria-labelledby="scen-q">
+          <button class="chip" type="button" data-scen="sooner" aria-pressed="false">Start saving 5 years sooner</button>
+          <button class="chip" type="button" data-scen="later" aria-pressed="false">Start saving 5 years later</button>
+          <button class="chip" type="button" data-scen="spend" aria-pressed="false">Spend $10,000 less a year in retirement</button>
+        </div>
+        <p class="scen-out" id="scen-out" aria-live="polite">Tap a scenario to try it. Tap it again to go back to your answers.</p>
+      </div>
+    </div>
+    </section>
+  </div>
+
+  </div>
+</main>
+
+<script>
+const S = {
+  monthly: 5000, spendSet: false, other: 0, retire: 65, end: 90, retReturn: 4, inflation: 2,
+  age: 30, saved: 0, workReturn: 9,
+  hasMatch: false, hasAuto: false, salary: 70000, matchPct: 100, matchCap: 5, autoPct: 3,
+  match2On: false, match2Pct: 50, match2Cap: 2,
+  guess: 0, guessed: false, revealed: false
+};
+const DEFAULTS = { ...S };
+const liveState = S;
+const LIMITS = { retire: [40, 80], end: [60, 110], age: [18, 75] };
+const MONEY_MAX = { guess: 1_000_000_000, monthly: 10_000_000, other: 10_000_000, saved: 1_000_000_000, salary: 100_000_000 };
+
+const fv = (r, n) => n <= 0 ? 0 : Math.abs(r) < 1e-9 ? n : (Math.pow(1 + r, n) - 1) / r;
+// Spending comes out at the start of each year, so the ordinary annuity is multiplied by (1 + r).
+let sweepT = 1, spendNote = '', overNote = '', saveNote = '', q4Max = 0;
+const pvDue = (w, r, n) => n <= 0 ? 0 : Math.abs(r) < 1e-9 ? w * n : w * (1 - Math.pow(1 + r, -n)) / r * (1 + r);
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+const round5 = v => '$' + (Math.round(v / 5) * 5).toLocaleString('en-US');
+const short = v => Math.abs(v) >= 999.5e6 ? '$' + (v / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B' : Math.abs(v) >= 999500 ? '$' + (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(v / 1000) + 'k';
+
+function model(S = liveState) {
+  const retire = Math.max(S.retire, S.age + 1);
+  const end = Math.max(S.end, retire + 1);
+  const N = end - retire, n = retire - S.age;
+  const W = Math.max(0, S.monthly - S.other) * 12;
+  const gross = S.monthly * 12 * N, income = Math.min(S.other, S.monthly) * 12 * N, net = W * N;
+  const rr = (S.retReturn - S.inflation) / 100, rw = (S.workReturn - S.inflation) / 100;
+  const T = pvDue(W, rr, N);
+  const fromSaved = S.saved * Math.pow(1 + rw, n);
+  const P = Math.max(0, (T - fromSaved) / Math.max(fv(rw, n), 1e-9));
+  const auto = S.hasAuto ? S.autoPct / 100 * S.salary : 0;
+  // Match tiers: employer adds mp1 per dollar on your first cap1 of pay, then mp2 on the next cap2.
+  const mp1 = S.hasMatch ? S.matchPct / 100 : 0, cap1 = S.hasMatch ? S.matchCap / 100 * S.salary : 0;
+  const two = S.hasMatch && S.match2On;
+  const mp2 = two ? S.match2Pct / 100 : 0, cap2 = two ? S.match2Cap / 100 * S.salary : 0;
+  // Solve own + auto + match(own) = P; match is piecewise linear in own.
+  const R = P - auto, t1 = cap1 * (1 + mp1), t2 = t1 + cap2 * (1 + mp2);
+  let own;
+  if (R <= 0) own = 0;
+  else if (R <= t1) own = R / (1 + mp1);
+  else if (R <= t2) own = cap1 + (R - t1) / (1 + mp2);
+  else own = R - mp1 * cap1 - mp2 * cap2;
+  // Always take the full match: if the target needs less than it takes to get the whole match, put in enough to get it anyway.
+  // Then everything going in can exceed P, and the extra grows into a surplus above the target by retirement.
+  const matchFull = mp1 * cap1 + mp2 * cap2, ownFull = cap1 + cap2, ownNeed = own;
+  const fullMatch = S.hasMatch && P > 0 && matchFull > 0 && own < ownFull - 1;
+  if (fullMatch) own = ownFull;
+  const matchOf = o => mp1 * Math.min(o, cap1) + mp2 * Math.min(Math.max(o - cap1, 0), cap2);
+  const emp = P > 0 ? auto + matchOf(own) : 0;
+  const total = own + emp, extra = Math.max(0, total - P), surplus = extra * fv(rw, n);
+  const matchLeft = 0;
+  return { retire, end, N, n, W, gross, income, net, rr, rw, T, P, own, ownNeed, emp, auto, fromSaved, matchFull, ownFull, matchLeft, fullMatch, total, extra, surplus };
+}
+
+// Monthly deposit that grows to the same balance as one yearly deposit, compounding monthly at the same annual rate.
+function monthlyFactor(r) {
+  if (Math.abs(r) < 1e-9) return 1 / 12;
+  return (Math.pow(1 + r, 1 / 12) - 1) / r;
+}
+
+function updateText(m) {
+  const yrs = v => v + (v === 1 ? ' year' : ' years');
+  const contrib = S.saved + m.total * m.n;
+  const out = {
+    yearSpend: S.spendSet && S.monthly > 0 ? money(S.monthly * 12) : '<span class="dash">$&ndash;</span>',
+    yearOther: S.spendSet && S.other > 0 ? money(S.other * 12) : S.spendSet ? '$0' : '<span class="dash">$&ndash;</span>',
+    gross: money(m.gross), net: money(m.net), netMonthly: money(m.W / 12),
+    covered: m.net > m.T ? money(m.net - m.T) : '$0', target: money(Math.round(m.T / 1000) * 1000),
+    retire: m.retire, end: m.end, rr: (m.rr * 100).toFixed(1).replace(/\.0$/, '') + '%', toGo: yrs(m.n),
+    yearly: m.total === 0 ? '$0' : round5(m.total), contrib: short(contrib), growth: short(Math.max(0, m.T - contrib)),
+    planAnnual: money(5 * (Math.round(m.own / 5) + Math.round(m.emp / 5))),
+    planMonthly: money(5 * (Math.round(m.own * monthlyFactor(m.rw) / 5) + Math.round(m.emp * monthlyFactor(m.rw) / 5))),
+    moNote2: `Money deposited each month starts growing sooner than one deposit at the end of the year, so a little less is needed. That&rsquo;s why your monthly amount is lower than your yearly amount divided by 12 (${round5(m.own / 12)}).`,
+    ownYearly: round5(m.own), ownMonthly: round5(m.own * monthlyFactor(m.rw)),
+    empYearly: m.emp > 0 ? round5(m.emp) : '', empMonthly: round5(m.emp * monthlyFactor(m.rw)),
+    empLine: !(m.emp > 0) ? ''
+      : m.fullMatch
+        ? `Putting in <b>${round5(m.own)}</b> a year gets the full match, ${Math.abs(m.own - m.matchFull) < 1 ? 'so your employer adds the same' : `<b>${round5(m.matchFull)}</b> a year from your employer`}.${m.auto > 0 ? ` Your employer also adds <b>${round5(m.auto)}</b> a year automatically.` : ''}`
+        : `Your employer puts in <b>${round5(m.emp)}</b> a year.`,
+    matchNote: m.extra > 1 && m.emp > 0 ? `That&rsquo;s more than your plan needs. By ${m.retire} you&rsquo;d have about <b>${money(Math.round(m.surplus / 1000) * 1000)}</b> more than your target.` : '',
+    planLine: m.extra > 1 && m.emp > 0
+      ? `With employer contributions, this plan puts you about <b>${money(Math.round(m.surplus))}</b> above your target at age ${m.retire}.`
+      : m.emp > 0 ? `Your employer covers <b>${round5(m.emp)}</b> of your annual savings goal.` : '' 
+  };
+  const target = Math.round(m.T / 1000) * 1000;
+  const otherYearly = Math.min(S.other, S.monthly) * 12;
+  const question = m.W > 0 ? `How much will you need at age ${m.retire} to withdraw ${money(m.W)} a year until age ${m.end}?` : '';
+  if ($('building-target').textContent !== question) $('building-target').textContent = question;
+  out.targetLine = m.W === 0
+    ? 'Your other income covers your planned spending. You may still want savings for unexpected costs.'
+    : `Your estimated savings goal at age ${m.retire}, in today&rsquo;s dollars.`;
+  const pct = v => (v * 100).toFixed(1).replace(/\.0$/, '') + '%';
+  const g = r => (1 + r).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+  const dec = r => r.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+  out.yearlySpend = S.spendSet ? money(S.monthly * 12) : '';
+  out.rwPct = pct(m.rw);
+  const num = v => Math.round(v).toLocaleString('en-US');
+  const six = v => v.toFixed(6);
+  const cents = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const rDec = m.rr.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+  out.mathC = num(m.W);
+  out.mathR = rDec;
+  out.mathT = m.N;
+  out.mathS = money(S.saved);
+  if (Math.abs(m.rr) < 1e-9) {
+    out.mathEq = `<p class="eq"><i>PV</i> = <i>C</i> &times; <i>T</i> = ${num(m.W)} &times; ${m.N}</p>`;
+    out.mathSteps = `<li>With a 0% return after inflation, you simply multiply: ${num(m.W)} &times; ${m.N} = <b>${money(m.T)}</b></li>`;
+  } else {
+    const ratio = m.W / m.rr, grow = Math.pow(1 + m.rr, m.N), inv = 1 / grow, left = 1 - inv, endYear = ratio * left;
+    out.mathEq = `<p class="eq"><i>PV</i> = <span class="frac"><span>${num(m.W)}</span><span>${rDec}</span></span><span class="paren">(</span>1 &minus; <span class="frac"><span>1</span><span>(${g(m.rr)})<sup>${m.N}</sup></span></span><span class="paren">)</span>(${g(m.rr)})</p>`;
+    out.mathSteps = [
+      `${num(m.W)} &divide; ${rDec} = ${num(ratio)}`,
+      `(${g(m.rr)})<sup>${m.N}</sup> = ${six(grow)}, and 1 &divide; ${six(grow)} = ${six(inv)}`,
+      `1 &minus; ${six(inv)} = ${six(left)}`,
+      `${num(ratio)} &times; ${six(left)} = ${cents(endYear)}`,
+      `${cents(endYear)} &times; ${g(m.rr)} = <b>${money(m.T)}</b> (the extra (1 + <i>r</i>) is because you withdraw at the start of each year)`
+    ].map(s => `<li>${s}</li>`).join('');
+  }
+  const rwDec = m.rw.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+  const FV = Math.max(0, m.T - m.fromSaved);
+  out.mathFV = S.saved > 0
+    ? `${num(FV)} (your ${num(m.T)} target minus the ${num(m.fromSaved)} your current savings grow to)`
+    : `${num(FV)} (the retirement number from Step One)`;
+  out.mathRw = rwDec;
+  out.mathN = m.n;
+  if (m.P === 0) {
+    out.mathEqTwo = '';
+    out.mathTwo = `<li>What you&rsquo;ve saved, ${money(S.saved)}, grows to ${money(m.fromSaved)} by age ${m.retire}, which already covers your target.</li>`;
+  } else if (Math.abs(m.rw) < 1e-9) {
+    out.mathEqTwo = `<p class="eq">${num(FV)} = <i>C</i> &times; ${m.n}</p>`;
+    out.mathTwo = `<li>With a 0% return after inflation, you simply divide: ${num(FV)} &divide; ${m.n} = <b>${money(m.P)}</b></li>`;
+  } else {
+    const growW = Math.pow(1 + m.rw, m.n), less = growW - 1, top = FV * m.rw;
+    out.mathEqTwo = `<p class="eq">${num(FV)} = <span class="frac"><span><i>C</i></span><span>${rwDec}</span></span><span class="paren">(</span>(${g(m.rw)})<sup>${m.n}</sup> &minus; 1<span class="paren">)</span></p>`;
+    out.mathTwo = [
+      `(${g(m.rw)})<sup>${m.n}</sup> = ${six(growW)}, and ${six(growW)} &minus; 1 = ${six(less)}`,
+      `${num(FV)} &times; ${rwDec} = ${cents(top)}`,
+      `${cents(top)} &divide; ${six(less)} = <b>${money(m.P)}</b>`
+    ].map(s => `<li>${s}</li>`).join('');
+  }
+  out.guessLine = '';
+  if (S.guessed && S.guess > 0) {
+    const ratio = m.T / S.guess;
+    const base = `You guessed <b>${money(S.guess)}</b>. `;
+    if (ratio >= .9 && ratio <= 1.1) out.guessLine = base + 'Your target is within 10% of that, a close call.';
+    else if (ratio > 1.1) out.guessLine = base + `Your target is about <b>${ratio.toFixed(1).replace(/\.0$/, '')}\u00d7</b> that.`;
+    else out.guessLine = base + `Your target is about <b>${Math.round((1 - ratio) * 100)}% lower</b>.`;
+  }
+  out.compareLine = '';
+  if (S.inflation > 0 && m.W > 0) {
+    const nominal = Math.round(pvDue(m.W, S.retReturn / 100, m.N) / 1000) * 1000;
+    const supports = m.W * nominal / Math.max(m.T, 1e-9);
+    const diff = Math.abs(target - nominal);
+    const phrase = otherYearly > 0 ? `that plus your ${money(otherYearly)} a year in other income would only cover about` : `that would only support about`;
+    const goal = m.W + otherYearly;
+    out.compareLine = `If you <b>ignored inflation</b> and used ${S.retReturn}%, your target would be <b>${money(nominal)}</b> (about ${money(diff)} ${target >= nominal ? 'less' : 'more'}). In today&rsquo;s dollars, ${phrase} <b>${money(supports + otherYearly)}</b> a year${target > nominal ? `, falling short of your ${money(goal)} goal` : ''}.`;
+  }
+  document.querySelectorAll('[data-out]').forEach(el => { const v = out[el.dataset.out]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll('[data-out-wrap]').forEach(el => { el.hidden = !out[el.dataset.outWrap]; });
+  // Plan slide: if what they've saved already covers the target, one sentence replaces the $0 boxes.
+  const covered = m.P === 0 && m.fromSaved >= m.T;
+  document.querySelector('#plan .plan-amount').hidden = covered;
+  document.querySelector('#plan .contributions').hidden = covered || !(m.emp > 0);
+  // Close an info note when the line holding its button is hidden.
+  document.querySelectorAll('#plan .info').forEach(b => {
+    if (b.closest('[hidden]')) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; }
+  });
+  if (covered) document.querySelector('#plan [data-out="planLine"]').innerHTML =
+    `What you&rsquo;ve already saved covers your target at a ${(m.rw * 100).toFixed(1).replace(/\.0$/, '')}% return after inflation, so there&rsquo;s no yearly amount to save.`;
+}
+
+const fmtInput = (k, t) => {
+  if (k === 'guess' && !S[k]) return '';
+  if (k === 'monthly' && !S.spendSet) return '';
+  if (k === 'other' && !S.other) return '';
+  return t === 'money' ? Math.round(S[k]).toLocaleString('en-US') : String(S[k]);
+};
+const inputs = [...document.querySelectorAll('[data-bind]')];
+const MIN_CH = { money: 3, int: 2, pct: 1.4 };
+function sizeInput(i) {
+  i.style.width = `${Math.max(MIN_CH[i.dataset.type] || 2, i.value.length) + 0.6}ch`;
+}
+function syncInputs(except) {
+  inputs.forEach(i => { if (i !== except) i.value = fmtInput(i.dataset.bind, i.dataset.type); sizeInput(i); });
+}
+function formatMoneyInput(i) {
+  const value = i.value;
+  const start = i.selectionStart ?? value.length;
+  const end = i.selectionEnd ?? start;
+  const digitsBefore = position => value.slice(0, position).replace(/\D/g, '').length;
+  const startDigits = digitsBefore(start), endDigits = digitsBefore(end);
+  const digits = value.replace(/\D/g, '');
+  i.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const cursorPosition = count => {
+    if (!count) return 0;
+    let seen = 0;
+    for (let index = 0; index < i.value.length; index++) {
+      if (/\d/.test(i.value[index]) && ++seen === count) return index + 1;
+    }
+    return i.value.length;
+  };
+  i.setSelectionRange(cursorPosition(startDigits), cursorPosition(endDigits));
+}
+inputs.forEach(i => {
+  i.addEventListener('input', () => {
+    clearTimeout(chartTimer);
+    if (wrkRaf || yrsRaf) finishMotion();
+    if (i.dataset.type === 'money') formatMoneyInput(i);
+    sizeInput(i);
+    const raw = i.value.replace(/[^0-9.]/g, '');
+    if (i.dataset.bind === 'monthly' && idx === 0 && !Number(raw)) {
+      S.spendSet = false; $('next').disabled = true;
+      updateText(model()); drawSpend(); return;
+    }
+    const blankZero = i.dataset.bind === 'other' || i.dataset.bind === 'saved';
+    if ((raw === '' || raw === '.') && !blankZero) return;
+    let v = raw === '' || raw === '.' ? 0 : i.dataset.type === 'int' ? parseInt(raw, 10) : parseFloat(raw);
+    if (!isFinite(v)) return;
+    const cap = MONEY_MAX[i.dataset.bind];
+    if (cap && v > cap) { v = cap; i.value = cap.toLocaleString('en-US'); sizeInput(i); }
+    const lim = LIMITS[i.dataset.bind];
+    if (lim && (v < lim[0] || v > lim[1])) return;
+    if (i.dataset.type === 'pct') v = Math.min(v, /^match\d?Pct$/.test(i.dataset.bind) ? 200 : 20);
+    S[i.dataset.bind] = v;
+    scenEdited(i.dataset.bind, v);
+    if (i.dataset.bind === 'monthly' && !S.spendSet) { S.spendSet = true; $('next').disabled = false; }
+    syncInputs(i);
+    const m = model();
+    updateText(m);
+    syncScen(m);
+    const bind = i.dataset.bind;
+    chartTimer = setTimeout(() => { refresh(); if (bind === 'age' || bind === 'retire' || bind === 'end') flashAges(); }, 450);
+  });
+  i.addEventListener('focus', () => {
+    if (i.dataset.bind === 'saved' && !S.saved) { i.value = ''; sizeInput(i); }
+  });
+  i.addEventListener('blur', () => { syncInputs(); refresh(); });
+  i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) i.blur(); });
+});
+
+const chipNone = document.getElementById('chip-none');
+const kindChips = [...document.querySelectorAll('[data-kind]')];
+function syncChips() {
+  kindChips.forEach(c => c.setAttribute('aria-pressed', S[c.dataset.kind]));
+  chipNone.setAttribute('aria-pressed', !S.hasMatch && !S.hasAuto);
+  // One sentence: the salary, then the match and/or the automatic contribution, joined with "and adds" when both apply.
+  document.getElementById('emp-sentence').hidden = !S.hasMatch && !S.hasAuto;
+  document.getElementById('row-match').hidden = !S.hasMatch;
+  document.getElementById('row-auto').hidden = !S.hasAuto;
+  document.getElementById('auto-and').hidden = !S.hasMatch;
+  document.getElementById('auto-lead').hidden = S.hasMatch;
+  document.getElementById('row-setups').hidden = !S.hasMatch;
+  document.querySelectorAll('[data-show-when]').forEach(el => {
+    const w = el.dataset.showWhen;
+    el.hidden = w === 'employer' ? !(S.hasMatch || S.hasAuto) : w === 'match2' ? !(S.hasMatch && S.match2On) : !S[w];
+  });
+  document.getElementById('row-match2').hidden = !S.match2On;
+  document.getElementById('toggle-match2').textContent = S.match2On ? 'Remove the second level' : '+ Add a second level';
+  const cur = [S.matchPct, S.matchCap, ...(S.match2On ? [S.match2Pct, S.match2Cap] : [])].join(',');
+  presetChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.preset === cur));
+}
+const presetChips = [...document.querySelectorAll('[data-preset]')];
+chipNone.addEventListener('click', () => { S.hasMatch = S.hasAuto = false; syncChips(); refresh(); });
+kindChips.forEach(c => c.addEventListener('click', () => {
+  const firstContribution = idx === 8 && model().emp === 0;
+  S[c.dataset.kind] = !S[c.dataset.kind];
+  syncChips(); refresh();
+  if (firstContribution && canReplay(8)) showYears(8, true);
+}));
+presetChips.forEach(c => c.addEventListener('click', () => {
+  const [a, b, p2, c2] = c.dataset.preset.split(',').map(Number);
+  S.matchPct = a; S.matchCap = b; S.match2On = p2 != null;
+  if (S.match2On) { S.match2Pct = p2; S.match2Cap = c2; }
+  syncInputs(); syncChips(); refresh();
+}));
+document.getElementById('toggle-match2').addEventListener('click', () => { S.match2On = !S.match2On; syncChips(); refresh(); });
+
+// Scenarios: change one answer, then say what it did to the yearly savings.
+const scenOut = document.getElementById('scen-out');
+const scenBtns = [...document.querySelectorAll('[data-scen]')];
+const SCEN = {
+  sooner: () => { S.age = Math.max(LIMITS.age[0], S.age - 5); return `Starting at ${S.age}`; },
+  later:  () => { S.age = Math.min(S.age + 5, model().retire - 1); return `Starting at ${S.age}`; },
+  spend:  () => { S.monthly = Math.max(0, S.monthly - 10000 / 12); return `Spending ${money(S.monthly * 12)} a year`; },
+};
+// Each scenario is a toggle. Turning one on remembers the answers it changes; turning it off puts them back.
+let scenBase = null;
+const baseModel = () => scenBase ? { m: model({ ...liveState, ...scenBase }), age: scenBase.age } : null;
+const scenOn = new Set();
+const SCEN_FIELDS = { sooner: 'age', later: 'age', spend: 'monthly' };
+function applyScen() {
+  Object.assign(S, scenBase);
+  const what = [];
+  for (const k of scenOn) what.push(SCEN[k]());
+  return what;
+}
+function scenMessage(what) {
+  if (!scenOn.size) { scenOut.textContent = 'Tap a scenario to try it. Tap it again to go back to your answers.'; return; }
+  const b = model({ ...S, ...scenBase }), m = model(), k = v => money(Math.round(v / 1000) * 1000);
+  const out = [what.join(' and ') + ':'];
+  const dT = m.T - b.T, dO = m.own - b.own;
+  if (Math.abs(dT) >= 1000) out.push(`your target would be <b>${k(m.T)}</b>, <b>${k(Math.abs(dT))} ${dT < 0 ? 'less' : 'more'}</b> than with your answers.`);
+  const vs = Math.abs(dT) >= 1000 ? '' : ' than with your answers';
+  if (Math.abs(dO) >= 5) out.push(`${out.length > 1 ? 'You' : 'you'}&rsquo;d save <b>${round5(m.own)}</b> a year, <b>${round5(Math.abs(dO))} ${dO < 0 ? 'less' : 'more'}</b>${vs}.`);
+  else if (m.fullMatch) out.push(`${out.length > 1 ? 'You' : 'you'}&rsquo;d still put in <b>${round5(m.own)}</b> a year to get the full match.`);
+  else out.push(`${out.length > 1 ? 'Your' : 'your'} yearly amount stays about the same.`);
+  if (m.extra > 1 && Math.abs(m.surplus - b.surplus) >= 1000) out.push(`By ${m.retire} you&rsquo;d have about <b>${k(m.surplus)}</b> more than your target.`);
+  scenOut.innerHTML = out.join(' ');
+}
+function syncScenBtns() { scenBtns.forEach(b => b.setAttribute('aria-pressed', scenOn.has(b.dataset.scen))); }
+scenBtns.forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.scen;
+  if (scenOn.has(k)) scenOn.delete(k);
+  else {
+    if (!scenBase) scenBase = { age: S.age, monthly: S.monthly };
+    if (k === 'sooner') scenOn.delete('later');
+    if (k === 'later') scenOn.delete('sooner');
+    scenOn.add(k);
+  }
+  const what = applyScen();
+  if (!scenOn.size) scenBase = null;
+  syncScenBtns(); scenMessage(what);
+  syncInputs(); syncChips(); refresh();
+}));
+// Typing over a field a scenario changed makes that the new answer and turns the scenario off.
+function scenEdited(field, v) {
+  if (!scenBase || !(field in scenBase)) return;
+  scenBase[field] = v;
+  for (const k of [...scenOn]) if (SCEN_FIELDS[k] === field) scenOn.delete(k);
+  if (!scenOn.size) scenBase = null;
+  syncScenBtns(); scenMessage(scenOn.size ? applyScen() : []);
+}
+function syncScen(m) {
+  const B = scenBase || S;
+  scenBtns.find(b => b.dataset.scen === 'sooner').disabled = !scenOn.has('sooner') && B.age - 5 < LIMITS.age[0];
+  scenBtns.find(b => b.dataset.scen === 'later').disabled = !scenOn.has('later') && B.age + 5 >= m.retire;
+  scenBtns.find(b => b.dataset.scen === 'spend').disabled = !scenOn.has('spend') && B.monthly <= 0;
+}
+
+const narrow = matchMedia('(max-width: 599px)').matches;
+const stageSvg = document.getElementById('chart');
+const charts = {
+  stage: { svg: stageSvg, w: 600, h: 400, ratio: .7, maxH: narrow ? .34 : .44 },
+};
+let svg = stageSvg, VW = 600, VH = 400;
+const PL = 54, PR = 24, PT = 34, PB = 30;
+function sizeCharts() {
+  for (const c of Object.values(charts)) {
+    c.w = Math.max(280, Math.round(c.svg.getBoundingClientRect().width || 600));
+    c.h = Math.round(Math.min(c.w * c.ratio, innerHeight * c.maxH));
+    c.svg.setAttribute('viewBox', `0 0 ${c.w} ${c.h}`);
+  }
+}
+const NS = 'http://www.w3.org/2000/svg';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = { ink: css('--ink'), accent: css('--accent'), sky: css('--chart-sky'), gold: css('--gold'), mist: css('--mist'), line: css('--line'), muted: css('--muted'), paper: css('--paper') };
+const FONT = 'Source Sans 3, system-ui, sans-serif';
+const SERIF = 'Source Serif 4, Georgia, serif';
+function el(tag, attrs, text, parent = svg) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (tag === 'text' && String(text).includes('$')) e.classList.add('money-label');
+  parent.appendChild(e);
+  return e;
+}
+const label = (x, y, t, o = {}) => el('text', { x, y, 'font-size': 13, 'font-weight': 700, fill: C.ink, 'font-family': FONT, ...o }, t);
+
+const SCENES = {
+  intro: { acc: 1, draw: 1, marks: 1, simple: 1 },
+  one:   { acc: 1, accOp: .22, draw: 1, peak: 1, lbl: 1, inc: 1 },
+  two:   { acc: 1, draw: 1, peak: 1, labels: 1, emp: 1, reveal: 1 },
+};
+const FLAGS = ['grow', 'ageNow', 'ages', 'fill', 'acc', 'accOp', 'draw', 'inc', 'lbl', 'band', 'peak', 'labels', 'emp', 'marks', 'simple', 'reveal', 'guessLn', 'yMax', 'empLbl'];
+const sceneFor = (name, m, S = liveState) => {
+  const s = { grow: 0, ageNow: 0, ages: 0, fill: 0, acc: 0, accOp: 1, draw: 0, inc: 0, lbl: 0, band: 0, peak: 0, labels: 0, emp: 0, marks: 0, simple: 0, reveal: 0, guessLn: 0, empLbl: 0, ...SCENES[name] };
+  if (name === 'one') { s.reveal = S.revealed ? 1 : 0; s.guessLn = S.revealed && S.guessed ? 1 : 0; s.fill = S.spendSet ? 1 : 0; s.ages = idx >= 2 ? 1 : 0; s.grow = idx >= 3 ? 1 : 0; }
+  // Age tags stay once question 3 has set them, through the reveal and step two.
+  if (name === 'two') { s.ages = 1; s.grow = 1; s.ageNow = 1; }
+  // Employer question: name what the employer adds, on the working side.
+  if (name === 'two' && idx === REVEAL + 4 && (S.hasMatch || S.hasAuto)) s.empLbl = 1;
+  const g = S.revealed && S.guessed ? S.guess : 0;
+  const gb = name === 'two' && idx >= PLAN ? baseModel() : null;
+  s.yMax = Math.max(200000, niceCeil(Math.max(m.T, m.fromSaved, g, gb ? gb.m.T : 0) * 1.15));
+  // Question 4: hold the axis where it was when the question opened, so a higher return
+  // visibly lowers the peak instead of the axis rescaling to hide it. It only grows if the peak would hit the top.
+  if (name === 'one' && idx === 3 && !S.revealed) {
+    if (!q4Max || m.T * 1.05 > q4Max) q4Max = s.yMax;
+    s.yMax = q4Max;
+  } else if (name !== 'intro') q4Max = 0;
+  return s;
+};
+function niceCeil(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const k of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * p >= v) return k * p;
+  return 10 * p;
+}
+
+function render(s, m, chart, S = liveState) {
+  svg = chart.svg; VW = chart.w; VH = chart.h;
+  svg.querySelectorAll(':scope > :not(desc)').forEach(n => n.remove());
+  // While a scenario is on, the chart also traces the person's own answers, so the axis covers both.
+  const ghost = chart.svg === stageSvg && activeName === 'two' && idx >= PLAN ? baseModel() : null;
+  const A0 = Math.min(S.age, ghost ? ghost.age : S.age, m.retire - 10) - 2, A1 = m.end + 2;
+  const x = a => PL + (a - A0) / (A1 - A0) * (VW - PL - PR);
+  const y = v => PT + (1 - Math.max(0, Math.min(v, s.yMax)) / s.yMax) * (VH - PT - PB);
+  const stepOne = chart.svg === stageSvg && activeName === 'one';
+  // Step two: if what they've already saved grows past the target, the retired line starts from
+  // that bigger balance (and may not run out), instead of from the target.
+  // Step two's first question still uses the example return, so the working line stays dotted
+  // and nothing claims the target is passed until they reach the return question.
+  const tentative = chart.svg === stageSvg && activeName === 'two' && idx <= REVEAL + 1;
+  const over = chart.svg === stageSvg && activeName === 'two' && !tentative && m.fromSaved > m.T * 1.001;
+  const B0 = over ? m.fromSaved : m.T;
+  const pillOn = chart.svg === stageSvg && activeName === 'two' && S.saved > 0 ? s.ageNow : 0;
+  if (chart.svg === stageSvg) { spendNote = ''; overNote = ''; saveNote = ''; }
+  const showBreakdown = chart.svg !== stageSvg || (activeName === 'two' && idx >= PLAN);
+  const showEmp = s.emp * (m.emp > 0 ? 1 : 0) * Number(showBreakdown);
+  const ownP = m.total - m.emp * showEmp;
+
+  const gstep = niceCeil(s.yMax / 4.5);
+  for (let v = 0; v <= s.yMax + 1; v += gstep) {
+    el('line', { x1: PL, x2: VW - PR, y1: y(v), y2: y(v), stroke: C.line });
+    const under = pillOn > 0.01 && Math.abs(y(v) - y(S.saved)) < 14;
+    if (s.reveal > 0.01) el('text', { x: PL - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: C.muted, 'font-family': FONT, opacity: s.reveal * (under ? 1 - pillOn : 1) }, v === 0 ? '$0' : short(v));
+  }
+  if (s.reveal < 0.99) {
+    const o = { 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: C.muted, 'font-family': FONT, opacity: 1 - s.reveal };
+    el('text', { x: PL - 8, y: PT + 4, ...o }, 'More');
+    el('text', { x: PL - 8, y: y(0) + 4, ...o }, 'Less');
+  }
+  const tick = (A1 - A0) > 50 ? 10 : 5;
+  const showAges = chart.svg === stageSvg && s.ages > 0.01;
+  for (let a = Math.ceil(A0 / tick) * tick; a <= A1; a += tick) {
+    // Make room for the age tags: fade ticks that sit under them.
+    const near = showAges && (Math.abs(x(a) - x(m.retire)) < 22 || Math.abs(x(a) - x(m.end)) < 22);
+    const nearNow = chart.svg === stageSvg && s.ageNow > 0.01 && Math.abs(x(a) - x(S.age)) < 22;
+    el('text', { x: x(a), y: VH - 8, 'text-anchor': 'middle', 'font-size': 12, fill: C.muted, 'font-family': FONT, opacity: near ? 1 - s.ages : nearNow ? 1 - s.ageNow : 1 }, a);
+  }
+
+  if (s.band > 0.01) {
+    el('rect', { x: x(m.retire), y: PT, width: x(m.end) - x(m.retire), height: y(0) - PT, fill: C.mist, opacity: s.band });
+    el('line', { x1: x(m.end), x2: x(m.end), y1: PT, y2: y(0), stroke: C.ink, 'stroke-dasharray': '3 4', opacity: .45 * s.band });
+    label((x(m.retire) + x(m.end)) / 2, y(0) - 10, m.N + ' years to cover', { 'text-anchor': 'middle', opacity: s.band });
+  }
+
+  el('line', { x1: x(m.retire), x2: x(m.retire), y1: PT - 8, y2: y(0), stroke: C.ink, 'stroke-dasharray': '3 4', opacity: .45 });
+  label(x(m.retire) - 8, PT - 14, 'WORKING', { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, 'letter-spacing': '.06em' });
+  label(x(m.retire) + 8, PT - 14, 'RETIRED', { 'font-size': 12, fill: C.muted, 'letter-spacing': '.06em' });
+
+  const bal = k => S.saved * Math.pow(1 + m.rw, k) + m.total * fv(m.rw, k);
+  const ownC = k => S.saved + ownP * k;
+  const allC = k => S.saved + m.total * k;
+  if (s.acc > 0.01) {
+    const endA = S.age + (m.retire - S.age) * s.acc;
+    const pts = [];
+    for (let a = S.age; a < endA; a += 0.5) pts.push(a);
+    pts.push(endA);
+    const fwd = f => pts.map(a => `${x(a).toFixed(1)},${y(f(a - S.age)).toFixed(1)}`).join(' L');
+    const back = f => pts.slice().reverse().map(a => `${x(a).toFixed(1)},${y(f(a - S.age)).toFixed(1)}`).join(' L');
+    const ao = s.accOp;
+    if (s.simple > 0.5) {
+      el('path', { d: `M${fwd(bal)} L${x(endA)},${y(0)} L${x(S.age)},${y(0)} Z`, fill: C.ink, opacity: .09 });
+    } else if (showBreakdown) {
+      // Step two: the fills sweep in from today toward the peak.
+      const sw = svg === stageSvg ? 1 - Math.pow(1 - sweepT, 3) : 1;
+      let g = svg;
+      if (sw < 1) {
+        const cid = 'sw-' + svg.id, cp = el('clipPath', { id: cid });
+        const cx1 = x(S.age + (m.retire - S.age) * sw);
+        el('rect', { x: 0, y: 0, width: cx1, height: VH }, null, cp);
+        g = el('g', { 'clip-path': `url(#${cid})` });
+      }
+      el('path', { d: `M${fwd(bal)} L${back(allC)} Z`, fill: C.gold, opacity: .9 * ao }, null, g);
+      if (showEmp > 0.01) el('path', { d: `M${fwd(allC)} L${back(ownC)} Z`, fill: C.sky, opacity: showEmp * ao }, null, g);
+      el('path', { d: `M${fwd(ownC)} L${x(endA)},${y(0)} L${x(S.age)},${y(0)} Z`, fill: C.ink, opacity: ao }, null, g);
+    }
+    el('path', { d: `M${fwd(bal)}`, fill: 'none', stroke: C.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round', ...(stepOne || tentative ? { 'stroke-dasharray': '3 5', 'stroke-linecap': 'round' } : {}), opacity: stepOne || tentative ? .65 : Math.max(ao, .35) });
+    if (showBreakdown && s.labels > 0.05 && m.n >= 4) {
+      const la = S.age + m.n * 0.8, k = la - S.age;
+      const o = { 'text-anchor': 'middle', opacity: s.labels * (svg === stageSvg ? clamp01((sweepT - .7) / .3) : 1) };
+      if (y(0) - y(ownC(k)) > 20) label(x(la), (y(ownC(k)) + y(0)) / 2 + 4, 'You', { ...o, fill: C.paper });
+      if (y(allC(k)) - y(bal(k)) > 20) label(x(la), (y(bal(k)) + y(allC(k))) / 2 + 4, 'Growth', o);
+    }
+  }
+
+  if (s.draw > 0.01) {
+    const B = k => Math.max(0, B0 * Math.pow(1 + m.rr, k) - m.W * (1 + m.rr) * fv(m.rr, k));
+    const endA = m.retire + m.N * s.draw;
+    let d = '';
+    for (let a = m.retire; a < endA; a += 0.5) d += (d ? ' L' : 'M') + `${x(a).toFixed(1)},${y(B(a - m.retire)).toFixed(1)}`;
+    d += (d ? ' L' : 'M') + `${x(endA).toFixed(1)},${y(B(endA - m.retire)).toFixed(1)}`;
+    // Change screen: the whole chart is filled in. The retired side uses step one's tint, not the working colours.
+    const fullR = chart.svg === stageSvg && activeName === 'two' && idx === CHANGE;
+    if (fullR) el('path', { d: d + ` L${x(endA)},${y(0)} L${x(m.retire)},${y(0)} Z`, fill: C.sky, opacity: .2 * s.draw });
+    else if (!stepOne) el('path', { d: d + ` L${x(endA)},${y(0)} L${x(m.retire)},${y(0)} Z`, fill: C.ink, opacity: .09 * s.draw });
+    else if (s.fill > 0.01) {
+      // Step one: once spending is entered, tint the retired side, sweeping from the peak toward the end age.
+      const endF = m.retire + m.N * Math.min(s.draw, s.fill);
+      let f = '';
+      for (let a = m.retire; a < endF; a += 0.5) f += (f ? ' L' : 'M') + `${x(a).toFixed(1)},${y(B(a - m.retire)).toFixed(1)}`;
+      f += (f ? ' L' : 'M') + `${x(endF).toFixed(1)},${y(B(endF - m.retire)).toFixed(1)}`;
+      el('path', { d: f + ` L${x(endF)},${y(0)} L${x(m.retire)},${y(0)} Z`, fill: C.sky, opacity: .2 });
+    }
+    el('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round', ...(stepOne ? { 'stroke-dasharray': '3 5', 'stroke-linecap': 'round' } : {}), opacity: Math.min(stepOne ? .65 : 1, s.draw * 1.5) });
+    if (s.draw > .95) el('circle', { cx: x(m.end), cy: y(B(m.N)), r: 4, fill: C.ink });
+    if (over && s.draw > .95) {
+      // Where their savings pass the target: a dot on the working line and a dashed guide across to the target.
+      let ka = 0;
+      while (ka < m.n && S.saved * Math.pow(1 + m.rw, ka) < m.T) ka += 0.05;
+      const px = x(S.age + ka), py = y(m.T);
+      el('line', { x1: px, x2: x(m.retire), y1: py, y2: py, stroke: C.ink, 'stroke-dasharray': '3 4', opacity: .5 });
+      el('circle', { cx: px, cy: py, r: 5, fill: C.paper, stroke: C.ink, 'stroke-width': 2 });
+      // The words go in the note under the chart, where they can't collide with the lines.
+      const left = B(m.N);
+      const rwPct = Math.round(m.rw * 1000) / 10;
+      overNote = `At a ${rwPct}% return after inflation, what you\u2019ve saved grows past your ${short(m.T)} target by age ${Math.round(S.age + ka)}.` +
+        (left > 0 ? `<span>At that pace, about ${short(left)} would be left at ${Math.round(m.end)}.</span>` : '');
+    }
+
+
+  }
+
+  if (stepOne && !S.revealed && S.spendSet && s.fill > .6) {
+    // The retired side is spending: say how much, beside the line.
+    const o = clamp01((s.fill - .75) / .25), fs = 15, rx = VW - PR;
+    const l1 = `Spending ${money(S.monthly)} a month`;
+    const l2 = S.other > 0 ? (m.W > 0 ? `Savings cover ${money(m.W / 12)} of it` : 'Other income covers it all') : '';
+    if (VW < 500) {
+      // No room beside the line on small charts: the note under the chart says it.
+      if (o > 0) spendNote = l1 + (l2 ? `<span>${l2}</span>` : '');
+    } else {
+      const halo = { stroke: C.paper, 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' };
+      const t1 = label(rx, 0, l1, { 'font-size': fs, 'text-anchor': 'end', opacity: o, ...halo });
+      const t2 = l2 ? label(rx, 0, l2, { 'font-size': fs - 2, 'font-weight': 600, fill: C.muted, 'text-anchor': 'end', opacity: o, ...halo }) : null;
+      // Locked to the peak: always the same distance below "Your target", on the right, no exceptions.
+      // If a steep return bends the line up into it, the white outline keeps the text readable.
+      const ly = y(m.T) + 40;
+      t1.setAttribute('y', ly);
+      if (t2) t2.setAttribute('y', ly + fs + 6);
+    }
+  }
+  if (chart.svg === stageSvg && activeName === 'two' && S.spendSet && VW >= 500 && s.draw > .95) {
+    // Step two keeps a quieter version of step one's spending label, in the same spot.
+    label(VW - PR, y(m.T) + 40, `Spending ${money(S.monthly)} a month`, { 'font-size': 13.5, 'font-weight': 600, fill: C.muted, 'text-anchor': 'end', stroke: C.paper, 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
+  }
+  if (chart.svg === stageSvg && s.empLbl > 0.01) {
+    // Employer question: what the employer adds, top left on the working side,
+    // where the plan's yearly amount appears next. The swatch matches "Employer adds" in the legend.
+    const L = model();
+    const txt = `Your employer adds ${round5(L.emp)} a year`;
+    if (L.emp <= 0) { /* nothing to name, for example when savings already cover the target */ }
+    else if (VW < 500) saveNote = txt;
+    else {
+      const sx = PL + 10, sy = y(m.T) - 10, o = s.empLbl;
+      el('rect', { x: sx, y: sy - 11, width: 12, height: 12, rx: 3, fill: C.sky, opacity: o });
+      label(sx + 19, sy, txt, { 'font-size': 16, 'font-family': SERIF, fill: C.accent, opacity: o, stroke: C.paper, 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
+    }
+  }
+  if (chart.svg === stageSvg && s.grow > 0.01 && s.draw > .95 && m.N >= 4) {
+    // Question 4: name the growth that bends the retired line, written along the line just inside it.
+    const pct = Math.round(m.rr * 1000) / 10;
+    const txt = pct > 0 ? `Earning ${pct}% a year after inflation` : pct < 0 ? `Losing ${-pct}% a year to inflation` : 'Earning nothing after inflation';
+    if (VW < 500) {
+      if (!S.revealed && activeName === 'one') spendNote += `<span>${txt}</span>`;
+    } else {
+      const Bf = k => Math.max(0, B0 * Math.pow(1 + m.rr, k) - m.W * (1 + m.rr) * fv(m.rr, k));
+      // Text follows a copy of the line shifted just inside the tint, so it bends with the curve.
+      const pid = 'grow-path-' + svg.id;
+      // Offset each point along the line's normal (not straight down), so the gap stays even where the line is steep.
+      const P = [];
+      for (let i = 0; i <= 60; i++) { const a = m.N * i / 60; P.push([x(m.retire + a), y(Bf(a))]); }
+      let d = '';
+      P.forEach(([px, py], i) => {
+        const [ax, ay] = P[Math.max(0, i - 1)], [bx, by] = P[Math.min(P.length - 1, i + 1)];
+        const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1;
+        d += (d ? ' L' : 'M') + `${(px - dy / l * 15).toFixed(1)},${(py + dx / l * 15).toFixed(1)}`;
+      });
+      el('path', { id: pid, d, fill: 'none', stroke: 'none' });
+      // Placed on the lower half of the line, away from the spending label near the peak.
+      const t = el('text', { 'font-size': 12.5, 'font-weight': 600, fill: C.ink, 'font-family': FONT, opacity: s.grow }, null);
+      el('textPath', { href: '#' + pid, startOffset: '96%', 'text-anchor': 'end' }, txt, t);
+    }
+  }
+  if (chart.svg === stageSvg && activeName === 'two' && idx >= REVEAL + 2 && s.acc > 0.99 && m.n >= 6) {
+    const pct = Math.round(m.rw * 1000) / 10;
+    const txt = pct > 0 ? `Growing ${pct}% a year after inflation` : pct < 0 ? `Losing ${-pct}% a year to inflation` : 'Growing nothing after inflation';
+    if (VW < 500) { if (idx === REVEAL + 2) saveNote = txt; }
+    else {
+      const bw = k => S.saved * Math.pow(1 + m.rw, k) + m.total * fv(m.rw, k);
+      const pid = 'grow-w-' + svg.id, P = [];
+      for (let i = 0; i <= 60; i++) { const k = m.n * i / 60; P.push([x(S.age + k), y(bw(k))]); }
+      let d = '';
+      P.forEach(([px, py], i) => {
+        const [ax, ay] = P[Math.max(0, i - 1)], [bx, by] = P[Math.min(P.length - 1, i + 1)];
+        const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1;
+        d += (d ? ' L' : 'M') + `${(px + dy / l * 7).toFixed(1)},${(py - dx / l * 7).toFixed(1)}`;
+      });
+      el('path', { id: pid, d, fill: 'none', stroke: 'none' });
+      const t = el('text', { 'font-size': 12.5, 'font-weight': 600, fill: C.ink, 'font-family': FONT, stroke: C.paper, 'stroke-width': 4, 'paint-order': 'stroke' }, null);
+      el('textPath', { href: '#' + pid, startOffset: '50%', 'text-anchor': 'middle' }, txt, t);
+    }
+  }
+  if (pillOn > 0.01) {
+    // Step two: what they've saved so far, as a tag on the dollar axis, like the age tags.
+    const t = short(S.saved), w = Math.min(PL - 2, t.length * 7 + 12), py = y(S.saved), right = PL - 2;
+    el('line', { x1: right, x2: x(S.age), y1: py, y2: py, stroke: C.ink, 'stroke-width': 1.5, opacity: pillOn });
+    el('rect', { x: right - w, y: py - 10, width: w, height: 20, rx: 10, fill: C.ink, opacity: pillOn });
+    el('text', { x: right - w / 2, y: py + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.paper, 'font-family': FONT, opacity: pillOn }, t);
+  }
+  if (showAges) {
+    // Question 3: the ages they chose, as tags on the axis that slide when the answer changes.
+    // Step two adds a third tag at their current age.
+    const tags = [[m.retire, s.ages], [m.end, s.ages]];
+    if (s.ageNow > 0.01) tags.push([S.age, s.ageNow]);
+    for (const [a, op] of tags) {
+      const t = String(Math.round(a)), w = t.length * 8 + 14, cxA = Math.max(PL + w / 2 - 6, x(a)), lift = (1 - op) * 6;
+      el('line', { x1: cxA, x2: cxA, y1: y(0), y2: VH - 22 + lift, stroke: C.ink, 'stroke-width': 1.5, opacity: op });
+      el('rect', { x: cxA - w / 2, y: VH - 23 + lift, width: w, height: 20, rx: 10, fill: C.ink, opacity: op });
+      el('text', { x: cxA, y: VH - 9 + lift, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.paper, 'font-family': FONT, opacity: op }, t);
+    }
+  }
+  if (s.peak > 0.01) {
+    el('circle', { cx: x(m.retire), cy: y(m.T), r: 6, fill: C.paper, stroke: C.ink, 'stroke-width': 2.5, opacity: s.peak });
+    if (ghost) {
+      const g = ghost.m, a0 = ghost.age, pts = [];
+      const gb = k => S.saved * Math.pow(1 + g.rw, k) + g.P * fv(g.rw, k);
+      for (let a = a0; a < g.retire; a += 0.5) pts.push(`${x(a).toFixed(1)},${y(gb(a - a0)).toFixed(1)}`);
+      const G0 = Math.max(g.T, g.fromSaved);
+      const gr = k => Math.max(0, G0 * Math.pow(1 + g.rr, k) - g.W * (1 + g.rr) * fv(g.rr, k));
+      for (let k = 0; k <= g.N; k += 0.5) pts.push(`${x(g.retire + k).toFixed(1)},${y(gr(k)).toFixed(1)}`);
+      el('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round', opacity: .55 });
+      el('circle', { cx: x(g.retire), cy: y(G0), r: 4, fill: C.paper, stroke: C.ink, 'stroke-width': 1.5, opacity: .7 });
+      if (Math.abs(y(G0) - y(m.T)) > 4) label(x(g.retire) - 10, y(G0) + 4, 'Your answers', { 'text-anchor': 'end', 'font-size': 12.5, fill: C.muted, stroke: C.paper, 'stroke-width': 4, 'paint-order': 'stroke' });
+    }
+    if (chart.svg === stageSvg && (idx === CHANGE || idx === PLAN)) {
+      const halo = { stroke: C.paper, 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+      const sx = PL + 10, sy = y(m.T) - 10, small = VW < 500, full = idx === CHANGE;
+      const L = model(); // live answers, so the label never shows a number mid-animation
+      const ownM = round5(L.total * monthlyFactor(L.rw));
+      if (small && !full) { /* the plan card sits right under the chart on phones */ }
+      else if (small) {
+        saveNote = L.total === 0 ? 'No yearly saving needed' : `Save ${round5(L.total)} a year<span>About ${ownM} a month, deposited monthly${L.emp > 0 ? `. You ${round5(L.own)}, your employer ${round5(L.emp)}.` : ''}${ghost ? `<br>Your answers: ${round5(ghost.m.total)} a year` : ''}</span>`;
+      } else {
+      if (L.total === 0) el('text', { x: sx, y: sy, 'font-size': small ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, ...halo }, 'No yearly saving needed');
+      else {
+        el('text', { x: sx, y: sy, 'font-size': 16, 'font-weight': 700, fill: C.accent, 'font-family': SERIF, ...halo }, `Save ${round5(L.total)} a year`);
+        if (full) {
+        el('text', { x: sx, y: sy + 21, 'font-size': 13.5, fill: C.ink, ...halo }, `About ${ownM} a month, deposited monthly`);
+        let ly2 = sy + 21;
+        if (L.emp > 0) el('text', { x: sx, y: ly2 += 18, 'font-size': 13.5, fill: C.muted, ...halo }, `You ${round5(L.own)}, your employer ${round5(L.emp)}`);
+        if (ghost) el('text', { x: sx, y: ly2 + 20, 'font-size': 13.5, 'font-weight': 600, fill: C.muted, ...halo }, `Your answers: ${round5(ghost.m.total)} a year`);
+        }
+      }
+      }
+    }
+    if (!over) el('text', { x: x(m.retire) + 12, y: y(m.T) - 10, 'font-size': 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: s.peak }, s.reveal > 0.5 ? short(m.T) + ' target' : 'Your target');
+  }
+
+  if (s.guessLn > 0.01 && S.guessed) {
+    el('line', { x1: PL, x2: VW - PR, y1: y(S.guess), y2: y(S.guess), stroke: C.gold, 'stroke-width': 2, 'stroke-dasharray': '6 5', opacity: s.guessLn });
+    label(VW - PR, y(S.guess) - 7, 'Your guess ' + short(S.guess), { 'text-anchor': 'end', opacity: s.guessLn });
+  }
+
+  if (svg === stageSvg) document.getElementById('stage-head').style.setProperty('--px', x(m.retire).toFixed(1));
+
+  if (s.marks > 0.01) {
+    const px = x(m.retire), py = y(m.T), o = { opacity: s.marks };
+    const id = 'ah-' + svg.id;
+    const defs = el('defs', {});
+    const mk = el('marker', { id, viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, null, defs);
+    el('path', { d: 'M0,0 L10,5 L0,10 z', fill: C.ink }, null, mk);
+
+    el('circle', { cx: px, cy: py, r: 7, fill: C.paper, stroke: C.ink, 'stroke-width': 2.5, ...o });
+    label(px + 14, py - 22, 'STEP 1', { 'font-size': 12, fill: C.accent, 'letter-spacing': '.08em', ...o });
+    label(px + 14, py - 4, 'Find your target', { 'font-size': 16, 'font-family': SERIF, ...o });
+
+    const k1 = m.n * 0.3;
+    const sx = px - 14, sy = py - 4;
+    const ex = x(S.age + k1);
+    let ey = Math.max(PT + 50, y(bal(k1)) - 34);
+    if (VW < 500) ey = Math.min(ey, py + 14 - 24);
+    ey += 12;
+    const cx = x(S.age + m.n * 0.78), cy = py - 12;
+    el('path', { d: `M${sx},${sy} Q${cx},${cy} ${ex},${ey}`, fill: 'none', stroke: C.ink, 'stroke-width': 1.75, 'stroke-dasharray': '5 5', 'marker-end': `url(#${id})`, ...o });
+    const ly = py + 26, fs = VW < 500 ? 13 : 16, lh = VW < 500 ? 16 : 19;
+    label(x(S.age), ly, 'STEP 2', { 'font-size': 12, fill: C.accent, 'letter-spacing': '.08em', ...o });
+    label(x(S.age), ly + lh, 'Find how much to save', { 'font-size': fs, 'font-family': SERIF, ...o });
+    label(x(S.age), ly + lh * 2, 'to reach your target', { 'font-size': fs, 'font-family': SERIF, ...o });
+  }
+
+  if (svg === stageSvg) {
+    const note = document.getElementById('chart-note');
+    note.hidden = !(stepOne && (S.revealed || spendNote));
+    if (!note.hidden && !S.revealed) note.innerHTML = spendNote;
+    const sn = document.getElementById('save-note');
+    sn.hidden = !saveNote;
+    if (saveNote && sn.innerHTML !== saveNote) sn.innerHTML = saveNote;
+    const on = document.getElementById('over-note');
+    on.hidden = !overNote;
+    if (overNote && on.innerHTML !== overNote) on.innerHTML = overNote;
+    else if (!note.hidden) {
+      const split = S.other > 0;
+      note.innerHTML = `Spend ${money(S.monthly)} a month for ${m.N} ${m.N === 1 ? 'year' : 'years'}.` +
+        (split ? (m.W === 0 ? '<span>Other income covers it all.</span>' : `<span>Other income covers ${money(Math.min(S.other, S.monthly))} a month. Savings cover ${money(m.W / 12)} a month.</span>`) : '');
+    }
+    document.getElementById('lg-emp').hidden = showEmp < 0.5;
+    const legend = document.getElementById('legend');
+    legend.hidden = !showBreakdown;
+    document.getElementById('lg-ghost').hidden = !ghost;
+    legend.style.opacity = showBreakdown && s.acc > 0.5 && s.accOp > 0.6 ? 1 : 0;
+  }
+  return { px: x(m.retire), py: y(m.T) };
+}
+
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = motionPreference.matches;
+const hero = document.getElementById('hero');
+const clamp01 = v => Math.max(0, Math.min(1, v));
+function renderHero() {}
+
+let activeName = 'one', cur = null, goal = null, raf = 0, chartTimer = 0;
+let graphState = { ...S }, graphGoal = { ...S };
+const $ = id => document.getElementById(id);
+const smooth = reduce ? 'auto' : 'smooth';
+const toStage = () => $('card').scrollIntoView({ behavior: smooth, block: 'start' });
+
+function refresh() {
+  clearTimeout(chartTimer);
+  if (idx >= 2 && !yrsRaf && !wrkRaf) {
+    const showPlot = S.spendSet && S.monthly > 0;
+    const plotVisible = !$('yrs').hasAttribute('hidden');
+    if (showPlot !== plotVisible) showYears(idx);
+    motionControl(false);
+  }
+  if (idx <= REVEAL) {
+    drawSpend();
+    if (idx >= 2 && !yrsRaf && !$('yrs').hasAttribute('hidden')) yrsFinal();
+  }
+  if (idx >= 5 && !wrkRaf && !$('yrs').hasAttribute('hidden')) wrkFinal();
+  const m = model();
+  updateText(m);
+  syncScen(m);
+  if (idx >= REVEAL) $('sum-one').textContent = short(m.T) + ' target';
+  graphGoal = { ...S };
+  goal = sceneFor(activeName, m, graphGoal);
+  if (!cur || reduce || stageSvg.hasAttribute('hidden')) {
+    graphState = { ...graphGoal };
+    cur = { ...goal };
+    renderHero(m, graphState);
+    render(cur, m, charts.stage, graphState);
+    return;
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  let moving = false;
+  for (const k of Object.keys(graphGoal)) {
+    if (typeof graphGoal[k] !== 'number') { graphState[k] = graphGoal[k]; continue; }
+    const d = graphGoal[k] - graphState[k];
+    if (Math.abs(d) > Math.abs(graphGoal[k]) * 1e-3 + 1e-3) { graphState[k] += d * 0.15; moving = true; } else graphState[k] = graphGoal[k];
+  }
+  for (const k of FLAGS) {
+    const d = goal[k] - cur[k];
+    if (Math.abs(d) > Math.abs(goal[k]) * 1e-3 + 1e-3) { cur[k] += d * 0.15; moving = true; } else cur[k] = goal[k];
+  }
+  const m = model(graphState);
+  renderHero(m, graphState);
+  render(cur, m, charts.stage, graphState);
+  raf = moving ? requestAnimationFrame(tick) : 0;
+}
+
+
+// Step two: when the plan slide first shows the breakdown, sweep it in from the peak.
+const SWEEP_MS = 1400;
+let sweepRaf = 0;
+function startSweep() {
+  cancelAnimationFrame(sweepRaf);
+  if (reduce) { sweepT = 1; return; }
+  sweepT = 0;
+  const t0 = performance.now() + 150;
+  const step = now => {
+    sweepT = clamp01((now - t0) / SWEEP_MS);
+    render(cur, model(graphState), charts.stage, graphState);
+    sweepRaf = sweepT < 1 ? requestAnimationFrame(step) : 0;
+  };
+  sweepRaf = requestAnimationFrame(step);
+}
+
+const STEP_TWO = new Set(['two']);
+const head = document.getElementById('stage-head');
+let headPart = 1, headTimer = 0;
+function setHead(name) {
+  const part = STEP_TWO.has(name) ? 2 : 1;
+  if (part === headPart) return;
+  headPart = part;
+  const apply = () => {
+    document.getElementById('stage-n').textContent = part === 1 ? 'Step One' : 'Step Two';
+    document.getElementById('stage-t').textContent = part === 1 ? 'Find your target number' : 'Plan how to get there';
+    head.dataset.part = part;
+    head.classList.remove('swap');
+  };
+  if (reduce) return apply();
+  head.classList.add('swap');
+  clearTimeout(headTimer);
+  headTimer = setTimeout(apply, 200);
+}
+
+
+const track = $('track');
+
+const mobileHelp = matchMedia('(max-width: 799px)');
+const slides = [...document.querySelectorAll('.q, #result')];
+slides.forEach((s, i) => {
+  s.classList.add('slide');
+  s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
+  track.appendChild(s);
+});
+const goTwo = $('go-two');
+$('result').hidden = false;
+$('stash').remove();
+const REVEAL = slides.indexOf($('result'));
+let idx = -1, furthest = 0;
+const PLAN = slides.indexOf($('plan'));
+const CHANGE = slides.indexOf($('change'));
+const w2 = PLAN - REVEAL - 1;
+const dots = [...slides.keys()].filter(i => i < REVEAL || (i > REVEAL && i < PLAN)).map(i => {
+  const stepOne = i < REVEAL;
+  const question = stepOne ? i + 1 : i - REVEAL;
+  const total = stepOne ? REVEAL : w2;
+  const d = document.createElement('button');
+  d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', `Go to question ${question} of ${total}`);
+  d.addEventListener('click', () => go(i));
+  $('dots').appendChild(d);
+  return { button: d, index: i, stepOne };
+});
+function progressLabel(i) {
+  if (i < REVEAL) return `Question ${i + 1} of ${REVEAL}`;
+  if (i === REVEAL) return 'Your target number';
+  if (i < PLAN) return `Question ${i - REVEAL} of ${w2}`;
+  if (i === PLAN) return 'Your plan';
+  return 'Change inputs or try a scenario';
+}
+const cardOne = $('card-one'), cardTwo = $('card-two');
+const stageEl = document.querySelector('.stage'), paneEl = document.querySelector('.pane');
+let placed = 1;
+function placeCards() {
+  const part = activeName === 'two' ? 2 : 1;
+  if (part === placed) return;
+  placed = part;
+  const open = part === 2 ? cardTwo : cardOne;
+  open.querySelector('.card-grid').append(stageEl, paneEl);
+  cardOne.dataset.state = part === 1 ? 'open' : 'done';
+  cardTwo.dataset.state = part === 2 ? 'open' : 'idle';
+  open.scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+$('edit-one').addEventListener('click', () => go(0));
+$('edit-two').addEventListener('click', () => go(REVEAL + 1));
+const VIZ = [
+  ['Spending in retirement', 'One year of spending in retirement.'],
+  ['Income in retirement', 'How Social Security or a pension covers part of spending, leaving a gap that savings fill.'],
+  ['Years in retirement', 'How the number of years multiplies the yearly gap.'],
+  ['Return in retirement', 'How money that keeps earning while it is spent lowers the amount needed at the start.'],
+  ['Your target number', 'The target built from the four answers, next to the guess if one was made.'],
+  ['Years until retirement', 'The time left to save, from today to retirement.'],
+  ['Saved so far', 'What is already saved across all accounts, at your age today.'],
+  ['Return while working', 'How growth adds to what is put in over the years until retirement.'],
+  ['Employer contributions', 'How employer money splits the yearly amount between you and your employer.'],
+  ['Your plan', 'The yearly amount, and how you, your employer and growth each reach the target.'],
+  ['Change inputs or try a scenario', 'How a scenario changes the plan compared with your answers.'],
+];
+const tape = $('tape'), cols = [...document.querySelectorAll('#cols .col')];
+// The bar is one year from the start: the box above does the month-to-year sum, the chart only shows years.
+// Q1 fills the bar, Q2 fills its other-income part, Q3 moves it onto the axis as the first year.
+let incShown = null;
+tape.classList.add('year');
+function setHead() {
+  const on = S.spendSet && S.monthly > 0;
+  $('stack-total').innerHTML = `<span>Spending:</span> ${on ? money(S.monthly * 12) : '<span class="dash">$&ndash;</span>'} <span>a year</span>`;
+}
+function drawIncome() {
+  const on = idx >= 1 && S.spendSet && S.monthly > 0;
+  const frac = on ? Math.min(1, Math.max(0, S.other / S.monthly)) : 0;
+  const show = on && S.other > 0;
+  $('stack-inc').hidden = !show;
+  $('stack-sav').hidden = !show;
+  if (show) {
+    $('stack-inc-t').textContent = `Other income: ${money(Math.min(S.other, S.monthly) * 12)} a year`;
+    $('stack-sav-t').textContent = `From savings: ${money(Math.max(0, S.monthly - S.other) * 12)} a year`;
+  }
+  if (frac === incShown) return;
+  incShown = frac;
+  cols[0].style.setProperty('--inc', (frac * 100).toFixed(1) + '%');
+}
+function drawSpend() {
+  const on = S.spendSet && S.monthly > 0;
+  $('stack-cap').hidden = on;
+  cols[0].classList.toggle('on', on);
+  setHead(); drawIncome(); labelStack();
+}
+function labelStack() {
+  if (!(S.spendSet && S.monthly > 0)) { $('stack').setAttribute('aria-label', 'No spending amount yet'); return; }
+  const m = `Spending in one year: ${money(S.monthly * 12)}`;
+  $('stack').setAttribute('aria-label', S.other > 0 && idx >= 1 ? `${m}. Other income covers ${money(Math.min(S.other, S.monthly) * 12)} of it; savings cover ${money(Math.max(0, S.monthly - S.other) * 12)}.` : m);
+}
+const YR = { gold: css('--returns'), goldEdge: css('--returns-edge'), axis: css('--axis'), blue: css('--savings'), grey: css('--other-income'), boxBlue: css('--savings'), boxEdge: css('--savings') };
+let yrsRaf = 0, vizPrev = -1;
+function yrsGeom() {
+  const r = $('yrs').getBoundingClientRect();
+  const W = r.width, H = r.height, pl = W < 480 ? 14 : 22, pr = pl;
+  const pt = W < 420 ? 150 : 134, pb = 34;
+  const n = model().N;
+  const slot = (W - pl - pr) / n, bw = Math.max(2, Math.min(slot * .72, 28));
+  const bh = Math.min(Math.max(45, H - pt - pb), 230), base = H - pb;
+  return { W, H, pl, pr, pt, pb, n, slot, bw, bh, base, x: k => pl + slot * k + (slot - bw) / 2 };
+}
+function yrsFrac() { return S.monthly > 0 ? Math.min(1, Math.max(0, S.other / S.monthly)) : 0; }
+// The early charts share a caption, a wrapping key and a stable dollar scale.
+function intro(message, income = false, savings = false, growth = false, opacity = 1) {
+  const box = $('chart-intro');
+  box.style.transform = '';
+  box.hidden = !message;
+  if (!message) return;
+  box.style.opacity = opacity;
+  const cap = $('chart-caption');
+  if (cap.textContent !== message) cap.textContent = message;
+  $('chart-key').hidden = !(income || savings || growth);
+  $('income-key').hidden = !income;
+  $('savings-key').hidden = !savings;
+  $('growth-key').hidden = !growth;
+}
+function returnCaption(m) {
+  if (!m.W) return 'Other income covers all your planned spending. You have no gap to fund from savings.';
+  if (m.N === 1) return 'The plan covers one year. You withdraw that amount at the start of retirement.';
+  if (m.rr < 0) return 'Inflation outpaces your expected return. You’ll need more at retirement to keep up with prices.';
+  if (!m.rr) return 'Your expected return matches inflation. Each year uses the same amount of savings in today’s dollars.';
+  return `Your savings can keep growing in retirement. Those returns can reduce how much you need at age ${m.retire}.`;
+}
+function incomeCaption(m) {
+  const other = Math.min(S.monthly, S.other) * 12;
+  if (!m.W) return returnCaption(m);
+  return other ? `Other income covers ${money(other)} a year. Your savings cover the remaining ${money(m.W)}.` :
+    `With no other income, your savings cover all ${money(m.W)} of your yearly spending.`;
+}
+function yearlyTitle(m, separated) {
+  return separated ? `From your savings: ${money(m.W)} a year` : `Spending: ${money(S.monthly * 12)} a year`;
+}
+function fitText(node, maxWidth) {
+  if (maxWidth > 0 && node.getComputedTextLength() > maxWidth) {
+    node.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    node.setAttribute('textLength', maxWidth);
+  }
+  return node;
+}
+function yrsDraw(g, opts = {}) {
+  const sv = $('yrs');
+  sv.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
+  sv.replaceChildren();
+  const grow = opts.grow || (() => 1), labelA = opts.labelA ?? 1, firstA = opts.firstA ?? 1, f = yrsFrac(), pull = opts.pull ?? (idx >= 3 ? 1 : 0);
+  const discOf = opts.disc || (() => (idx >= 3 ? 1 : 0)), m = model(), rr = m.rr;
+  const dk = k => Math.pow(1 + rr, -k);
+  const over = idx >= 3 && rr < 0 ? f + (1 - f) * dk(g.n - 1) : 1;
+  const bh0 = g.bh / Math.max(1, over);
+  el('line', { x1: g.pl - 6, x2: g.W - g.pr + 6, y1: g.base, y2: g.base, stroke: YR.axis, 'stroke-width': 1.5 }, null, sv);
+  for (let k = 0; k < g.n; k++) {
+    const p = k === 0 ? firstA : grow(k);
+    if (p <= 0) continue;
+    const h = bh0 * (k === 0 ? 1 : p), gh = h * f, x = g.x(k);
+    const a = k === 0 ? firstA : 1, d = discOf(k);
+    const blueFull = h - gh, blue = blueFull * (1 - d + d * dk(g.n - 1 - k));
+    const lift = gh * (1 - pull);
+    if (blueFull - blue > 0.3) el('rect', { x: x + .5, y: g.base - lift - blueFull + .5, width: Math.max(0, g.bw - 1), height: Math.max(0, blueFull - blue - 1), fill: YR.gold, stroke: YR.goldEdge, 'stroke-width': 1, 'stroke-dasharray': '2 2', opacity: a * Math.min(1, d * 1.5) }, null, sv);
+    if (blue > 0) el('rect', { x, y: g.base - lift - blue, width: g.bw, height: blue, fill: YR.blue, opacity: a }, null, sv);
+    if (gh > 0 && pull < 1) el('rect', { x: x - (x - g.pl) * pull, y: g.base - gh, width: g.bw, height: gh, fill: YR.grey, opacity: a * (1 - pull) }, null, sv);
+  }
+  const ages = [];
+  const every = g.slot < 6 ? 10 : 5;
+  for (let a = m.retire; a <= m.end; a++) if (a === m.retire || a === m.end || a % every === 0) ages.push(a);
+  ages.forEach(a => {
+    if (a !== m.retire && a !== m.end && Math.min(a - m.retire, m.end - a) * g.slot < 26) return;
+    const cx = a === m.end ? g.pl + g.slot * g.n : g.x(a - m.retire) + g.bw / 2;
+    el('text', { x: cx, y: g.base + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.muted, 'font-family': FONT }, a, sv);
+  });
+  const separate = idx >= 3, showingGrowth = separate && opts.phase !== 'income';
+  const caption = !separate ? `You have ${m.N} ${m.N === 1 ? "year" : "years"} to cover, from age ${m.retire} to ${m.end}. Each bar represents one year.` :
+    showingGrowth ? returnCaption(m) : incomeCaption(m);
+  intro(caption, f > 0 && pull < .9, m.W > 0, showingGrowth && rr > 0 && m.W > 0 && m.N > 1, labelA);
+  const top = g.base - bh0 * (1 - f * pull);
+  const title = yearlyTitle(m, separate && (pull >= .5 || f === 0));
+  if (labelA > 0) fitText(el('text', { x: g.pl, y: top - 12, 'font-size': g.W < 420 ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: labelA }, title, sv), g.W - g.pl - g.pr);
+  const desc = `${money(S.monthly * 12)} in annual spending from age ${m.retire} to ${m.end}. ${incomeCaption(m)}${showingGrowth && m.W ? ' ' + caption : ''}`;
+  if (sv.getAttribute('aria-label') !== desc) sv.setAttribute('aria-label', desc);
+}
+// Reveal: keep question 4's picture, then pour the yearly savings together into one balance.
+// Phase 1 (sq): the bars squeeze right and close their gaps into one blue mass.
+// Phase 2 (pile): that mass piles up toward the retirement date, right to left, into the balance curve.
+// Phase 3 (lbl): only now does the dollar axis, the target and the working side appear.
+function tgtGeom() {
+  const g = yrsGeom(), m = model();
+  const f = yrsFrac(), rr = m.rr, dk = k => Math.pow(1 + rr, -k);
+  const over = rr < 0 ? f + (1 - f) * dk(g.n - 1) : 1;
+  const bh0 = g.bh / Math.max(1, over);
+  const px1 = bh0 / Math.max(1, S.monthly * 12);
+  const maxV = Math.max(m.T, S.guessed && S.guess > 0 ? S.guess : 0, 1);
+  // Leave headroom above the target for the spending key (2 or 3 rows).
+  const keyTop = g.W < 440 ? 150 : 130;
+  const px2 = m.T > 0 ? Math.max(40, g.H - 34 - keyTop) / maxV : px1;
+  const raw = maxV / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(c => c * mag).find(c => c >= raw);
+  const plF = g.W < 450 ? 48 : 62, plotF = g.W - plF - g.pr;
+  const A0 = Math.max(S.age, m.retire - Math.max(1, Math.round(m.N * .6)));
+  return { ...g, m, f, dk, rr, bh0, px1, px2, maxV, step, plF, plotF, A0 };
+}
+function tgtDraw(t, o = {}) {
+  const sv = $('yrs');
+  sv.setAttribute('viewBox', `0 0 ${t.W} ${t.H}`);
+  sv.replaceChildren();
+  const L = (a, b, u) => a + (b - a) * u, c01 = v => Math.min(1, Math.max(0, v));
+  const sq = o.sq ?? 1, pile = o.pile || (() => 1), lbl = o.lbl ?? 1, settle = o.settle ?? 1, m = t.m, N = t.n;
+  const marker = o.marker ?? 1;
+  t = { ...t, base: L(t.base, t.H - 34, sq) };
+  const xF = a => t.plF + (a - t.A0) / (m.end - t.A0) * t.plotF, slotF = t.plotF / (m.end - t.A0);
+  const yF = v => t.base - v * t.px2;
+  const W$ = m.W, grey$ = Math.min(S.other, S.monthly) * 12, rx = xF(m.retire);
+  const bal = k => pvDue(W$, t.rr, N - k);
+  const hQ = k => W$ * t.dk(N - 1 - k) * t.px1;
+  const hF = k => bal(k) * t.px2;
+  const colL = k => L(t.x(k), xF(m.retire + k), sq), colW = L(t.bw, slotF, sq);
+  const early = 1 - c01(sq * 1.6);
+  const txt = (x, y, s, a = {}) => el('text', { x, y, 'font-family': FONT, ...a }, s, sv);
+
+  // Dollar axis: hidden until the reveal settles.
+  if (lbl > 0) {
+    for (let v = t.step; v < t.maxV * .98 && yF(v) > 64; v += t.step) {
+      if (Math.abs(yF(v) - yF(m.T)) < 22) continue;
+      el('line', { x1: t.plF - 6, x2: t.W - t.pr + 6, y1: yF(v), y2: yF(v), stroke: C.line, opacity: lbl }, null, sv);
+      txt(t.plF - 10, yF(v) + 4, short(v), { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, opacity: lbl });
+    }
+    txt(t.plF - 10, t.base + 4, '$0', { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, opacity: lbl });
+  }
+
+  // Question 4's "covered by growth" outlines melt away first.
+  if (early > 0) {
+    const full = t.bh0 * (1 - t.f);
+    for (let k = 0; k < N; k++) {
+      const gh = full - hQ(k);
+      if (gh > .5) el('rect', { x: colL(k) + .5, y: t.base - full + .5, width: Math.max(0, colW - 1), height: Math.max(0, gh - 1), fill: YR.gold, stroke: YR.goldEdge, 'stroke-dasharray': '2 2', opacity: early }, null, sv);
+    }
+  }
+
+  // The savings: one shape. While the gaps close it's a row of columns; once they touch it's a single path
+  // whose top edge rises from each year's bar to the balance curve.
+  const top = [];
+  for (let k = 0; k < N; k++) {
+    const p = pile(k);
+    top.push([colL(k), L(hQ(k), hF(k), p)], [colL(k) + colW, L(hQ(k), hF(k + 1), p)]);
+  }
+  let d = '';
+  if (sq < .999) {
+    for (let k = 0; k < N; k++) {
+      const [[x0, h0], [x1, h1]] = [top[2 * k], top[2 * k + 1]];
+      d += `M${x0.toFixed(1)},${t.base} L${x0.toFixed(1)},${(t.base - h0).toFixed(1)} L${x1.toFixed(1)},${(t.base - h1).toFixed(1)} L${x1.toFixed(1)},${t.base} Z `;
+    }
+  } else {
+    d = `M${top[0][0].toFixed(1)},${t.base} ` + top.map(([x, h]) => `L${x.toFixed(1)},${(t.base - h).toFixed(1)}`).join(' ') + ` L${top[top.length - 1][0].toFixed(1)},${t.base} Z`;
+  }
+  if (W$ > 0) el('path', { d, fill: YR.blue }, null, sv);
+  if (W$ > 0 && settle > 0) {
+    const line = top.map(([x, h], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${(t.base - h).toFixed(1)}`).join(' ');
+    el('path', { d: line, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: settle }, null, sv);
+  }
+  el('line', { x1: L(t.pl, t.plF, sq) - 6, x2: t.W - t.pr + 6, y1: t.base, y2: t.base, stroke: YR.axis, 'stroke-width': 1.5 }, null, sv);
+
+  // Working side: a quiet placeholder for step two.
+  if (marker > 0 && m.retire > S.age) {
+    const n = m.retire - S.age, grow = a => fv(m.rw, a - S.age) / Math.max(fv(m.rw, n), 1e-9);
+    let wd = '';
+    const a0 = Math.ceil(t.A0);
+    for (let a = a0; a <= m.retire; a++) wd += (a === a0 ? 'M' : 'L') + xF(a).toFixed(1) + ',' + yF(m.T * grow(a)).toFixed(1) + ' ';
+    el('path', { d: wd, fill: 'none', stroke: C.muted, 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round', opacity: .8 * lbl }, null, sv);
+    const sep = t.W < 440 ? 107 : 85;
+    el('line', { x1: rx, x2: rx, y1: sep, y2: t.base, stroke: C.muted, 'stroke-dasharray': '2 4', opacity: .7 * marker }, null, sv);
+    const hd = { 'font-size': 11, 'font-weight': 700, 'letter-spacing': '.08em', fill: C.muted, opacity: lbl };
+    if (rx > 84) txt(rx - 8, sep - 4, 'WORKING', { ...hd, 'text-anchor': 'end' });
+    if (t.W - rx > 74) txt(rx + 8, sep - 4, 'RETIRED', hd);
+  }
+
+  // Ages: question 4's labels ride along with their columns; the working-side ages fade in.
+  const qAges = new Set(), fAges = new Set([m.retire, m.end]);
+  for (let a = m.retire; a <= m.end; a++) if (a === m.retire || a === m.end || a % (t.slot < 6 ? 10 : 5) === 0) qAges.add(a);
+  [...qAges].forEach(a => { if (a !== m.retire && a !== m.end && (Math.abs(a - m.retire) < 3 || Math.abs(m.end - a) < 3)) qAges.delete(a); });
+  const fstep = m.end - t.A0 > 40 ? 10 : 5;
+  for (let a = Math.ceil(t.A0 / fstep) * fstep; a < m.end; a += fstep) if (a >= t.A0) fAges.add(a);
+  fAges.add(Math.round(t.A0));
+  [...fAges].forEach(a => { if (a !== m.retire && a !== m.end && (Math.abs(a - m.retire) < fstep / 2 || Math.abs(m.end - a) < fstep / 2)) fAges.delete(a); });
+  new Set([...qAges, ...fAges]).forEach(a => {
+    const inQ = qAges.has(a), inF = fAges.has(a);
+    const xq = a === m.end ? t.pl + t.slot * N : t.x(a - m.retire) + t.bw / 2;
+    const x = inQ ? L(xq, xF(a), sq) : xF(a);
+    if (a !== m.retire && a !== m.end && sq > .5 && Math.min(Math.abs(xF(a) - rx), Math.abs(xF(a) - xF(m.end))) < 25) return;
+    const op = inQ && inF ? 1 : inQ ? 1 - sq : sq;
+    if (op <= 0.01) return;
+    const key = (a === m.retire || a === m.end) && lbl > .5;
+    txt(x, t.base + 18, a, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': key ? 700 : 400, fill: key ? C.ink : C.muted, opacity: op });
+  });
+
+  // The spot at the retirement date appears before any dollar amounts.
+  if (early > 0) {
+    intro(returnCaption(m), false, m.W > 0, m.rr > 0 && m.W > 0 && m.N > 1, early);
+    fitText(txt(t.pl, t.base - t.bh0 * (1 - t.f) - 12, yearlyTitle(m, true), { 'font-size': t.W < 420 ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: early }), t.W - t.pl - t.pr);
+  } else if (!lbl) {
+    intro(`Combining ${m.N} ${m.N === 1 ? 'year' : 'years'} of withdrawals into one starting balance.`);
+  } else {
+    const message = `Each year, you spend ${money(W$ + grey$)} in total. ` +
+      (W$ && grey$ ? `${money(W$)} comes from savings and ${money(grey$)} from other income.`
+       : W$ ? 'It all comes from savings.' : 'Other income covers it all.');
+    intro(message);
+  }
+  if (marker > 0) el('circle', { cx: rx, cy: yF(m.T), r: 5.5 * marker, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5, opacity: marker }, null, sv);
+  const answer = o.answer ?? lbl;
+  if (answer > 0) {
+    const ty = yF(m.T);
+    if (S.guessed && S.guess > 0) {
+      const gy = yF(S.guess);
+      el('line', { x1: t.plF - 6, x2: t.W - t.pr + 6, y1: gy, y2: gy, stroke: C.muted, 'stroke-width': 1.5, 'stroke-dasharray': '5 4', opacity: answer }, null, sv);
+      txt(t.plF, gy + (gy < ty ? -7 : 16), `Your guess: ${money(S.guess)}`, { 'font-size': 13, 'font-weight': 600, fill: C.muted, opacity: answer });
+    }
+    const label = `Your target: ${money(Math.round(m.T / 1000) * 1000)}`;
+    const tl = txt(rx + 10, ty - 10, label, { 'font-size': t.W < 450 ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: answer, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
+    fitText(tl, t.W - t.pl - t.pr);
+    const width = Math.min(tl.getComputedTextLength(), t.W - t.pl - t.pr);
+    tl.setAttribute('x', Math.max(t.pl, Math.min(rx + 10, t.W - t.pr - width)));
+    sv.setAttribute('aria-label', `${label} at age ${m.retire}. Annual withdrawals of ${money(m.W)} through age ${m.end}.`);
+  }
+}
+function targetPending(value) {
+  cardOne.classList.toggle('building', value);
+  cardOne.style.setProperty('--answer-opacity', value ? 0 : 1);
+  cardOne.classList.toggle('revealing', value);
+  cardOne.style.setProperty('--detail-opacity', value ? 0 : 1);
+  if (value) $('yrs').setAttribute('aria-label', 'Calculating your starting balance at retirement.');
+}
+function tgtFinal() { targetPending(false); tgtDraw(tgtGeom()); }
+function tgtAnimate() {
+  const t = tgtGeom(), t0 = performance.now();
+  if (!t.m.W) { yrsFinal(); return; }
+  targetPending(true);
+  const SQ = 1150, P0 = 1050, pileEnd = 3680, answerAt = 4500;
+  const STAG = Math.min(105, 1510 / Math.max(1, t.n - 1));
+  const PILE = pileEnd - P0 - STAG * (t.n - 1);
+  const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  cancelAnimationFrame(yrsRaf);
+  const frame = now => {
+    const T = Math.max(0, now - t0);
+    const answer = clamp01((T - answerAt) / 340);
+    const details = clamp01((T - answerAt - 340) / 320);
+    if (answer) cardOne.classList.remove('building');
+    if (details) cardOne.classList.remove('revealing');
+    cardOne.style.setProperty('--detail-opacity', details);
+    cardOne.style.setProperty('--answer-opacity', answer);
+    tgtDraw(t, {
+      sq: ease(clamp01(T / SQ)),
+      pile: k => ease(clamp01((T - P0 - STAG * (t.n - 1 - k)) / PILE)),
+      settle: clamp01((T - pileEnd + 250) / 450),
+      marker: ease(clamp01((T - pileEnd) / 320)),
+      lbl: clamp01((T - pileEnd) / 320),
+      answer,
+    });
+    if (details < 1) yrsRaf = requestAnimationFrame(frame); else yrsFinal();
+  };
+  frame(t0);
+}
+function yrsFinal() {
+  cancelAnimationFrame(yrsRaf); yrsRaf = 0;
+  if (idx === REVEAL) tgtFinal(); else yrsDraw(yrsGeom());
+  motionControl(false);
+}
+function yrsFromStack() {
+  const vr = $('yrs').getBoundingClientRect();
+  const c0 = cols[0].getBoundingClientRect(), S0 = { x: c0.left - vr.left, y: c0.top - vr.top, w: c0.width, h: c0.height };
+  $('stack').style.visibility = 'hidden';
+  const g = yrsGeom(), B = { x: g.x(0), y: g.base - g.bh, w: g.bw, h: g.bh }, f = yrsFrac();
+  const sv = $('yrs'), t0 = performance.now(), MOVE = 750, STAG = 600 / g.n, GROW = 380;
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const L = (a, b, t) => a + (b - a) * t;
+  cancelAnimationFrame(yrsRaf);
+  const frame = now => {
+    const T = Math.max(0, now - t0) / 1.15, m = ease(Math.min(1, T / MOVE)), growEnd = MOVE * .7 + STAG * g.n + GROW;
+    yrsDraw(g, {
+      firstA: Math.max(0, (m - .6) / .4),
+      grow: k => ease(Math.min(1, Math.max(0, (T - MOVE * .7 - STAG * k) / GROW))),
+      pull: 0,
+      labelA: Math.min(1, Math.max(0, (T - growEnd + 100) / 300)),
+    });
+    if (m < 1) {
+      const a = 1 - Math.max(0, (m - .6) / .4);
+      const x = L(S0.x, B.x, m), y = L(S0.y, B.y, m), w = L(S0.w, B.w, m), h = L(S0.h, B.h, m);
+      el('rect', { x, y, width: w, height: h, rx: 4, fill: YR.boxBlue, opacity: a }, null, sv);
+      if (f > 0) el('rect', { x, y: y + h * (1 - f), width: w, height: h * f, fill: YR.grey, opacity: a }, null, sv);
+    }
+    if (T < growEnd + 500) yrsRaf = requestAnimationFrame(frame); else yrsFinal();
+  };
+  frame(t0);
+}
+function yrsGrowIn() {
+  const g = yrsGeom(), t0 = performance.now(), m = model();
+  const pullTime = yrsFrac() ? 1150 : 0, pause = pullTime ? 1550 : 0;
+  const growthTime = m.W > 0 && m.rr !== 0 && m.N > 1 ? 1850 : 0;
+  const ease = t => t * t * (3 - 2 * t);
+  cancelAnimationFrame(yrsRaf);
+  const frame = now => {
+    const T = Math.max(0, now - t0), growthT = T - pullTime - pause;
+    const pull = pullTime ? ease(clamp01(T / pullTime)) : 1;
+    const initialHeight = Math.min(Math.max(45, g.H - g.pt - 34), 230);
+    const position = { ...g, base: g.base + (g.pb - 34) * (1 - pull), bh: initialHeight + (g.bh - initialHeight) * pull };
+    yrsDraw(position, {
+      phase: growthT < 0 ? 'income' : 'growth',
+      pull,
+      disc: k => ease(clamp01((growthT - 280 - 720 * k / g.n) / 850)),
+    });
+    if (growthT < growthTime) yrsRaf = requestAnimationFrame(frame); else yrsFinal();
+  };
+  frame(t0);
+}
+// Step two: build the working side of the chart one layer per question.
+// Q1 draws the ages and the target, Q2 grows what's already saved, Q3 adds the employer,
+// and the plan fills in your own savings, then the retired side slides in.
+let wrkRaf = 0, wrkLv = null;
+const WRK_ORDER = ['axis', 'grid', 'tgt', 'stub', 'sav', 'ghost', 'emp', 'you', 'gap', 'over', 'ret'];
+const WRK_BARS = new Set(['sav', 'emp', 'you', 'ret']);
+function wrkData() {
+  const m = model(), n = m.n, rw = m.rw, saved = Math.max(0, S.saved);
+  const g = k => Math.pow(1 + rw, k);
+  const savTot = saved * g(n), empTot = m.emp * fv(rw, n);
+  const total = savTot + m.total * fv(rw, n);
+  const ghost6 = saved <= 0, ghost7 = saved <= 0 && m.emp <= 0;
+  const remaining = idx >= PLAN ? Math.max(total - m.T, 0) * Math.pow(1 + m.rr, m.N) : 0;
+  return { m, n, rw, saved, g, savTot, empTot, total, ghost6, ghost7, maxV: Math.max(m.T, total, saved, remaining, 1, idx >= CHANGE && scenBase ? model({ ...S, ...scenBase }).T : 0) };
+}
+function wrkLevels(i, d) {
+  const base = { axis: 1, grid: i >= 6 ? 1 : 0, tgt: i >= 6 ? 1 : 0, stub: i >= 6 ? 1 : 0, sav: 0, ghost: 0, emp: 0, you: 0, gap: 0, over: 0, expand: i >= PLAN ? 1 : 0, ret: i >= PLAN ? 1 : 0 };
+  if (i === 6) return { ...base, ghost: d.ghost6 ? 1 : 0 };
+  if (i === 7) return { ...base, sav: 1, ghost: d.ghost6 ? 1 : 0, gap: !d.ghost6 && d.m.T - d.savTot > 1 ? 1 : 0 };
+  if (i === 8) return { ...base, sav: 1, emp: 1, ghost: d.ghost7 ? 1 : 0, gap: !d.ghost7 && d.m.T - d.savTot - d.empTot > 1 ? 1 : 0 };
+  if (i >= 9) return { ...base, sav: 1, emp: 1, you: 1, over: d.total - d.m.T > 1000 ? 1 : 0 };
+  return base;
+}
+function wrkCaption(i, d) {
+  const { m, n, saved } = d;
+  if (i === 5) return `${n} ${n === 1 ? 'year' : 'years'} to save, age ${S.age} to ${m.retire}`;
+  if (i === 6) return saved > 0 ? `You have ${money(saved)} saved at age ${S.age}` : `Nothing saved yet at age ${S.age}`;
+  if (i === 7) return d.ghost6 ? `Nothing saved yet at age ${S.age}` : `Your current savings could be worth ${short(d.savTot)} at ${m.retire}.`;
+  if (i === 8) return m.emp > 0 ? `Employer contributions could be worth ${short(d.empTot)} at ${m.retire}.` : `No employer contributions in this plan.`;
+  return m.total > 0 ? `Save ${round5(m.total)} a year to reach your target by ${m.retire}` : `What you’ve saved already reaches your target`;
+}
+function wrkDraw(d, lv) {
+  const sv = $('yrs'), r = sv.getBoundingClientRect();
+  const W = r.width, H = r.height, compact = W < 500, plF = compact ? 46 : 62, pr = compact ? 15 : 22, base0 = H - 34;
+  const top = idx >= PLAN ? (W < 370 ? 166 : 144) : (compact ? 108 : 92);
+  sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  sv.replaceChildren();
+  const L = (a, b, u) => a + (b - a) * u, c01 = v => Math.min(1, Math.max(0, v));
+  const at = (key, k) => typeof lv[key] === 'function' ? lv[key](k) : lv[key];
+  // Q1 to Q2 in three overlapping beats: the years-to-save label fades, the timeline drops to the bottom,
+  // then the dollar axis fades in. Going back plays it in reverse.
+  const gRaw = at('grid', 0) ?? 1, sm = u => u * u * (3 - 2 * u);
+  const tl = 1 - c01(gRaw / .3), drop = sm(c01((gRaw - .2) / .55)), grid = c01((gRaw - .65) / .35);
+  const base = L(top + (base0 - top) * .6, base0, drop);
+  const { m, n, rw, saved } = d, a0 = S.age, aR = m.retire;
+  const expand = idx >= PLAN ? (lv.expand ?? 1) : 0, ret = idx >= PLAN ? (lv.ret ?? 1) : 0;
+  const both = expand > 0, aMax = both ? m.end : aR, R = W - pr;
+  // Q1 uses a fixed age scale, so changing an age slides the end of the band and the count ticks up or down.
+  // From Q2 the scale closes in to today through retirement.
+  const tA = tlAges(a0, aR);
+  const dLo = L(Math.min(20, tA.a0 - 2), a0, drop), dHi = L(Math.max(75, tA.aR + 3), L(aR, m.end, expand), drop);
+  const slot = (R - plF) / (dHi - dLo + 1), bw = Math.max(1, Math.min(slot * .72, 28));
+  const xA = a => plF + (a - dLo) * slot + (slot - bw) / 2;
+  const px = (base - top) / d.maxV, yV = v => base - v * px;
+  const txt = (x, y, s, a = {}) => el('text', { x, y, 'font-family': FONT, ...a }, s, sv);
+  const axis = at('axis', 0), axX = L(plF, R, axis);
+
+  // Dollar gridlines
+  const raw = d.maxV / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(c => c * mag).find(c => c >= raw);
+  for (let v = step; v < d.maxV * .98; v += step) {
+    if (Math.abs(yV(v) - yV(m.T)) < 22) continue;
+    if (grid <= .01) break;
+    el('line', { x1: plF - 6, x2: axX + 6, y1: yV(v), y2: yV(v), stroke: C.line, opacity: axis * grid }, null, sv);
+    txt(plF - 10, yV(v) + 4, short(v), { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, opacity: axis * grid });
+  }
+  if (grid > .01) txt(plF - 10, base + 4, '$0', { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, opacity: axis * grid });
+
+  // Show the balance from the last working bar. Extra savings remain in the account.
+  const peakX = xA(aR) + bw / 2;
+  if (both && ret > 0) {
+    const pts = [[peakX, yV(d.total)]], years = ret * m.N;
+    let bal = d.total;
+    for (let j = 1; j <= Math.ceil(years); j++) {
+      const next = Math.max(0, (bal - m.W) * (1 + m.rr));
+      const u = Math.min(1, years - j + 1);
+      pts.push([xA(aR + j - 1 + u) + bw / 2, yV(L(bal, next, u))]);
+      bal = next;
+    }
+    const op = c01(ret * 5), end = pts[pts.length - 1];
+    if (d.total > 0) {
+      const line = pts.map(([x,y], j) => `${j ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      el('path', { d: `${line} L${end[0]},${base} L${peakX},${base} Z`, fill: YR.blue, opacity: op }, null, sv);
+      el('path', { d: line, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: op }, null, sv);
+    }
+    el('line', { x1: peakX, x2: peakX, y1: yV(d.total) - 22, y2: base, stroke: C.line, 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: op }, null, sv);
+  }
+  // Working years, bottom to top: initial savings (navy), employer (sky), annual savings (teal), growth (gold) on top.
+  for (let k = 0; k <= n; k++) {
+    const x = xA(a0 + k);
+    if (x > axX) break;
+    const aS = Math.max(k === 0 ? at('stub', k) : 0, at('sav', k)), aSv = at('sav', k), aE2 = at('emp', k), aY = at('you', k), aG = at('ghost', k);
+    const f = fv(rw, k);
+    const navy = saved * aS, sky = m.emp * k * aE2, teal = m.own * k * aY;
+    const gold = saved * (d.g(k) - 1) * aSv + m.emp * (f - k) * aE2 + m.own * (f - k) * aY;
+    let y = base;
+    [[navy, C.ink], [sky, C.sky], [teal, YR.blue], [gold, C.gold]].forEach(([v, fill]) => {
+      // When real returns are negative, reduce the invested layers proportionately.
+      const h = v * px * (gold < 0 ? Math.max(0, 1 + gold / Math.max(1e-8, navy + sky + teal)) : 1);
+      if (h <= .2) return;
+      el('rect', { x, y: y - h, width: bw, height: h, fill }, null, sv);
+      y -= h;
+    });
+  }
+
+  el('line', { x1: plF - 6, x2: axX + 6, y1: base, y2: base, stroke: YR.axis, 'stroke-width': 1.5 }, null, sv);
+
+  // Nothing to grow yet: say so plainly instead of drawing empty or faded bars.
+  const emptyOp = at('ghost', 0);
+  if (emptyOp > .01) {
+    const cx = (plF + R) / 2, cy = (yV(m.T) + base) / 2;
+    const [h1, h2, h3] = idx >= 8 ? ['No savings or employer money yet', 'Your yearly savings will build', 'everything, starting next.'] : ['You’re starting from $0', 'There’s nothing to grow yet. Your employer', 'and yearly savings come next.'];
+    txt(cx, cy - 8, h1, { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: emptyOp });
+    txt(cx, cy + 14, h2, { 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, opacity: emptyOp });
+    txt(cx, cy + 31, h3, { 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, opacity: emptyOp });
+  }
+
+  // Q1 is about time only: no dollar axis, just the stretch from today to retirement, bracketed and labelled.
+  const flash = Math.max(0, 1 - (performance.now() - flashAt) / 1600) * (1 - tl);
+  if (tl > .01) {
+    const x0 = xA(tA.a0) + bw / 2, x1 = Math.min(axX, xA(tA.aR) + bw / 2), yb = base - 54;
+    el('rect', { x: x0, y: base - 4, width: Math.max(0, x1 - x0), height: 8, rx: 4, fill: C.sky, opacity: tl }, null, sv);
+    [x0, x1].forEach(x => el('circle', { cx: x, cy: base, r: 7, fill: C.ink, stroke: '#fff', 'stroke-width': 2, opacity: tl }, null, sv));
+    el('path', { d: `M${x0},${yb + 14} V${yb} H${x1} V${yb + 14}`, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: tl * .6 }, null, sv);
+    const nShown = Math.round(tA.aR - tA.a0), label = `${nShown} ${nShown === 1 ? 'year' : 'years'} to save`, cx = (x0 + x1) / 2;
+    txt(Math.max(90, Math.min(W - 90, cx)), yb - 15, label, { 'text-anchor': 'middle', 'font-size': compact ? 20 : 24, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: tl });
+  }
+
+  // Ages along the bottom, revealed as the axis draws.
+  const span = dHi - dLo, st = span > 40 ? 10 : 5;
+  const keys = new Set(both ? [a0, aR, aMax] : [a0, aR]);
+  const ages = new Set(keys);
+  for (let a = Math.ceil(dLo / st) * st; a < dHi; a += st) ages.add(a);
+  [...ages].forEach(a => { if (!keys.has(a) && [...keys].some(kk => Math.abs(kk - a) < st / 2)) ages.delete(a); });
+  ages.forEach(a0k => {
+    // On Q1 the key ages ride along with the animated band.
+    const pa = tl > .01 && a0k === a0 ? tA.a0 : tl > .01 && a0k === aR ? tA.aR : a0k, a = a0k;
+    if (a > dHi + .01) return;
+    const cx = xA(pa) + bw / 2;
+    if (!keys.has(a) && (cx < xA(tA.a0) + 72 + 22 * tl || Math.abs(cx - xA(tA.aR) - bw / 2) < 26 || (both && R - cx < 26))) return;
+    if (both && a === m.end && cx - peakX < 26) return;
+    const op = c01((axX - cx) / 30 + 1);
+    if (op <= .01) return;
+    const key = keys.has(a), fs = key ? 12 + 4 * tl : 12, ly = base + 18 + 8 * tl;
+    const fl = key ? flash : 0;
+    if (fl > 0) {
+      const tw = (a === a0 ? `Today, ${a}` : String(a)).length * fs * .58 + 14;
+      el('rect', { x: (a === a0 ? xA(a0) : cx) - (a === a0 ? 7 : tw / 2), y: ly - fs - 3, width: tw, height: fs + 10, rx: 5, fill: C.gold, opacity: .55 * fl }, null, sv);
+    }
+    const shownA = Math.round(pa);
+    const todayLabel = xA(tA.aR) - xA(tA.a0) > (tl ? 96 : 70) ? `Today, ${shownA}` : String(shownA);
+    if (a === a0 && xA(tA.aR) - xA(tA.a0) < 24) return;
+    txt(cx, ly, a === a0 ? todayLabel : shownA, { 'text-anchor': a === a0 ? 'start' : 'middle', 'font-size': fs, 'font-weight': key ? 700 : 400, fill: key ? C.ink : C.muted, opacity: op, ...(a === a0 ? { x: xA(pa) } : {}) });
+  });
+
+  // Target line
+  const tg = at('tgt', 0), ty = yV(m.T);
+  if (tg > 0) {
+    el('line', { x1: plF, x2: L(plF, R, tg), y1: ty, y2: ty, stroke: C.ink, 'stroke-width': 1.5, 'stroke-dasharray': '6 4', opacity: .85 }, null, sv);
+    fitText(txt(idx >= PLAN ? (compact ? 14 : plF) : plF, idx >= PLAN ? top - 72 : ty - 8, `Your target: ${money(Math.round(m.T / 1000) * 1000)}`, { 'font-size': compact ? 14 : 15, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: tg, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }), R - plF);
+    const yo = at('you', n) || 0;
+    // Put the contribution split and withdrawal amount in the header, away from the curve.
+    if (idx >= PLAN && yo > 0) {
+      const left = compact ? 14 : plF, width = R - left;
+      const narrowPlan = width < 350;
+      const lab = { 'font-size': narrowPlan ? 12 : 13, 'font-weight': 600, fill: C.ink, opacity: tg * yo };
+      const split = width * .53;
+      const label = (row, str, right=false) => fitText(txt(right ? R : left, top - 49 + row * 18, str,
+        right ? {...lab, 'text-anchor':'end', opacity:c01((ret-.3)/.5)} : lab), (right ? width-split : split)-6);
+      if (m.total > 0) {
+        label(0, narrowPlan ? 'You save' : `You save ${round5(m.own)} a year`);
+        if (narrowPlan) label(1, `${round5(m.own)} a year`);
+        if (m.emp > 0) label(narrowPlan ? 2 : 1, narrowPlan ? `Employer +${round5(m.emp)}/yr` : `Employer adds ${round5(m.emp)} a year`);
+      } else {
+        label(0, 'Current savings');
+        label(1, 'cover your target');
+      }
+      if (m.W > 0) {
+        label(0, narrowPlan ? `From age ${aR}` : `From age ${aR}, you withdraw`, true);
+        label(1, narrowPlan ? `Withdraw ${money(m.W)}/yr` : `${money(m.W)} a year`, true);
+      } else {
+        label(0, 'Other income covers', true);
+        label(1, 'your spending', true);
+      }
+      if (expand > 0 && d.total > 0) {
+        el('circle', { cx: peakX, cy: yV(d.total), r: 4.5, fill: 'white', stroke: C.ink, 'stroke-width': 2, opacity: expand }, null, sv);
+      }
+    }
+    if (idx >= CHANGE && scenBase) {
+      const bT = model({ ...S, ...scenBase }).T;
+      if (Math.abs(bT - m.T) >= 1000 && bT <= d.maxV * 1.02) {
+        el('line', { x1: plF, x2: R, y1: yV(bT), y2: yV(bT), stroke: C.muted, 'stroke-width': 1, 'stroke-dasharray': '2 4' }, null, sv);
+        if (ty - yV(bT) > 18 || !compact) txt(R, yV(bT) - 6, `Your answers: ${money(Math.round(bT / 1000) * 1000)}`, { 'text-anchor': 'end', 'font-size': 12, fill: C.muted, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
+      }
+    }
+  }
+
+  // What's still missing at retirement
+  const gp = at('gap', 0);
+  if (gp > 0) {
+    const have = d.savTot + (lv.emp && at('emp', n) > .5 ? d.empTot : 0), need = Math.max(0, m.T - have);
+    const gx = xA(aR) + bw / 2, y0 = yV(have);
+    el('line', { x1: gx, x2: gx, y1: ty + 3, y2: y0 - 3, stroke: C.accent, 'stroke-width': 2, opacity: gp }, null, sv);
+    [ty + 3, y0 - 3].forEach(yy => el('line', { x1: gx - 4, x2: gx + 4, y1: yy, y2: yy, stroke: C.accent, 'stroke-width': 2, opacity: gp }, null, sv));
+    const halo = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+    const my = (ty + y0) / 2;
+    txt(gx - 10, my, 'Still needed', { 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: C.muted, opacity: gp, ...halo });
+    txt(gx - 10, my + 16, money(Math.round(need / 1000) * 1000), { 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: C.ink, opacity: gp, ...halo });
+  }
+
+  // Above the target: taking the full match can put more in than the plan needs.
+  const ov = at('over', 0) || 0;
+  if (ov > 0 && d.total > m.T && (yV(m.T) - yV(d.total) > 42 || idx < PLAN)) {
+    const gx = xA(aR) + bw / 2, y1 = yV(d.total);
+    el('line', { x1: gx, x2: gx, y1: y1 + 3, y2: ty - 3, stroke: C.accent, 'stroke-width': 2, opacity: ov }, null, sv);
+    [y1 + 3, ty - 3].forEach(yy => el('line', { x1: gx - 4, x2: gx + 4, y1: yy, y2: yy, stroke: C.accent, 'stroke-width': 2, opacity: ov }, null, sv));
+    const halo = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+    const my = Math.min((ty + y1) / 2, ty - 10);
+    const labelX = Math.max(112, gx);
+    el('rect', { x: labelX - 104, y: my - 20, width: 94, height: 38, rx: 5, fill: '#fff', opacity: .94 * ov }, null, sv);
+    txt(labelX - 10, my - 4, 'Above target', { 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: C.muted, opacity: ov, ...halo });
+    txt(labelX - 10, my + 12, money(Math.round((d.total - m.T) / 1000) * 1000), { 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: C.ink, opacity: ov, ...halo });
+  }
+
+  // Key: totals appear once the plan is complete.
+  const you = at('you', n), emp = at('emp', n);
+  const items = [];
+  if (saved > 0) items.push([C.ink, 'Initial savings', Math.max(at('stub', 0), at('sav', n))]);
+  if (m.emp > 0) items.push([C.sky, 'Your employer', emp]);
+  if (m.own > 0) items.push([YR.blue, 'Your savings', you]);
+  if (rw > 0) items.push([C.gold, 'Growth', Math.max(saved > 0 ? at('sav', n) : 0, m.emp > 0 ? emp : 0, you)]);
+  const lg = el('g', { 'font-size': compact ? 14 : 15, 'font-weight': 600, 'font-family': FONT, fill: C.muted }, null, sv);
+  const keyX = compact ? 14 : plF;
+  let lx = keyX, ly = 0;
+  let keyCount = 0;
+  items.forEach(([fill, s, op]) => {
+    if (op <= .01) return;
+    if (idx >= PLAN && W < 500) {
+      ly = Math.floor(keyCount / 2) * 21;
+      lx = keyX + (keyCount++ % 2) * (R - keyX) / 2;
+      fitText(el('text', {x:lx+15,y:24+ly,'font-size':12,opacity:op},s,lg),(R-keyX)/2-19);
+      el('rect',{x:lx,y:14+ly,width:10,height:10,rx:2,fill,opacity:op},null,lg);
+      return;
+    }
+    const tt = el('text', { x: lx + 16, y: 24 + ly, opacity: op }, s, lg);
+    const w = 16 + tt.getComputedTextLength();
+    if (lx > keyX && lx + w > R) { lx = keyX; ly += 21; tt.setAttribute('x', lx + 16); tt.setAttribute('y', 24 + ly); }
+    el('rect', { x: lx, y: 14 + ly, width: 11, height: 11, rx: 2, fill, opacity: op }, null, lg);
+    lx += w + 16;
+  });
+  const cap = wrkCaption(idx, d);
+  if (idx !== 5 && idx < PLAN) fitText(txt(keyX, 46 + ly, cap, { 'font-size': 13, fill: C.muted, opacity: grid }), R - keyX);
+  sv.setAttribute('aria-label', idx >= PLAN ? `${cap}. Projected savings at age ${aR}: ${money(d.total)}. Withdrawals of ${money(m.W)} a year until age ${m.end}.` : cap);
+}
+let flashAt = -1e9, flashRaf = 0;
+// Displayed ages for the Q1 timeline, eased toward the answers whenever they change.
+let tlFrom = null, tlTo = null, tlT0 = 0, tlShown = null;
+function tlAges(a0, aR) {
+  const now = performance.now();
+  if (!tlTo || tlTo.a0 !== a0 || tlTo.aR !== aR) {
+    tlFrom = tlShown && idx === 5 && !reduce ? { ...tlShown } : { a0, aR };
+    tlTo = { a0, aR }; tlT0 = now;
+    if (tlFrom.a0 !== a0 || tlFrom.aR !== aR) tlLoop();
+  }
+  const u = Math.min(1, (now - tlT0) / 700), e = 1 - Math.pow(1 - u, 3);
+  tlShown = { a0: tlFrom.a0 + (a0 - tlFrom.a0) * e, aR: tlFrom.aR + (aR - tlFrom.aR) * e };
+  return tlShown;
+}
+function tlLoop() {
+  cancelAnimationFrame(flashRaf);
+  const t0 = performance.now();
+  const step = now => { if (!wrkRaf && wrkLv && idx === 5) wrkDraw(wrkData(), wrkLv); flashRaf = now - t0 < 760 ? requestAnimationFrame(step) : 0; };
+  flashRaf = requestAnimationFrame(step);
+}
+function flashAges() {
+  if (idx <= 5 || $('yrs').hasAttribute('hidden') || reduce) return;
+  flashAt = performance.now();
+  cancelAnimationFrame(flashRaf);
+  const step = now => {
+    if (!wrkRaf && wrkLv) wrkDraw(wrkData(), wrkLv);
+    flashRaf = now - flashAt < 1600 ? requestAnimationFrame(step) : 0;
+  };
+  step(flashAt);
+}
+function wrkFinal() {
+  cancelAnimationFrame(wrkRaf); wrkRaf = 0;
+  const d = wrkData();
+  wrkLv = wrkLevels(idx, d);
+  wrkDraw(d, wrkLv);
+  motionControl(false);
+}
+function planAnimate() {
+  cancelAnimationFrame(wrkRaf);
+  const d = wrkData(), start = performance.now(), from = wrkLevels(PLAN - 1, d);
+  const to = wrkLevels(PLAN, d);
+  wrkLv = to;
+  const stagger = Math.min(40, 900 / d.n);
+  const fillEnd = d.m.own > 0 ? d.n * stagger + 540 : 300;
+  const expandAt = fillEnd + 620, traceAt = expandAt + 840;
+  const ease = v => { const u = clamp01(v); return u * u * (3 - 2 * u); };
+  const frame = now => {
+    const ms = Math.max(0, now - start);
+    const lv = {
+      ...to,
+      you: k => d.m.own > 0 ? ease((ms - k * stagger) / 540) : 1,
+      ghost: from.ghost * (1 - ease(ms / 260)),
+      gap: from.gap * (1 - ease(ms / 340)),
+      over: to.over * ease((ms - fillEnd) / 300),
+      expand: ease((ms - expandAt) / 840),
+      ret: ease((ms - traceAt) / 1210),
+    };
+    wrkDraw(d, lv);
+    if (lv.ret < 1) wrkRaf = requestAnimationFrame(frame); else wrkFinal();
+  };
+  frame(start);
+}
+function wrkAnimate(i) {
+  const d = wrkData(), from = wrkLv || Object.fromEntries(WRK_ORDER.map(k => [k, 0])), to = wrkLevels(i, d);
+  const back = WRK_ORDER.some(k => to[k] < from[k]) && !WRK_ORDER.some(k => to[k] > from[k]);
+  const STAG = Math.min(40, 900 / (d.n + 1)), BAR = 520;
+  const DUR = { axis: 700, grid: 2000, tgt: 600, stub: 450, ghost: 450, gap: 400, over: 450 };
+  const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  const c01 = v => Math.min(1, Math.max(0, v));
+  let t = 0;
+  const plan = {};
+  WRK_ORDER.forEach(k => {
+    if (from[k] === to[k]) return;
+    const len = back ? 450 : WRK_BARS.has(k) ? STAG * d.n + BAR : DUR[k] ?? 450;
+    plan[k] = { start: back ? 0 : t, len };
+    if (!back) t += WRK_BARS.has(k) ? STAG * d.n * .6 + BAR * .7 : len * .75;
+  });
+  const END = Math.max(0, ...Object.values(plan).map(p => p.start + p.len)) + 50;
+  wrkLv = to;
+  cancelAnimationFrame(wrkRaf);
+  const t0 = performance.now();
+  const frame = now => {
+    const T = now - t0, lv = {};
+    WRK_ORDER.forEach(k => {
+      const p = plan[k];
+      if (!p) { lv[k] = to[k]; return; }
+      const val = u => from[k] + (to[k] - from[k]) * ease(c01(u));
+      lv[k] = WRK_BARS.has(k) && !back ? kk => val((T - p.start - STAG * kk) / BAR) : val((T - p.start) / p.len);
+    });
+    wrkDraw(d, lv);
+    if (T < END) wrkRaf = requestAnimationFrame(frame); else wrkFinal();
+  };
+  frame(t0);
+}
+// One control follows the active chart. Replaying never changes answers or progress.
+function canReplay(i) {
+  if (reduce || !S.spendSet || S.monthly <= 0) return false;
+  if (i === 3) return yrsFrac() > 0 || (model().rr !== 0 && model().N > 1);
+  if (i === REVEAL) return model().W > 0;
+  if (i === 7) return S.saved > 0;
+  if (i === 8) return model().emp > 0;
+  if (i === PLAN) return model().T > 0 || S.saved > 0;
+  return [2, 5, 6].includes(i);
+}
+function motionControl(playing) {
+  const btn = $('motion-control'), show = canReplay(idx);
+  btn.hidden = !show;
+  $('viz-spend').classList.toggle('has-controls', show);
+  btn.dataset.playing = String(playing);
+  $('motion-text').textContent = playing ? 'Skip animation' : 'Replay animation';
+}
+function stopMotion() {
+  cancelAnimationFrame(yrsRaf); cancelAnimationFrame(wrkRaf); cancelAnimationFrame(flashRaf);
+  yrsRaf = wrkRaf = flashRaf = 0;
+  targetPending(false);
+}
+function finishMotion() {
+  stopMotion();
+  if (idx < 2 || $('yrs').hasAttribute('hidden')) return;
+  motionControl(false);
+  if (idx >= 5) wrkFinal(); else yrsFinal();
+}
+function showYears(i, replay = false) {
+  const on = i >= 2 && S.spendSet && S.monthly > 0;
+  stopMotion();
+  $('yrs').toggleAttribute('hidden', !on);
+  $('viz-spend').dataset.plot = String(on);
+  intro('');
+  motionControl(false);
+  if (!on) {
+    wrkLv = null;
+    $('stack').style.visibility = '';
+    return;
+  }
+  const forward = replay || i === vizPrev + 1;
+  const animate = !reduce && forward && canReplay(i);
+  motionControl(animate);
+  $('stack').style.visibility = 'hidden';
+  if (i >= 5) {
+    if (vizPrev < 5 || (replay && i === 5)) wrkLv = null;
+    else if (replay) wrkLv = wrkLevels(i - 1, wrkData());
+    if (i === PLAN && animate) planAnimate();
+    else if (reduce || i >= PLAN || (i >= 7 && !animate)) wrkFinal();
+    else {
+      motionControl(true);
+      wrkAnimate(i);
+    }
+    return;
+  }
+  wrkLv = null;
+  if (animate && i === 2) yrsFromStack();
+  else if (animate && i === 3) yrsGrowIn();
+  else if (animate && i === REVEAL) tgtAnimate();
+  else yrsFinal();
+}
+$('motion-control').addEventListener('click', () => {
+  if (yrsRaf || wrkRaf) finishMotion();
+  else if (canReplay(idx)) showYears(idx, true);
+});
+motionPreference.addEventListener('change', e => {
+  reduce = e.matches;
+  tlShown = tlFrom = tlTo = null;
+  flashAt = -1e9;
+  finishMotion();
+});
+function setViz(i) { $('viz-ph').hidden = true; $('viz-spend').hidden = false; drawSpend(); showYears(i); vizPrev = i; const v = VIZ[i] || ['', '']; $('viz-t').textContent = v[0]; $('viz-d').textContent = v[1]; }
+let reviewOpen = true;
+const reviewStrip = $('review-strip'), reviewToggle = $('review-toggle');
+function drawReview(i,prev) {
+  const first=i<=REVEAL;
+  const m=model(), start=first?0:REVEAL+1;
+  const items=first ? [
+    [0,'Monthly spending',money(S.monthly)],
+    [1,'Other income / month',money(S.other)],
+    [2,'Retirement age',m.retire],
+    [2,'Savings last until','Age '+m.end]
+  ] : [
+    [0,'Years to save',m.n + (m.n === 1 ? ' year' : ' years')],
+    [1,'Saved so far',money(S.saved)],[2,'Yearly return',S.workReturn+'%'],
+    [2,'Inflation',S.inflation+'%']
+  ];
+  const visible=items.filter(([q])=>start+q<i && i!==REVEAL && i<PLAN);
+  reviewToggle.hidden=!visible.length;
+  reviewStrip.hidden=!reviewOpen || !visible.length;
+  reviewToggle.textContent=reviewOpen?'Hide answers':'Show answers';
+  reviewToggle.setAttribute('aria-expanded',String(!reviewStrip.hidden));
+  reviewStrip.replaceChildren();
+  for (const [q,label,value] of visible) {
+    const b=document.createElement('button'), amount=document.createElement('strong');
+    b.type='button'; b.textContent=label; amount.textContent=value; b.append(amount);
+    b.setAttribute('aria-label','Edit '+label+', '+value);
+    if(start+q===prev && i>prev) b.classList.add('added');
+    b.addEventListener('click',()=>go(start+q));
+    reviewStrip.appendChild(b);
+  }
+}
+reviewToggle.addEventListener('click',()=>{ reviewOpen=!reviewOpen; drawReview(idx,-1); });
+function setIndex(i) {
+  if (i === idx) return;
+  const previousIndex = idx;
+  const wasBreak = idx >= PLAN;
+  idx = i;
+  if (i >= PLAN && !wasBreak && !stageSvg.hasAttribute('hidden')) startSweep();
+  slides.forEach((slide, k) => { slide.hidden = k !== i; slide.inert = k !== i; });
+  if (i === REVEAL) furthest = Math.max(furthest, REVEAL + 1);
+  S.revealed = i >= REVEAL;
+  activeName = i <= REVEAL ? 'one' : 'two';
+  placeCards();
+  const currentCard = i <= REVEAL ? cardOne : cardTwo;
+  currentCard.querySelector('.card-head').after(document.querySelector('.progress'));
+  document.querySelector('.progress').after(reviewStrip);
+  document.querySelector('.dots').after(reviewToggle);
+  drawReview(i,previousIndex);
+  document.querySelector('.progress').hidden = i === REVEAL || i >= PLAN;
+  if (previousIndex >= 0) {
+    const title = slides[i].querySelector('h3');
+    if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
+    if (currentCard.getBoundingClientRect().top < -8) currentCard.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  $('sum-one').textContent = i > 0 && i >= REVEAL ? short(model().T) + ' target' : '';
+  const isQuestion = i < REVEAL || (i > REVEAL && i < PLAN);
+  $('dots').hidden = !isQuestion;
+  dots.forEach(({ button, index, stepOne }) => {
+    button.hidden = !isQuestion || stepOne !== (i < REVEAL);
+    button.setAttribute('aria-current', index === i);
+    button.classList.toggle('done', index < i);
+    button.disabled = index > furthest;
+  });
+  $('edit-two').disabled = furthest <= REVEAL;
+  $('edit-two').textContent = furthest > REVEAL ? 'Start step two' : 'Complete step one first';
+  $("prog-label").textContent = progressLabel(i);
+  $('back').disabled = i === 0;
+  $('next').hidden = i === slides.length - 1;
+  $('next').disabled = i === slides.length - 1 || (i === 0 && !S.spendSet);
+  $('next').innerHTML = i === REVEAL - 1 ? 'Reveal my target number' : i === REVEAL ? 'Plan how to get there &rarr;' : i === PLAN && CHANGE === PLAN + 1 ? 'Change inputs or explore scenarios &rarr;' : 'Next &rarr;';
+  setHead(activeName);
+  updateText(model());
+  setViz(i);
+  refresh();
+
+}
+function go(i) {
+  i = Math.max(0, Math.min(furthest, slides.length - 1, i));
+  setIndex(i);
+}
+$('next').addEventListener('click', () => { furthest = Math.max(furthest, Math.min(idx + 1, slides.length - 1)); go(idx + 1); });
+$('back').addEventListener('click', () => go(idx - 1));
+goTwo.addEventListener('click', () => go(idx + 1));
+track.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === 'ArrowRight') go(idx + 1);
+  if (e.key === 'ArrowLeft') go(idx - 1);
+});
+
+sizeCharts();
+addEventListener('resize', () => {
+  sizeCharts();
+  if (!document.activeElement?.matches('[data-bind]')) {
+    if (yrsRaf || wrkRaf) finishMotion();
+    refresh();
+  }
+});
+// Text wrapping, help panels and font loading can resize the plot without a window resize.
+if (typeof ResizeObserver !== 'undefined') {
+  const chartObserver = new ResizeObserver(() => {
+    if (idx >= 2 && !$('yrs').hasAttribute('hidden') && !yrsRaf && !wrkRaf) {
+      if (idx >= 5) wrkFinal(); else yrsFinal();
+    }
+  });
+  chartObserver.observe($('yrs'));
+}
+syncInputs();
+syncChips();
+refresh();
+setIndex(0);
+const termBtns = [...document.querySelectorAll('.term')];
+termBtns.forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  termBtns.forEach(o => { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+  b.setAttribute('aria-expanded', open);
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+}));
+document.querySelectorAll('.info').forEach(b => b.addEventListener('click', () => {
+  const note = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); note.hidden = !open;
+}));
+</script>
+<footer class="site-foot">
+  <div class="site-w">
+    <div><b>PINECONE</b><span>Free personal finance education from the Stanford Initiative for Financial Decision-Making.</span></div>
+    <nav aria-label="Footer"><a href="#">Topics</a><a href="#">Tools</a><a href="#">About IFDM</a></nav>
+  </div>
+</footer>
+<div class="kit-switch" role="radiogroup" aria-label="UI kit (prototype only)"><span>UI kit</span>
+  <label><input type="radio" name="kit" value="" checked><b>Lesson</b></label>
+  <label><input type="radio" name="kit" value="a"><b>A<i> Teal</i></b></label>
+  <label><input type="radio" name="kit" value="b"><b>B<i> Navy</i></b></label>
+  <label><input type="radio" name="kit" value="c"><b>C<i> Stanford</i></b></label>
+  <label><input type="radio" name="kit" value="d"><b>D<i> Warm</i></b></label>
+</div>
+<script>
+// Prototype only: switch UI kits, then recolour the charts, which read their colours once at load.
+(() => {
+  const radios = [...document.querySelectorAll('.kit-switch input[name=kit]')];
+  const apply = k => {
+    if (k) document.documentElement.dataset.kit = k; else delete document.documentElement.dataset.kit;
+    for (const key of Object.keys(C)) C[key] = css('--' + key);
+    C.sky = css('--chart-sky');
+    YR.blue = YR.boxBlue = YR.boxEdge = css('--savings'); YR.grey = css('--other-income');
+    YR.gold = css('--returns'); YR.goldEdge = css('--returns-edge'); YR.axis = css('--axis');
+    try { localStorage.setItem('pc-lesson-kit', k); } catch (e) {}
+    if (typeof refresh === 'function') refresh();
+    if (typeof wrkFinal === 'function' && idx >= 5 && S.spendSet) wrkFinal();
+    else if (typeof yrsFinal === 'function' && idx >= 2 && idx <= 4 && S.spendSet) yrsFinal();
+  };
+  radios.forEach(r => r.addEventListener('change', () => apply(r.value)));
+  let saved = 'b';
+  try { saved = localStorage.getItem('pc-lesson-kit') ?? 'b'; } catch (e) {}
+  const r = radios.find(x => x.value === saved);
+  if (r) { r.checked = true; apply(saved); }
+})();
+</script>
+</body>
+</html>
