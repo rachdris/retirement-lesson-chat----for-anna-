@@ -29,7 +29,7 @@
   a { color: var(--accent); font-weight: 600; }
 
   .hero { display: flex; flex-direction: column; justify-content: center; padding: 7vh 24px 1vh; max-width: 1240px; margin: 0 auto; }
-  .hero-text { display: flex; flex-direction: column; gap: 20px; }
+  .hero-text { display: flex; flex-direction: column; gap: 14px; }
   .hero-text h1, .hero-text .lede { max-width: 820px; }
   .hero-row { display: flex; align-items: center; gap: 40px; margin-top: 12px; }
   .hero-row .two-steps { flex: none; width: 42%; max-width: 460px; }
@@ -198,12 +198,6 @@
   .crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--line); }
   .crumbs a { color: var(--muted); font-weight: 600; text-decoration: none; }
   .crumbs a:hover { color: var(--ink); text-decoration: underline; }
-  .site-foot { background: var(--ink); color: #fff; margin-top: 4vh; }
-  .site-foot .site-w { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
-  .site-foot b { display: block; font-weight: 700; font-size: 18px; letter-spacing: .04em; }
-  .site-foot span { font-size: 14px; color: var(--fog); }
-  .site-foot nav { display: flex; gap: 22px; font-size: 15px; }
-  .site-foot a { color: #fff; }
   @media (max-width: 799px) { .site-nav { display: none; } .site-head .site-w { gap: 16px; } .site-search { width: auto; flex: 0 1 180px; } }
   @media (max-width: 599px) { .site-w { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); } }
 
@@ -262,7 +256,6 @@
   #track > .q > .fill:not(.goal) { background: transparent; border: 0; border-radius: 0; padding: 0; }
   #track > .q > .fill:not(.goal) > * { flex-shrink: 0; }
   #track > .q > .fill .sentence:has(input) { background: var(--mist); color: var(--ink); border-radius: 10px; padding: 12px 14px; }
-  .guess-step .sentence::before, #track > .q > .fill .sentence:has(input)::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
   @media (min-width: 800px) {
     .q > .fill > details.more { border: 0; padding: 0; }
     .q > .fill > details.more > summary { display: none; }
@@ -364,7 +357,6 @@
   .card .stage { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 28px 12px 0; }
   @media (min-width: 800px) { .card .stage { padding: 20px 8px 14px 0; } }
   .fill-pill { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--mist); border: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 600; }
-  .fill-pill::before { content: ""; width: 14px; height: 14px; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
   .card:not([data-state="open"]) .fill-pill { display: none; }
   /* v4: chart removed, one placeholder visual per question */
   #chart, #legend, #chart-note, #save-note { display: none !important; }
@@ -470,8 +462,8 @@
   html[data-kit] .card, html[data-kit] .card .stage { background: transparent; }
   html[data-kit] .card .pane { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   html[data-kit] .cta:hover { background: var(--hover); color: var(--accent); }
-  html[data-kit] .hero { background: linear-gradient(120deg, var(--g1), var(--g2)); border-radius: 16px; margin: 16px auto 24px; max-width: calc(1240px - 48px); width: calc(100% - 48px); padding: 6vh 40px; }
-  html[data-kit] h1 { font-weight: 700; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; }
+  html[data-kit] .hero { background: linear-gradient(120deg, var(--g1), var(--g2)); border-radius: 16px; margin: 16px auto 24px; max-width: calc(1240px - 48px); width: calc(100% - 48px); padding: clamp(28px, 4vh, 40px) 40px; }
+  html[data-kit] h1 { font-weight: 700; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
   html[data-kit] h1 em { font-style: normal; }
   @media (max-width: 599px) { html[data-kit] .hero { width: calc(100% - 32px); padding: 32px 20px; margin: 12px auto 16px; } }
   html[data-kit="a"] { --ink: #12302c; --accent: #0f6b5c; --sky: #5fae9f; --mist: #eaf5f3; --hover: #e3f2ef; --page: #f7fafa; --g1: #eaf7f1; --g2: #e2edfa; --savings: #0f6b5c; --other-income: #eaa38f; }
@@ -480,9 +472,6 @@
   html[data-kit="b"] #next:hover:enabled { background: #6f1010; }
   html[data-kit="b"] .hero h1 em, html[data-kit="b"] .card-head .eyebrow,
   html[data-kit="b"] #stage-n, html[data-kit="b"] .change-col > .kicker { color: var(--cardinal); }
-  html[data-kit="b"] .guess-step .sentence::before,
-  html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before,
-  html[data-kit="b"] .fill-pill::before { background-color: var(--cardinal); }
   html[data-kit="c"] { --ink: #2e2d29; --accent: #8c1515; --sky: #6fa8b8; --mist: #f4f4f2; --hover: #fbe8e8; --page: #ffffff; --g1: #eaf7f1; --g2: #e2edfa; --savings: #2e7d74; --other-income: #b6b1a9; }
   html[data-kit="d"] { --ink: #2b1f22; --accent: #a8001e; --sky: #6fa8b8; --mist: #fce9e4; --hover: #fcf0eb; --page: #fff8f6; --g1: #fdece6; --g2: #ece8fa; --savings: #2e7d74; --other-income: #e7a7a0; }
   html[data-kit="c"] .site-head { background: var(--accent); border-color: var(--accent); }
@@ -522,13 +511,11 @@
     font-variant-numeric: tabular-nums;
   }
   html[data-kit="b"] .field .w-money { font: inherit; }
-  #card-one #result > :not(h3):not(#building-target):not(.target-amount) { opacity: var(--detail-opacity, 1); }
-  #card-one.revealing #result > :not(h3):not(#building-target):not(.target-amount) { visibility: hidden; }
-  #building-target { font-size: 19px; line-height: 1.45; }
-  #card-one.building #result > :not(h3):not(#building-target), #card-one.building #sum-one { visibility: hidden; }
-  #building-target:empty { display: none; }
+  #card-one #result > :not(h3):not(.target-amount) { opacity: var(--detail-opacity, 1); }
+  #card-one.revealing #result > :not(h3):not(.target-amount) { visibility: hidden; }
+  #card-one.building #result > :not(h3), #card-one.building #sum-one { visibility: hidden; }
   #result .big { overflow-wrap: anywhere; }
-  #card-one #result > :not(h3):not(#building-target), #card-one #sum-one { opacity: var(--answer-opacity, 1); }
+  #card-one #result > :not(h3), #card-one #sum-one { opacity: var(--answer-opacity, 1); }
   .calc-v[data-out="yearSpend"] { max-width: 100%; font-size: .91em; }
   .chart-intro { text-wrap: balance; }
   #chart-caption { line-height: 1.35; }
@@ -541,7 +528,6 @@
     .card .stage { padding: 10px 0 14px; min-width: 0; }
     .card .card-grid { grid-template-columns: minmax(0,1fr); }
     #viz-spend[data-plot="true"] { min-height: 380px; }
-    #building-target { font-size: 17px; }
     .motion-control { min-height: 42px; right: 6px; bottom: 2px; }
     #result .big { font-size: clamp(30px, 9vw, 42px); }
   }
@@ -601,7 +587,6 @@ html[data-kit] .cards .card .pane {border:none;overflow:visible;border-radius:0;
 .card .slide h3,.card .slide .h-serif {font-size:clamp(24px,2.3vw,32px);line-height:1.18;letter-spacing:-.018em;text-wrap:balance;margin:0}
 .card .slide h3:focus {outline:none}
 #track > .q > .fill .sentence:has(input) {padding:0;background:none;line-height:1.9}
-html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-color:#647a93;width:14px;height:14px}
 .field {background:#f1f5fa;border-bottom:2px solid #8a9fba;border-radius:5px 5px 0 0;padding:0 6px;line-height:1.5}
 .field:focus-within {color:var(--cardinal);border-color:var(--cardinal);box-shadow:0 0 0 2px #8c151516}
 .calc {margin-top:12px;font-size:17px}
@@ -617,7 +602,8 @@ html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-
 .cards .card .stage {padding:0;min-width:0;border:0;align-self:stretch;background:transparent}
 .card #viz-spend {border:none;background:linear-gradient(145deg,#f3f8fc,#f4f4fb);border-radius:14px;min-height:430px}
 .card-grid {gap:clamp(24px,4.5vw,62px);margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.chart-key {font-size:15px;gap:5px 14px}
+.chart-key {font-size:17px;gap:5px 14px}
+@media(max-width:540px){.chart-key {font-size:16px;gap:5px 12px}}
 #edit-one {font-size:17px}
 .card .slide h3:has(+ .lesson-copy) {color:var(--ink)}
 .chart-intro {font-size:16px}
@@ -627,13 +613,13 @@ html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-
 .stack-total span {color:var(--muted)}
 .card #result {gap:8px}
 .card #result .big {font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;margin:8px 0 0}
-.card #result #building-target {font-size:17px;color:var(--muted)}
 .card #result > .row {display:none}
 #result [data-out="targetLine"] {margin-bottom:8px}
+#result .withdrawal-example {display:block;margin-top:10px}
 .change-grid {grid-template-columns:minmax(0,1fr)}
 .credit {font-size:14px;justify-content:center;text-align:center;padding-bottom:32px}
 @media(max-width:799px){
- html[data-kit] .hero {width:calc(100% - 24px);padding:26px 20px}
+ html[data-kit] .hero {width:calc(100% - 24px);padding:22px 20px}
  .mast span {font-size:14px}
  .cards {padding:0 12px}
  html[data-kit] .cards .card {padding:0 18px 18px}
@@ -659,7 +645,7 @@ html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-
   .card .slide .lesson-tip {font-size:17px;line-height:1.45;color:#445b75;margin:6px 0 0;text-wrap:pretty}
   .lesson-tip strong {color:var(--ink);font-weight:600}
   .card .fill .lesson-tip + details.more {margin-top:-4px}
-  .site-foot {margin-top:48px}
+
   @media (max-width:799px) {
     .site-w {padding-inline:20px}
     .site-head .site-w {flex-wrap:wrap;gap:8px 12px}
@@ -684,7 +670,6 @@ html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-
   }
 body {padding-bottom:72px}
 html[data-kit="b"] .card-head .eyebrow {color:var(--cardinal)}
-html[data-kit="b"] #track > .q > .fill .sentence:has(input)::before {background-color:var(--cardinal)}
 html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:white!important;opacity:.58}
 #review-toggle {border:0;background:none;color:var(--muted);font:600 14px var(--sans);cursor:pointer;padding:6px 0;white-space:nowrap}
 #review-toggle:hover {text-decoration:underline}
@@ -717,17 +702,122 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
 #plan .more summary {font-size:16px}
 @container(max-width:320px){.contributions thead th:first-child {font-size:0}.contributions i{margin-right:4px;width:8px;height:8px}}
 #next {white-space:normal;min-width:0;text-wrap:balance}
+  .site-logo img {display:block;width:clamp(108px, 15vw, 145px);height:auto}
+  html[data-kit="c"] .site-logo {background:white;border-radius:6px;padding:5px 9px}
+#chart-caption.spending-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Reserve space for the explanation so the question stays put. */
+#track .returns-question > :not(h3) {opacity:var(--lesson-opacity,1)}
+#track .returns-question[data-waiting="true"] > :not(h3) {visibility:hidden}
+@media(max-width:799px) {
+  .card-grid:has(.returns-question:not([hidden])) .track,
+  #track .returns-question:not([hidden]) {display:contents}
+  .returns-question h3 {grid-row:1}
+  .returns-question .lesson-copy {grid-row:3}
+  .returns-question .answer-box {grid-row:4}
+  .card-grid:has(.returns-question:not([hidden])) .nav {grid-row:5}
+}
+#target-edit {border-block:1px solid var(--line);padding:8px 0 3px;margin-top:2px}
+.assumptions {display:grid;grid-template-columns:1.3fr 1.45fr 1fr 1.2fr 1fr .85fr;gap:12px}
+.assumptions label {display:flex;flex-direction:column;justify-content:space-between;gap:2px;font-size:14px;line-height:1.25;color:var(--muted);min-width:0}
+.assumptions label span {display:flex;align-items:center;gap:2px;border-bottom:1.5px solid #92a9c1;color:var(--ink);font:600 18px "DM Sans",var(--sans);padding:3px 0}
+.assumptions input {font:inherit;color:inherit;border:none;background:transparent;outline:none;min-width:0;max-width:100%;padding:0}
+.assumptions span:focus-within {border-color:var(--cardinal);background:var(--mist)}
+.edit-foot {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;font-size:14px;color:var(--muted);margin-top:5px}
+#restore-values {font-size:14px;color:var(--ink)}
+#edit-hint.error {color:var(--cardinal)}
+@media(max-width:799px){.assumptions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#target-edit .edit-foot {margin-top:1px;font-size:13px}
+#restore-values {padding:5px 0}
+@media(max-width:960px){
+ .assumptions {gap:8px}
+ .assumptions label {font-size:13px}
+ .assumptions label span {font-size:16px}
+}
+@media(max-width:600px){
+ #edit-hint:not(.error){display:none}
+ #restore-values{margin-left:auto;min-height:36px}
+}
+@media(max-width:379px){.assumptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+#reset-plan {align-self:start;justify-self:start;padding:6px 0 0;color:var(--ink)}
+#change .scen {border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0;padding:16px 0 0}
+#change .scen-out {font-size:15px}
+#change .change-row {flex-wrap:wrap;gap:5px 12px}
+#change .change-row .field {max-width:100%}
+#change .field input {max-width:100%;min-width:0}
+#plan .annual-share strong {overflow-wrap:anywhere}
+#emp-hint {line-height:1.4}
+
+/* Give the unfilled year a clear edge while keeping the filled state distinct. */
+#stack .col.one:not(.on) {
+  background: color-mix(in srgb, var(--savings) 38%, var(--paper));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--savings) 85%, var(--paper));
+}
+/* Keep both results charts independent of the math disclosure's height. */
+@media (min-width: 800px) {
+  .cards .card .card-grid:has(.slide:not([hidden]) details.more) .stage {
+    align-self: start;
+    height: clamp(470px, 42vw, 540px);
+  }
+}
+  @font-face {font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:local("Source Sans Pro Regular"),local("SourceSansPro-Regular"),url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/files/source-sans-pro-latin-400-normal.woff2") format("woff2")}
+  @font-face {font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:local("Source Sans Pro Semibold"),local("SourceSansPro-Semibold"),url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/files/source-sans-pro-latin-600-normal.woff2") format("woff2")}
+  @font-face {font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:local("Source Sans Pro Bold"),local("SourceSansPro-Bold"),url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/files/source-sans-pro-latin-700-normal.woff2") format("woff2")}
+  @font-face {font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:local("Source Sans Pro Black"),local("SourceSansPro-Black"),url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/files/source-sans-pro-latin-900-normal.woff2") format("woff2")}
+
+  .site-footer {--side:clamp(32px,calc(16.667vw - 120px),120px);font:400 17px/1.45 "Source Sans Pro","Source Sans 3",Arial,sans-serif;margin-top:48px}
+  .site-footer :is(h3,p) {margin:0;font-family:inherit}
+  .site-footer a {color:inherit;text-decoration:none}
+  .site-footer button {font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .site-footer :focus-visible {outline:3px solid #0e6b78;outline-offset:4px}
+  .site-footer button:active {transform:scale(.975)}
+  .site-footer svg {display:block;flex-shrink:0}
+  .site-footer .shell {width:min(1200px,calc(100% - 2 * var(--side)));margin-inline:auto}
+
+  /* Footer layout and link styles. */
+  .site-footer {background:#f7f9f9;border-top:1px solid #eef2f3;padding:96px 0 48px;color:#111}
+  .footer-links {display:grid;grid-template-columns:257fr 113fr 345fr 102fr;column-gap:7.42%;min-height:272px;align-items:start}
+  .lockup {display:block;width:min(100%,257px)}
+  .lockup svg {width:100%;height:auto}
+  .foot-column {display:flex;flex-direction:column;align-items:start;gap:12px}
+  .foot-column h3 {font-size:12px;color:#6e7277;letter-spacing:.08em;line-height:16px;font-weight:700;text-transform:uppercase}
+  .foot-column a,.foot-column button {font-size:15px;font-weight:600;line-height:20px;text-align:left}
+  .foot-column a:hover,.foot-column button:hover,.legal a:hover {color:#00626f;text-decoration:underline;text-underline-offset:3px}
+  .calculator-lists {display:flex;gap:clamp(22px,3.334vw,48px)}
+  .footer-bottom {display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1.5px dashed #b9c7cc;padding-top:38px;margin-top:38px;font-size:14px;line-height:18px}
+  .footer-bottom p {color:#55595e}
+  .legal {display:flex;gap:24px;font-weight:600}
+
+  /* Responsive footer rules. */
+  @media(max-width:1270px){
+    .footer-links {column-gap:4%;grid-template-columns:1.6fr 1fr 2.5fr .88fr}
+    .calculator-lists {gap:24px}
+  }
+  @media(max-width:1050px){
+    .footer-links {grid-template-columns:1fr 2.45fr .9fr;gap:38px 5%}
+    .lockup {grid-column:1/-1}
+    .site-footer {padding-top:66px}
+  }
+  @media(max-width:719px){
+    .site-footer {--side:22px;--sticky:92px}
+    .site-footer {padding:56px 0 36px}
+    .footer-links {grid-template-columns:1fr 1fr;gap:40px 22px}
+    .calculator-column {grid-column:1/-1;grid-row:3}
+    .calculator-lists {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:22px}
+    .footer-bottom {flex-direction:column;align-items:start;gap:16px;margin-top:32px;padding-top:26px}
+    .legal {gap:18px;flex-wrap:wrap}
+  }
+  @media(max-width:370px){
+    .site-footer {--side:16px}
+  }
+
 </style>
 </head>
 <body>
 <div class="sbar"><div class="site-w">Stanford University</div></div>
 <div class="site-head">
   <div class="site-w">
-    <a class="site-logo" href="#">
-      <svg aria-hidden="true" width="22" height="26" viewBox="0 0 20 26"><path d="M10 1.5c4 2.6 6.2 6.6 6.2 11.2C16.2 19 13.6 23.3 10 25 6.4 23.3 3.8 19 3.8 12.7 3.8 8.1 6 4.1 10 1.5Z" fill="currentColor"/><path d="M4.4 9.5 10 12.8l5.6-3.3M4.1 15.2 10 18.6l5.9-3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      PINECONE
-    </a>
-    <nav class="site-nav" aria-label="Main"><a href="#">Topics</a><a href="#">Library</a><a href="#">Tools</a><a href="#">About</a></nav>
+    <a class="site-logo" href="#"><img alt="Pinecone" width="238" height="61" src="data:image/png;base64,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"></a>
+    <nav class="site-nav" aria-label="Main"><a href="#">Topics</a><a href="#">Tools</a><a href="#">About</a></nav>
     <label class="site-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input type="search" placeholder="Search this site" aria-label="Search this site" /></label>
   </div>
 </div>
@@ -754,6 +844,13 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
     <button class="link card-link" type="button" id="edit-one">Edit step one</button>
   </header>
   <button type="button" id="review-toggle" aria-controls="review-strip" aria-expanded="true" hidden>Hide answers</button>
+<section id="target-edit" aria-label="Edit your retirement assumptions" hidden><div class="assumptions"><label>Spending/mo.<span>$<input id="adjust-monthly" inputmode="numeric" aria-label="Monthly spending" autocomplete="off"></span></label>
+<label>Other income/mo.<span>$<input id="adjust-other" inputmode="numeric" aria-label="Other income / month" autocomplete="off"></span></label>
+<label>Retire at<span><input id="adjust-retire" inputmode="numeric" aria-label="Retirement age" autocomplete="off"></span></label>
+<label>Savings last until<span><input id="adjust-end" inputmode="numeric" aria-label="Savings last until" autocomplete="off"></span></label>
+<label>Annual return<span><input id="adjust-retReturn" inputmode="decimal" aria-label="Annual return in percent" autocomplete="off">%</span></label>
+<label>Inflation<span><input id="adjust-inflation" inputmode="decimal" aria-label="Inflation in percent" autocomplete="off">%</span></label>
+</div><div class="edit-foot"><span id="edit-hint" role="status">Edit any value to update your target.</span><button type="button" class="link" id="restore-values">Reset to original answers</button></div></section>
   <div id="review-strip" role="group" aria-label="Completed answers. Select an answer to edit it." hidden></div>
   <div class="card-grid">
     <figure class="stage" aria-label="Visual for this question">
@@ -837,7 +934,7 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
         
       </div>
 </div>
-<div class="q">
+<div class="q returns-question">
       <h3>What yearly return do you expect your investments to earn in retirement?</h3>
       <div class="lesson-copy"><p>In retirement, many people shift toward safer investments with lower returns. <b>A 4% return before inflation is a common assumption.</b></p>
             <p>The Federal Reserve aims for <a href="https://www.federalreserve.gov/economy-at-a-glance-inflation-pce.htm" target="_blank" rel="noopener">2%</a> annual inflation. At that rate, prices double about every 35 years.</p>
@@ -853,7 +950,6 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
     </div>
     <div class="result" id="result" tabindex="-1" hidden>
       <h3 class="h-serif">Your target number</h3>
-      <p id="building-target" role="status"></p>
       <p class="big target-amount" data-out="target" aria-live="polite"></p>
       <p data-out="targetLine"></p>
       <p class="guess-line" data-out="guessLine" data-out-wrap="guessLine"></p>
@@ -884,7 +980,7 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
       <h3>How many years do you have until retirement?</h3>
       <div class="lesson-copy"><p>The further away retirement is, the less you have to save each year due to <b>compound growth</b>, where you earn a return on both your contributions and your past earnings.</p>
             <p>Waiting to save means you will have to save more each year to reach the same target.</p>
-<p>Your retirement age is filled in from step one. You can change it here.</p></div>
+            <p>Your retirement age is filled in from step one. You can change it here.</p></div>
       <div class="fill answer-box">
         <p class="sentence">I&rsquo;m <label class="field"><input class="w-age" data-bind="age" data-type="int" inputmode="numeric" aria-label="Current age" /></label> now and want to retire at <label class="field"><input class="w-age" data-bind="retire" data-type="int" inputmode="numeric" aria-label="Retirement age" /></label>.</p>
         
@@ -892,8 +988,8 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
       </div>
 </div>
 <div class="q">
-      <h3>How much do you have saved for retirement so far, across all your accounts?</h3>
-      <div class="lesson-copy"><p>Include workplace plans, IRAs and other investment accounts you&rsquo;ve set aside for retirement.</p></div>
+      <h3>How much have you saved for retirement so far?</h3>
+      <div class="lesson-copy"><p>Add up your workplace plans, IRAs and any other savings set aside for retirement. This money can keep growing while you work.</p></div>
       <div class="fill answer-box">
         <p class="sentence">I&rsquo;ve saved <label class="field">$<input class="w-money" data-bind="saved" data-type="money" inputmode="numeric" aria-label="Current retirement savings" /></label> so far.</p>
         <p class="out">Enter 0 if you haven&rsquo;t started saving yet.</p>
@@ -907,24 +1003,23 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
             <p class="info-note" id="term-fees" hidden><b>Fees</b> add up over time and eat into your returns.</p></div>
       <div class="fill answer-box">
         <p class="sentence">While I work, I expect a <label class="field"><input class="w-pct" data-bind="workReturn" data-type="pct" inputmode="decimal" aria-label="Expected return before retirement, percent" />%</label> yearly return, and I&rsquo;ll plan for <label class="field"><input class="w-pct" data-bind="inflation" data-type="pct" inputmode="decimal" aria-label="Expected inflation, percent" />%</label> inflation.</p>
-        <p class="out">That&rsquo;s <b data-out="rwPct"></b> a year in today&rsquo;s dollars.</p>
+        <p class="out">Your estimated return after inflation is <b data-out="rwPct"></b> a year.</p>
         
       </div>
 </div>
 <div class="q">
-      <h3>Does your employer put money into your workplace retirement account?</h3>
-      <div class="lesson-copy"><p>In many jobs, your employer will add money to your account, but often only if you put in some of your own. This is called an <b>employer match</b>. Some employers also add a set percentage of your pay automatically.</p>
-            <p>For example, say your employer matches 100% of what you put in, up to 5% of your pay. If you contribute 5%, your employer adds another 5%.</p>
-            <p>Your yearly savings amount stays the same. The match reduces how much you need to contribute yourself.</p>
-            <p>Workplace retirement accounts go by different names, such as 401(k), 403(b), 457(b) or Thrift Savings Plan.</p></div>
+      <h3>Does your employer contribute to your retirement savings?</h3>
+      <div class="lesson-copy"><p>With an <b>employer match</b>, your employer contributes when you do. Some employers also contribute a set percentage of your pay automatically.</p>
+        <p>For example, if your employer matches 100% of contributions up to 5% of pay, saving 5% yourself brings the total to 10%.</p>
+        <p>Check your workplace plan, such as a 401(k), 403(b), 457(b) or Thrift Savings Plan, for the details.</p></div>
       <div class="fill answer-box">
         <div class="chips-row">
           <div class="chips" role="group" aria-label="What your employer puts in" aria-describedby="emp-hint">
-            <button class="chip" type="button" id="chip-none" aria-pressed="true">Nothing</button>
+            <button class="chip" type="button" id="chip-none" aria-pressed="true">No contribution</button>
             <button class="chip" type="button" data-kind="hasMatch" aria-pressed="false">A match</button>
             <button class="chip" type="button" data-kind="hasAuto" aria-pressed="false">A set % of my pay</button>
           </div>
-          <p class="hint" id="emp-hint">Select all that apply.</p>
+          <p class="hint" id="emp-hint">Select all that apply. If you don’t have a workplace plan, choose “No contribution.”</p>
         </div>
         <p class="sentence" id="emp-sentence" hidden>I earn <label class="field">$<input class="w-money" data-bind="salary" data-type="money" inputmode="numeric" aria-label="Yearly pay" /></label> a year.<span id="row-match"> My employer matches <label class="field"><input class="w-pct" data-bind="matchPct" data-type="pct" inputmode="decimal" aria-label="Match rate, percent" />%</label> of what I put in, up to <label class="field"><input class="w-pct" data-bind="matchCap" data-type="pct" inputmode="decimal" aria-label="Match limit, percent of pay" />%</label> of my pay<span id="row-match2" hidden>, then <label class="field"><input class="w-pct" data-bind="match2Pct" data-type="pct" inputmode="decimal" aria-label="Second match rate, percent" />%</label> of what I put in on the next <label class="field"><input class="w-pct" data-bind="match2Cap" data-type="pct" inputmode="decimal" aria-label="Second match limit, percent of pay" />%</label></span></span><span id="row-auto"><span id="auto-and">, and adds</span><span id="auto-lead"> My employer adds</span> <label class="field"><input class="w-pct" data-bind="autoPct" data-type="pct" inputmode="decimal" aria-label="Automatic contribution, percent of pay" />%</label> of my pay automatically</span>.</p>
         <p class="out" data-out="empLine"></p>
@@ -978,8 +1073,7 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
 
 </div>
 <div class="q change" id="change">
-      <h3 class="h-serif">Change inputs or try a scenario</h3>
-      <p class="out">Adjust any answer here. The chart and your plan update as you type.</p>
+      <h3 class="h-serif">Adjust your answers</h3>
       <div class="change-grid">
         <div class="change-col">
           <p class="kicker">Step one: your target</p>
@@ -1012,8 +1106,10 @@ html[data-kit="b"] #next:disabled {background:var(--cardinal)!important;color:wh
           <button class="chip" type="button" data-scen="later" aria-pressed="false">Start saving 5 years later</button>
           <button class="chip" type="button" data-scen="spend" aria-pressed="false">Spend $10,000 less a year in retirement</button>
         </div>
-        <p class="scen-out" id="scen-out" aria-live="polite">Tap a scenario to try it. Tap it again to go back to your answers.</p>
+        <p class="scen-out" id="scen-out" aria-live="polite">Select a scenario to try it. Select it again to undo it.</p>
       </div>
+      <button type="button" class="link" id="reset-plan">Reset to my plan</button>
+
     </div>
     </section>
   </div>
@@ -1094,7 +1190,11 @@ function updateText(m) {
     yearly: m.total === 0 ? '$0' : round5(m.total), contrib: short(contrib), growth: short(Math.max(0, m.T - contrib)),
     planAnnual: money(5 * (Math.round(m.own / 5) + Math.round(m.emp / 5))),
     planMonthly: money(5 * (Math.round(m.own * monthlyFactor(m.rw) / 5) + Math.round(m.emp * monthlyFactor(m.rw) / 5))),
-    moNote2: `Money deposited each month starts growing sooner than one deposit at the end of the year, so a little less is needed. That&rsquo;s why your monthly amount is lower than your yearly amount divided by 12 (${round5(m.own / 12)}).`,
+    moNote2: !m.own ? 'Your employer covers the projected amount. No personal deposit is needed under these assumptions.'
+      : Math.abs(m.rw)<1e-9 ? 'With a 0% return after inflation, divide the annual amount by 12. The monthly estimate is rounded to the nearest $5.'
+      : m.rw<0 ? 'With a negative return after inflation, depositing monthly exposes your money to losses sooner than depositing at year-end. The monthly estimate can exceed one-twelfth of the annual amount.'
+      : round5(m.own*monthlyFactor(m.rw))===round5(m.own/12) ? 'Monthly deposits have more time to grow than a single year-end deposit. Rounding to the nearest $5 can hide this small difference.'
+      : `Money deposited each month starts growing sooner than one deposit at the end of the year, so a little less is needed. That&rsquo;s why your monthly amount is lower than your yearly amount divided by 12 (${round5(m.own / 12)}).`,
     ownYearly: round5(m.own), ownMonthly: round5(m.own * monthlyFactor(m.rw)),
     empYearly: m.emp > 0 ? round5(m.emp) : '', empMonthly: round5(m.emp * monthlyFactor(m.rw)),
     empLine: !(m.emp > 0) ? ''
@@ -1108,11 +1208,15 @@ function updateText(m) {
   };
   const target = Math.round(m.T / 1000) * 1000;
   const otherYearly = Math.min(S.other, S.monthly) * 12;
-  const question = m.W > 0 ? `How much will you need at age ${m.retire} to withdraw ${money(m.W)} a year until age ${m.end}?` : '';
-  if ($('building-target').textContent !== question) $('building-target').textContent = question;
+  const incomeClause = otherYearly > 0 ? `, plus ${money(otherYearly)} a year in other income,` : '';
+  const spendingPower = `With this amount saved at retirement (in today&rsquo;s dollars)${incomeClause || ","} you could spend what <b>${money(S.monthly * 12)}</b> buys today ${m.N === 1 ? 'for one year' : 'every year for ' + yrs(m.N)}, until your savings run out.`;
+  const firstWithdrawal = `In practice, your first withdrawal from savings would be ${money(m.W)} in today&rsquo;s dollars.`;
+  const adjustment = m.N === 1 ? '' : S.inflation > 0
+    ? ` If inflation averages ${S.inflation}%, you&rsquo;d raise your withdrawals by about ${S.inflation}% a year to maintain your purchasing power.`
+    : ' With no inflation, you could withdraw the same amount each year.';
   out.targetLine = m.W === 0
     ? 'Your other income covers your planned spending. You may still want savings for unexpected costs.'
-    : `Your estimated savings goal at age ${m.retire}, in today&rsquo;s dollars.`;
+    : spendingPower + '<span class="withdrawal-example">' + firstWithdrawal + adjustment + '</span>';
   const pct = v => (v * 100).toFixed(1).replace(/\.0$/, '') + '%';
   const g = r => (1 + r).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
   const dec = r => r.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
@@ -1162,6 +1266,9 @@ function updateText(m) {
       `${cents(top)} &divide; ${six(less)} = <b>${money(m.P)}</b>`
     ].map(s => `<li>${s}</li>`).join('');
   }
+  if (m.P > 0 && m.emp > 0) {
+    out.mathTwo += `<li>The calculation gives the combined contribution needed each year. ${m.extra > 1 ? (m.fullMatch ? 'This plan includes enough to get your full match.' : 'Your employer contributes more than the minimum needed.') : 'Your employer covers part of that amount.'} Your share is about <b>${round5(m.own)}</b> a year.</li>`;
+  }
   out.guessLine = '';
   if (S.guessed && S.guess > 0) {
     const ratio = m.T / S.guess;
@@ -1189,7 +1296,8 @@ function updateText(m) {
   document.querySelectorAll('#plan .info').forEach(b => {
     if (b.closest('[hidden]')) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; }
   });
-  if (covered) document.querySelector('#plan [data-out="planLine"]').innerHTML =
+  if (m.T === 0) document.querySelector('#plan [data-out="planLine"]').textContent = 'Your other income covers your planned spending. This estimate doesn’t include unexpected costs.';
+  else if (covered) document.querySelector('#plan [data-out="planLine"]').innerHTML =
     `What you&rsquo;ve already saved covers your target at a ${(m.rw * 100).toFixed(1).replace(/\.0$/, '')}% return after inflation, so there&rsquo;s no yearly amount to save.`;
 }
 
@@ -1228,10 +1336,12 @@ function formatMoneyInput(i) {
 inputs.forEach(i => {
   i.addEventListener('input', () => {
     clearTimeout(chartTimer);
+    i.setCustomValidity('');
     if (wrkRaf || yrsRaf) finishMotion();
     if (i.dataset.type === 'money') formatMoneyInput(i);
     sizeInput(i);
     const raw = i.value.replace(/[^0-9.]/g, '');
+    if (idx===CHANGE && i.dataset.bind==='monthly' && !Number(raw)) return;
     if (i.dataset.bind === 'monthly' && idx === 0 && !Number(raw)) {
       S.spendSet = false; $('next').disabled = true;
       updateText(model()); drawSpend(); return;
@@ -1245,6 +1355,11 @@ inputs.forEach(i => {
     const lim = LIMITS[i.dataset.bind];
     if (lim && (v < lim[0] || v > lim[1])) return;
     if (i.dataset.type === 'pct') v = Math.min(v, /^match\d?Pct$/.test(i.dataset.bind) ? 200 : 20);
+    if(idx>=5 && ['retire','age','end'].includes(i.dataset.bind)){
+      const proposed={...S,[i.dataset.bind]:v};
+      const error=proposed.age>=proposed.retire?'Choose a retirement age after your current age.':proposed.end<=proposed.retire?'Savings must last beyond your retirement age.':'';
+      if(error){i.setCustomValidity(error);i.reportValidity();return;}
+    }
     S[i.dataset.bind] = v;
     scenEdited(i.dataset.bind, v);
     if (i.dataset.bind === 'monthly' && !S.spendSet) { S.spendSet = true; $('next').disabled = false; }
@@ -1258,7 +1373,7 @@ inputs.forEach(i => {
   i.addEventListener('focus', () => {
     if (i.dataset.bind === 'saved' && !S.saved) { i.value = ''; sizeInput(i); }
   });
-  i.addEventListener('blur', () => { syncInputs(); refresh(); });
+  i.addEventListener('blur', () => { i.setCustomValidity(''); syncInputs(); refresh(); });
   i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) i.blur(); });
 });
 
@@ -1284,14 +1399,16 @@ function syncChips() {
   presetChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.preset === cur));
 }
 const presetChips = [...document.querySelectorAll('[data-preset]')];
-chipNone.addEventListener('click', () => { S.hasMatch = S.hasAuto = false; syncChips(); refresh(); });
+chipNone.addEventListener('click', () => { if(wrkRaf)finishMotion(); S.hasMatch = S.hasAuto = false; syncChips(); refresh(); });
 kindChips.forEach(c => c.addEventListener('click', () => {
+  if(wrkRaf) finishMotion();
   const firstContribution = idx === 8 && model().emp === 0;
   S[c.dataset.kind] = !S[c.dataset.kind];
   syncChips(); refresh();
   if (firstContribution && canReplay(8)) showYears(8, true);
 }));
 presetChips.forEach(c => c.addEventListener('click', () => {
+  if(wrkRaf)finishMotion();
   const [a, b, p2, c2] = c.dataset.preset.split(',').map(Number);
   S.matchPct = a; S.matchCap = b; S.match2On = p2 != null;
   if (S.match2On) { S.match2Pct = p2; S.match2Cap = c2; }
@@ -1311,25 +1428,29 @@ const SCEN = {
 let scenBase = null;
 const baseModel = () => scenBase ? { m: model({ ...liveState, ...scenBase }), age: scenBase.age } : null;
 const scenOn = new Set();
+let planBaseline=null;
+document.getElementById('reset-plan').addEventListener('click',()=>{
+  if(!planBaseline)return;
+  clearTimeout(chartTimer);stopMotion();
+  Object.assign(S,planBaseline);
+  scenBase=null;scenOn.clear();syncScenBtns();scenMessage([]);
+  syncInputs();syncChips();refresh();
+});
 const SCEN_FIELDS = { sooner: 'age', later: 'age', spend: 'monthly' };
 function applyScen() {
   Object.assign(S, scenBase);
-  const what = [];
-  for (const k of scenOn) what.push(SCEN[k]());
-  return what;
+  for (const k of scenOn) SCEN[k]();
 }
-function scenMessage(what) {
-  if (!scenOn.size) { scenOut.textContent = 'Tap a scenario to try it. Tap it again to go back to your answers.'; return; }
-  const b = model({ ...S, ...scenBase }), m = model(), k = v => money(Math.round(v / 1000) * 1000);
-  const out = [what.join(' and ') + ':'];
-  const dT = m.T - b.T, dO = m.own - b.own;
-  if (Math.abs(dT) >= 1000) out.push(`your target would be <b>${k(m.T)}</b>, <b>${k(Math.abs(dT))} ${dT < 0 ? 'less' : 'more'}</b> than with your answers.`);
-  const vs = Math.abs(dT) >= 1000 ? '' : ' than with your answers';
-  if (Math.abs(dO) >= 5) out.push(`${out.length > 1 ? 'You' : 'you'}&rsquo;d save <b>${round5(m.own)}</b> a year, <b>${round5(Math.abs(dO))} ${dO < 0 ? 'less' : 'more'}</b>${vs}.`);
-  else if (m.fullMatch) out.push(`${out.length > 1 ? 'You' : 'you'}&rsquo;d still put in <b>${round5(m.own)}</b> a year to get the full match.`);
-  else out.push(`${out.length > 1 ? 'Your' : 'your'} yearly amount stays about the same.`);
-  if (m.extra > 1 && Math.abs(m.surplus - b.surplus) >= 1000) out.push(`By ${m.retire} you&rsquo;d have about <b>${k(m.surplus)}</b> more than your target.`);
-  scenOut.innerHTML = out.join(' ');
+function scenMessage() {
+  if (!scenOn.size) {
+    scenOut.textContent = 'Select a scenario to try it. Select it again to undo it.';
+    return;
+  }
+  const m=model(), notes=[];
+  if(scenOn.has('sooner') || scenOn.has('later')) notes.push(`Starting at age ${S.age} gives you ${m.n} ${m.n===1?'year':'years'} to save.`);
+  if(scenOn.has('spend')) notes.push(`Spending ${money(S.monthly*12)} a year brings your target to ${money(Math.round(m.T/1000)*1000)}.`);
+  if(m.fullMatch) notes.push('Your plan still includes enough to get the full employer match.');
+  scenOut.textContent=notes.join(' ');
 }
 function syncScenBtns() { scenBtns.forEach(b => b.setAttribute('aria-pressed', scenOn.has(b.dataset.scen))); }
 scenBtns.forEach(b => b.addEventListener('click', () => {
@@ -1341,9 +1462,9 @@ scenBtns.forEach(b => b.addEventListener('click', () => {
     if (k === 'later') scenOn.delete('sooner');
     scenOn.add(k);
   }
-  const what = applyScen();
+  applyScen();
   if (!scenOn.size) scenBase = null;
-  syncScenBtns(); scenMessage(what);
+  syncScenBtns(); scenMessage();
   syncInputs(); syncChips(); refresh();
 }));
 // Typing over a field a scenario changed makes that the new answer and turns the scenario off.
@@ -1352,13 +1473,15 @@ function scenEdited(field, v) {
   scenBase[field] = v;
   for (const k of [...scenOn]) if (SCEN_FIELDS[k] === field) scenOn.delete(k);
   if (!scenOn.size) scenBase = null;
-  syncScenBtns(); scenMessage(scenOn.size ? applyScen() : []);
+  if(scenOn.size)applyScen();
+  syncScenBtns(); scenMessage();
 }
 function syncScen(m) {
+  if(scenBase && idx===CHANGE)scenMessage();
   const B = scenBase || S;
   scenBtns.find(b => b.dataset.scen === 'sooner').disabled = !scenOn.has('sooner') && B.age - 5 < LIMITS.age[0];
-  scenBtns.find(b => b.dataset.scen === 'later').disabled = !scenOn.has('later') && B.age + 5 >= m.retire;
-  scenBtns.find(b => b.dataset.scen === 'spend').disabled = !scenOn.has('spend') && B.monthly <= 0;
+  scenBtns.find(b => b.dataset.scen === 'later').disabled = !scenOn.has('later') && (B.age + 5 >= m.retire || B.age + 5 > LIMITS.age[1]);
+  scenBtns.find(b => b.dataset.scen === 'spend').disabled = !scenOn.has('spend') && B.monthly * 12 <= 10000;
 }
 
 const narrow = matchMedia('(max-width: 599px)').matches;
@@ -1947,6 +2070,7 @@ function intro(message, income = false, savings = false, growth = false, opacity
   if (!message) return;
   box.style.opacity = opacity;
   const cap = $('chart-caption');
+  cap.classList.toggle('spending-heading', idx === 2 || (idx === 3 && message.startsWith('Spending:')));
   if (cap.textContent !== message) cap.textContent = message;
   $('chart-key').hidden = !(income || savings || growth);
   $('income-key').hidden = !income;
@@ -1976,6 +2100,44 @@ function fitText(node, maxWidth) {
   }
   return node;
 }
+// Keep the annual subtraction visible while the bars explain investment returns.
+function savingsFrame(g,f) {
+  const base=g.H-64, y=f>0?146:105;
+  return {...g,base,bh:Math.max(42,base-y)/Math.max(1e-10,1-f)};
+}
+function annualBreakdown(g,m,move=1,result=1,growth=1,opacity=1) {
+  const sv=$('yrs'), f=yrsFrac(), left=g.pl, right=g.W-g.pr, width=right-left;
+  const layer=el('g',{opacity,'font-family':FONT,fill:C.ink},null,sv);
+  const size=width<320?14:16;
+  function text(x,y,value,limit,props={}) {
+    return fitText(el('text',{x,y,'font-size':size,...props},value,layer),limit);
+  }
+  function row(y,label,value,alpha,indent=0) {
+    const a=text(right-9,y,money(value),width*.44,{'text-anchor':'end','font-weight':700,'font-size':size+1,opacity:alpha});
+    text(left+9+indent,y,label,width-30-indent-Math.min(width*.44,a.getComputedTextLength()),{'font-weight':600,opacity:alpha});
+  }
+  row(30,'Total spending per year',S.monthly*12,1);
+  if(f>0) {
+    if(move===1) el('rect',{x:left,y:43,width,height:36,rx:6,fill:YR.grey,opacity:.43},null,layer);
+    const alpha=clamp01((move-.86)/.14);
+    row(67,'−  Other income',Math.min(S.other,S.monthly)*12,alpha);
+    el('line',{x1:left,x2:right,y1:91,y2:91,stroke:C.ink,opacity:.24*alpha},null,layer);
+    row(117,'From your savings',m.W,result);
+  } else {
+    text(left+9,62,'Your savings cover all your spending.',width-18,{fill:C.muted,opacity:result});
+  }
+  if(!m.W && move===1) {
+    text(g.W/2,Math.max(165,g.H*.56),'Other income covers all your spending.',width,{'text-anchor':'middle',opacity:result});
+    return;
+  }
+  const key=(x,color,label,alpha,w,dashed)=>{
+    el('rect',{x,y:g.H-26,width:11,height:11,rx:2,fill:color,opacity:alpha,...(dashed?{stroke:YR.goldEdge,'stroke-dasharray':'2 2'}:{})},null,layer);
+    text(x+17,g.H-15,label,w-19,{'font-weight':600,opacity:alpha,fill:C.muted});
+  };
+  const col=Math.min(140,width/2);
+  if(m.W)key(left,YR.blue,'From savings',1,col,false);
+  if(m.W && m.N>1 && m.rr>0)key(left+col,YR.gold,'From returns',growth,col,true);
+}
 function yrsDraw(g, opts = {}) {
   const sv = $('yrs');
   sv.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
@@ -1983,7 +2145,21 @@ function yrsDraw(g, opts = {}) {
   const grow = opts.grow || (() => 1), labelA = opts.labelA ?? 1, firstA = opts.firstA ?? 1, f = yrsFrac(), pull = opts.pull ?? (idx >= 3 ? 1 : 0);
   const discOf = opts.disc || (() => (idx >= 3 ? 1 : 0)), m = model(), rr = m.rr;
   const dk = k => Math.pow(1 + rr, -k);
-  const over = idx >= 3 && rr < 0 ? f + (1 - f) * dk(g.n - 1) : 1;
+  const over = idx >= 3 && rr < 0 ? 1 + (1 - f) * (dk(g.n - 1) - 1) * (opts.scale ?? 1) : 1;
+  const q4=idx===3 && opts.phase!=='hold';
+  const move=opts.move ?? 1;
+  if(q4 && f<1) {
+    const final=savingsFrame(g,f);
+    const u=opts.layout ?? 1;
+    // Interpolate the visible height, even when income covers almost the whole budget.
+    g={...g,base:g.base+(final.base-g.base)*u,bh:(g.bh*(1-u)+final.bh*(1-f)*u)/(1-f*pull)};
+  }
+  if(q4 && !m.W && move===1) {
+    intro('');
+    annualBreakdown(g,m,move,opts.result);
+    sv.setAttribute('aria-label',incomeCaption(m));
+    return;
+  }
   const bh0 = g.bh / Math.max(1, over);
   el('line', { x1: g.pl - 6, x2: g.W - g.pr + 6, y1: g.base, y2: g.base, stroke: YR.axis, 'stroke-width': 1.5 }, null, sv);
   for (let k = 0; k < g.n; k++) {
@@ -1995,7 +2171,15 @@ function yrsDraw(g, opts = {}) {
     const lift = gh * (1 - pull);
     if (blueFull - blue > 0.3) el('rect', { x: x + .5, y: g.base - lift - blueFull + .5, width: Math.max(0, g.bw - 1), height: Math.max(0, blueFull - blue - 1), fill: YR.gold, stroke: YR.goldEdge, 'stroke-width': 1, 'stroke-dasharray': '2 2', opacity: a * Math.min(1, d * 1.5) }, null, sv);
     if (blue > 0) el('rect', { x, y: g.base - lift - blue, width: g.bw, height: blue, fill: YR.blue, opacity: a }, null, sv);
-    if (gh > 0 && pull < 1) el('rect', { x: x - (x - g.pl) * pull, y: g.base - gh, width: g.bw, height: gh, fill: YR.grey, opacity: a * (1 - pull) }, null, sv);
+    if (gh>0 && !q4) el('rect',{x,y:g.base-gh,width:g.bw,height:gh,fill:YR.grey,opacity:a},null,sv);
+  }
+  if(q4 && f>0 && move<1) {
+    const home=yrsGeom(), h=home.bh*f;
+    for(let k=0;k<g.n;k++){
+      const w=g.bw+(g.slot-g.bw)*move;
+      el('rect',{x:g.x(k)-(w-g.bw)/2,y:(home.base-h)*(1-move)+43*move,width:w,
+        height:h+(36-h)*move,fill:YR.grey,opacity:1-.57*move},null,sv);
+    }
   }
   const ages = [];
   const every = g.slot < 6 ? 10 : 5;
@@ -2005,13 +2189,21 @@ function yrsDraw(g, opts = {}) {
     const cx = a === m.end ? g.pl + g.slot * g.n : g.x(a - m.retire) + g.bw / 2;
     el('text', { x: cx, y: g.base + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.muted, 'font-family': FONT }, a, sv);
   });
-  const separate = idx >= 3, showingGrowth = separate && opts.phase !== 'income';
-  const caption = !separate ? `You have ${m.N} ${m.N === 1 ? "year" : "years"} to cover, from age ${m.retire} to ${m.end}. Each bar represents one year.` :
-    showingGrowth ? returnCaption(m) : incomeCaption(m);
-  intro(caption, f > 0 && pull < .9, m.W > 0, showingGrowth && rr > 0 && m.W > 0 && m.N > 1, labelA);
-  const top = g.base - bh0 * (1 - f * pull);
-  const title = yearlyTitle(m, separate && (pull >= .5 || f === 0));
-  if (labelA > 0) fitText(el('text', { x: g.pl, y: top - 12, 'font-size': g.W < 420 ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: labelA }, title, sv), g.W - g.pl - g.pr);
+  if(q4) {
+    intro('');
+    annualBreakdown(g,m,move,opts.result,opts.growth);
+    const desc = `Total spending: ${money(S.monthly*12)} a year. ${incomeCaption(m)} ${returnCaption(m)}`;
+    if(sv.getAttribute('aria-label')!==desc) sv.setAttribute('aria-label',desc);
+    return;
+  }
+  const separate = idx >= 3 && opts.phase !== 'hold';
+  const showingGrowth = separate && !opts.phase;
+  const spent = `Spending: ${money(S.monthly * 12)} a year for ${m.N} ${m.N === 1 ? "year" : "years"}`;
+  const caption = opts.message || (!separate ? spent : returnCaption(m));
+  intro(caption, f > 0 && (pull < .9 || !m.W), m.W > 0, showingGrowth && rr > 0 && m.W > 0 && m.N > 1, labelA);
+  const top = g.base - bh0 * (1 - f * pull * (m.W ? 1 : 0));
+  const title = separate ? yearlyTitle(m, !!m.W && (pull >= .85 || f === 0)) : spent;
+  if (labelA > 0) fitText(el('text', { x: g.pl, y: top - 12, 'font-size': (g.W < 420 ? 14 : 16) + (separate ? 0 : 3), 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: labelA }, title, sv), g.W - g.pl - g.pr);
   const desc = `${money(S.monthly * 12)} in annual spending from age ${m.retire} to ${m.end}. ${incomeCaption(m)}${showingGrowth && m.W ? ' ' + caption : ''}`;
   if (sv.getAttribute('aria-label') !== desc) sv.setAttribute('aria-label', desc);
 }
@@ -2020,14 +2212,14 @@ function yrsDraw(g, opts = {}) {
 // Phase 2 (pile): that mass piles up toward the retirement date, right to left, into the balance curve.
 // Phase 3 (lbl): only now does the dollar axis, the target and the working side appear.
 function tgtGeom() {
-  const g = yrsGeom(), m = model();
+  const m = model(), g = m.W ? savingsFrame(yrsGeom(),yrsFrac()) : yrsGeom();
   const f = yrsFrac(), rr = m.rr, dk = k => Math.pow(1 + rr, -k);
   const over = rr < 0 ? f + (1 - f) * dk(g.n - 1) : 1;
   const bh0 = g.bh / Math.max(1, over);
   const px1 = bh0 / Math.max(1, S.monthly * 12);
   const maxV = Math.max(m.T, S.guessed && S.guess > 0 ? S.guess : 0, 1);
-  // Leave headroom above the target for the spending key (2 or 3 rows).
-  const keyTop = g.W < 440 ? 150 : 130;
+  // Leave room for the age divider and target label.
+  const keyTop = 84;
   const px2 = m.T > 0 ? Math.max(40, g.H - 34 - keyTop) / maxV : px1;
   const raw = maxV / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
   const step = [1, 2, 2.5, 5, 10].map(c => c * mag).find(c => c >= raw);
@@ -2102,7 +2294,7 @@ function tgtDraw(t, o = {}) {
     const a0 = Math.ceil(t.A0);
     for (let a = a0; a <= m.retire; a++) wd += (a === a0 ? 'M' : 'L') + xF(a).toFixed(1) + ',' + yF(m.T * grow(a)).toFixed(1) + ' ';
     el('path', { d: wd, fill: 'none', stroke: C.muted, 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round', opacity: .8 * lbl }, null, sv);
-    const sep = t.W < 440 ? 107 : 85;
+    const sep = 34;
     el('line', { x1: rx, x2: rx, y1: sep, y2: t.base, stroke: C.muted, 'stroke-dasharray': '2 4', opacity: .7 * marker }, null, sv);
     const hd = { 'font-size': 11, 'font-weight': 700, 'letter-spacing': '.08em', fill: C.muted, opacity: lbl };
     if (rx > 84) txt(rx - 8, sep - 4, 'WORKING', { ...hd, 'text-anchor': 'end' });
@@ -2130,15 +2322,12 @@ function tgtDraw(t, o = {}) {
 
   // The spot at the retirement date appears before any dollar amounts.
   if (early > 0) {
-    intro(returnCaption(m), false, m.W > 0, m.rr > 0 && m.W > 0 && m.N > 1, early);
-    fitText(txt(t.pl, t.base - t.bh0 * (1 - t.f) - 12, yearlyTitle(m, true), { 'font-size': t.W < 420 ? 14 : 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: early }), t.W - t.pl - t.pr);
-  } else if (!lbl) {
+    intro('');
+    annualBreakdown(t,m,1,1,1,early);
+  } else if (!lbl && !marker) {
     intro(`Combining ${m.N} ${m.N === 1 ? 'year' : 'years'} of withdrawals into one starting balance.`);
   } else {
-    const message = `Each year, you spend ${money(W$ + grey$)} in total. ` +
-      (W$ && grey$ ? `${money(W$)} comes from savings and ${money(grey$)} from other income.`
-       : W$ ? 'It all comes from savings.' : 'Other income covers it all.');
-    intro(message);
+    intro('');
   }
   if (marker > 0) el('circle', { cx: rx, cy: yF(m.T), r: 5.5 * marker, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5, opacity: marker }, null, sv);
   const answer = o.answer ?? lbl;
@@ -2195,6 +2384,7 @@ function tgtAnimate() {
   frame(t0);
 }
 function yrsFinal() {
+  showReturnLesson();
   cancelAnimationFrame(yrsRaf); yrsRaf = 0;
   if (idx === REVEAL) tgtFinal(); else yrsDraw(yrsGeom());
   motionControl(false);
@@ -2226,23 +2416,30 @@ function yrsFromStack() {
   };
   frame(t0);
 }
+function showReturnLesson(opacity=1) {
+  const question = slides[3];
+  question.dataset.waiting = String(opacity === 0);
+  question.style.setProperty('--lesson-opacity', opacity);
+}
 function yrsGrowIn() {
-  const g = yrsGeom(), t0 = performance.now(), m = model();
-  const pullTime = yrsFrac() ? 1150 : 0, pause = pullTime ? 1550 : 0;
-  const growthTime = m.W > 0 && m.rr !== 0 && m.N > 1 ? 1850 : 0;
-  const ease = t => t * t * (3 - 2 * t);
+  const t0 = performance.now(), m = model(), f = yrsFrac();
+  const readAt=f ? 5900 : 2100, growAt=readAt+1800;
+  const canGrow=m.W>0 && m.rr!==0 && m.N>1;
+  const ease=t=>{const x=clamp01(t);return x*x*(3-2*x)};
   cancelAnimationFrame(yrsRaf);
-  const frame = now => {
-    const T = Math.max(0, now - t0), growthT = T - pullTime - pause;
-    const pull = pullTime ? ease(clamp01(T / pullTime)) : 1;
-    const initialHeight = Math.min(Math.max(45, g.H - g.pt - 34), 230);
-    const position = { ...g, base: g.base + (g.pb - 34) * (1 - pull), bh: initialHeight + (g.bh - initialHeight) * pull };
-    yrsDraw(position, {
-      phase: growthT < 0 ? 'income' : 'growth',
-      pull,
-      disc: k => ease(clamp01((growthT - 280 - 720 * k / g.n) / 850)),
+  const frame=now=>{
+    const t=Math.max(0,now-t0), hold=f>0 && t<1100;
+    const move=f ? ease((t-1450)/2800) : 1;
+    const layout=f ? ease((t-2450)/1800) : ease(t/1250);
+    showReturnLesson(ease((t-readAt)/650));
+    yrsDraw(yrsGeom(),{
+      phase:hold?'hold':'breakdown',move,layout,pull:layout,
+      result:ease((t-(f?4250:450))/700),
+      growth:ease((t-growAt)/550),scale:ease((t-growAt)/1250),
+      disc:k=>ease((t-growAt-300-1050*k/m.N)/1400)
     });
-    if (growthT < growthTime) yrsRaf = requestAnimationFrame(frame); else yrsFinal();
+    if(t<(canGrow?growAt+2750:readAt+700)) yrsRaf=requestAnimationFrame(frame);
+    else yrsFinal();
   };
   frame(t0);
 }
@@ -2274,13 +2471,15 @@ function wrkCaption(i, d) {
   if (i === 5) return `${n} ${n === 1 ? 'year' : 'years'} to save, age ${S.age} to ${m.retire}`;
   if (i === 6) return saved > 0 ? `You have ${money(saved)} saved at age ${S.age}` : `Nothing saved yet at age ${S.age}`;
   if (i === 7) return d.ghost6 ? `Nothing saved yet at age ${S.age}` : `Your current savings could be worth ${short(d.savTot)} at ${m.retire}.`;
+  if (i === 8 && !m.P) return 'No additional savings needed under these assumptions.';
   if (i === 8) return m.emp > 0 ? `Employer contributions could be worth ${short(d.empTot)} at ${m.retire}.` : `No employer contributions in this plan.`;
-  return m.total > 0 ? `Save ${round5(m.total)} a year to reach your target by ${m.retire}` : `What you’ve saved already reaches your target`;
+  return !m.T ? 'Other income covers your planned spending' : m.total > 0 ? `You save ${round5(m.own)} a year${m.emp ? ', and your employer adds '+round5(m.emp)+' a year' : ''}` : 'Your current savings are projected to cover your target';
 }
 function wrkDraw(d, lv) {
   const sv = $('yrs'), r = sv.getBoundingClientRect();
   const W = r.width, H = r.height, compact = W < 500, plF = compact ? 46 : 62, pr = compact ? 15 : 22, base0 = H - 34;
-  const top = idx >= PLAN ? (W < 370 ? 166 : 144) : (compact ? 108 : 92);
+  const annualSpend = S.monthly * 12, otherUsed = Math.min(S.other, S.monthly) * 12;
+  const top = idx >= PLAN ? (W < 380 ? 188 : 166) : (compact ? 108 : 92);
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
   sv.replaceChildren();
   const L = (a, b, u) => a + (b - a) * u, c01 = v => Math.min(1, Math.max(0, v));
@@ -2328,10 +2527,10 @@ function wrkDraw(d, lv) {
     const op = c01(ret * 5), end = pts[pts.length - 1];
     if (d.total > 0) {
       const line = pts.map(([x,y], j) => `${j ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-      el('path', { d: `${line} L${end[0]},${base} L${peakX},${base} Z`, fill: YR.blue, opacity: op }, null, sv);
+      el('path', { d: `${line} L${end[0]},${base} L${peakX},${base} Z`, fill: "#A8C9DF", opacity: op }, null, sv);
       el('path', { d: line, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: op }, null, sv);
     }
-    el('line', { x1: peakX, x2: peakX, y1: yV(d.total) - 22, y2: base, stroke: C.line, 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: op }, null, sv);
+
   }
   // Working years, bottom to top: initial savings (navy), employer (sky), annual savings (teal), growth (gold) on top.
   for (let k = 0; k <= n; k++) {
@@ -2351,13 +2550,20 @@ function wrkDraw(d, lv) {
     });
   }
 
+  if (both && ret > 0) {
+    el('line',{x1:peakX,x2:peakX,y1:top-7,y2:base,stroke:C.ink,
+      'stroke-width':1.5,'stroke-linecap':'round','stroke-dasharray':'1 4',opacity:.62*c01(ret*5)},null,sv);
+  }
   el('line', { x1: plF - 6, x2: axX + 6, y1: base, y2: base, stroke: YR.axis, 'stroke-width': 1.5 }, null, sv);
 
   // Nothing to grow yet: say so plainly instead of drawing empty or faded bars.
   const emptyOp = at('ghost', 0);
   if (emptyOp > .01) {
-    const cx = (plF + R) / 2, cy = (yV(m.T) + base) / 2;
-    const [h1, h2, h3] = idx >= 8 ? ['No savings or employer money yet', 'Your yearly savings will build', 'everything, starting next.'] : ['You’re starting from $0', 'There’s nothing to grow yet. Your employer', 'and yearly savings come next.'];
+    const cx = (plF + R) / 2, cy = (top + base) / 2;
+    const [h1,h2,h3] = !m.T ? ['Spending covered','Your other income covers','your planned spending.'] :
+      idx === 8 ? ['Starting from $0','Next, see how much','to save each year.'] :
+      idx === 7 ? ['Starting from $0','Your return will apply','to new contributions.'] :
+      ['Starting from $0','Enter any savings you have','or leave this amount at zero.'];
     txt(cx, cy - 8, h1, { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: emptyOp });
     txt(cx, cy + 14, h2, { 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, opacity: emptyOp });
     txt(cx, cy + 31, h3, { 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, opacity: emptyOp });
@@ -2405,7 +2611,7 @@ function wrkDraw(d, lv) {
   const tg = at('tgt', 0), ty = yV(m.T);
   if (tg > 0) {
     el('line', { x1: plF, x2: L(plF, R, tg), y1: ty, y2: ty, stroke: C.ink, 'stroke-width': 1.5, 'stroke-dasharray': '6 4', opacity: .85 }, null, sv);
-    fitText(txt(idx >= PLAN ? (compact ? 14 : plF) : plF, idx >= PLAN ? top - 72 : ty - 8, `Your target: ${money(Math.round(m.T / 1000) * 1000)}`, { 'font-size': compact ? 14 : 15, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: tg, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }), R - plF);
+    fitText(txt(idx >= PLAN ? (compact ? 14 : plF) : plF, idx >= PLAN ? top - 94 : ty - 8, `Your target: ${money(Math.round(m.T / 1000) * 1000)}`, { 'font-size': compact ? 14 : 15, 'font-weight': 700, fill: C.ink, 'font-family': SERIF, opacity: tg, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }), R - plF);
     const yo = at('you', n) || 0;
     // Put the contribution split and withdrawal amount in the header, away from the curve.
     if (idx >= PLAN && yo > 0) {
@@ -2413,8 +2619,20 @@ function wrkDraw(d, lv) {
       const narrowPlan = width < 350;
       const lab = { 'font-size': narrowPlan ? 12 : 13, 'font-weight': 600, fill: C.ink, opacity: tg * yo };
       const split = width * .53;
-      const label = (row, str, right=false) => fitText(txt(right ? R : left, top - 49 + row * 18, str,
-        right ? {...lab, 'text-anchor':'end', opacity:c01((ret-.3)/.5)} : lab), (right ? width-split : split)-6);
+      const heading = {...lab, 'font-size':narrowPlan?12:14, 'font-weight':700};
+      const revealRight=c01((ret-.15)/.45);
+      fitText(txt(left,top-69,narrowPlan?'Before retirement':'Saving for retirement',heading),split-7);
+      fitText(txt(R,top-69,narrowPlan ? `From age ${aR}` : `Spending from age ${aR}`,
+        {...heading,'text-anchor':'end',opacity:revealRight}),width-split-6);
+      const label = (row, str, right=false, savings=false) => {
+        const y = top - 49 + row * 18;
+        const opacity = c01((ret-.3)/.5);
+        const limit = (right ? width-split : split)-6-(savings ? 15 : 0);
+        const line = fitText(txt(right ? R : left, y, str,
+          right ? {...lab, 'font-weight':row===2?700:600, 'text-anchor':'end', opacity} : lab), limit);
+        if (savings) el('rect',{x:R-Math.min(line.getComputedTextLength(),limit)-15,
+          y:y-9,width:10,height:10,rx:2,fill:'#A8C9DF',stroke:C.ink,'stroke-width':.8,opacity},null,sv);
+      };
       if (m.total > 0) {
         label(0, narrowPlan ? 'You save' : `You save ${round5(m.own)} a year`);
         if (narrowPlan) label(1, `${round5(m.own)} a year`);
@@ -2423,12 +2641,13 @@ function wrkDraw(d, lv) {
         label(0, 'Current savings');
         label(1, 'cover your target');
       }
-      if (m.W > 0) {
-        label(0, narrowPlan ? `From age ${aR}` : `From age ${aR}, you withdraw`, true);
-        label(1, narrowPlan ? `Withdraw ${money(m.W)}/yr` : `${money(m.W)} a year`, true);
+      if (m.W > 0 && otherUsed > 0) {
+        label(0, `${money(m.W)} from savings`, true, true);
+        label(1, `${money(otherUsed)} other income`, true);
+        label(2, `${money(annualSpend)} a year`, true);
       } else {
-        label(0, 'Other income covers', true);
-        label(1, 'your spending', true);
+        label(0, `${money(annualSpend)} a year`, true);
+        label(1, m.W > 0 ? 'from savings' : 'from other income', true, m.W > 0);
       }
       if (expand > 0 && d.total > 0) {
         el('circle', { cx: peakX, cy: yV(d.total), r: 4.5, fill: 'white', stroke: C.ink, 'stroke-width': 2, opacity: expand }, null, sv);
@@ -2498,7 +2717,7 @@ function wrkDraw(d, lv) {
   });
   const cap = wrkCaption(idx, d);
   if (idx !== 5 && idx < PLAN) fitText(txt(keyX, 46 + ly, cap, { 'font-size': 13, fill: C.muted, opacity: grid }), R - keyX);
-  sv.setAttribute('aria-label', idx >= PLAN ? `${cap}. Projected savings at age ${aR}: ${money(d.total)}. Withdrawals of ${money(m.W)} a year until age ${m.end}.` : cap);
+  sv.setAttribute('aria-label', idx >= PLAN ? `${cap}. Projected savings at age ${aR}: ${money(d.total)}. The light blue area shows the remaining balance in retirement. Annual spending of ${money(annualSpend)} until age ${m.end}, with ${money(m.W)} from savings and ${money(otherUsed)} from other income.` : cap);
 }
 let flashAt = -1e9, flashRaf = 0;
 // Displayed ages for the Q1 timeline, eased toward the answers whenever they change.
@@ -2597,7 +2816,7 @@ function wrkAnimate(i) {
 // One control follows the active chart. Replaying never changes answers or progress.
 function canReplay(i) {
   if (reduce || !S.spendSet || S.monthly <= 0) return false;
-  if (i === 3) return yrsFrac() > 0 || (model().rr !== 0 && model().N > 1);
+  if (i === 3) return true;
   if (i === REVEAL) return model().W > 0;
   if (i === 7) return S.saved > 0;
   if (i === 8) return model().emp > 0;
@@ -2612,6 +2831,7 @@ function motionControl(playing) {
   $('motion-text').textContent = playing ? 'Skip animation' : 'Replay animation';
 }
 function stopMotion() {
+  showReturnLesson();
   cancelAnimationFrame(yrsRaf); cancelAnimationFrame(wrkRaf); cancelAnimationFrame(flashRaf);
   yrsRaf = wrkRaf = flashRaf = 0;
   targetPending(false);
@@ -2697,9 +2917,71 @@ function drawReview(i,prev) {
   }
 }
 reviewToggle.addEventListener('click',()=>{ reviewOpen=!reviewOpen; drawReview(idx,-1); });
+const editKeys=['monthly','other','retire','end','retReturn','inflation'];
+let originalAnswers=null;
+const editHint=$('edit-hint');
+function editStatus(msg=''){
+  editHint.textContent=msg || 'Edit any value to update your target.';
+  editHint.classList.toggle('error',!!msg);
+}
+function fillEditor(){
+  const m=model();
+  for(const key of editKeys){
+    const field=$('adjust-'+key), v=key==='retire'||key==='end'?m[key]:S[key];
+    field.value=key==='monthly'||key==='other'?Math.round(v).toLocaleString('en-US'):String(v);
+    field.style.width=(field.value.length+.35)+'ch';
+  }
+}
+function applyEditor(values){
+  clearTimeout(chartTimer);
+  if(yrsRaf)finishMotion();
+  const before=model().T;
+  for(const [k,v] of Object.entries(values)){ S[k]=v;scenEdited(k,v); }
+  S.spendSet=true;
+  syncInputs();fillEditor();editStatus();refresh();
+  if(!reduce && model().T!==before){
+    for(const node of [document.querySelector('.target-amount'),$('yrs')]){
+      node.animate?.([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+    }
+  }
+}
+for(const key of editKeys){
+  const field=$('adjust-'+key), cash=key==='monthly'||key==='other', rate=key==='inflation'||key==='retReturn';
+  field.addEventListener('focus',()=>field.select());
+  field.addEventListener('input',()=>{
+    clearTimeout(chartTimer);
+    if(cash)formatMoneyInput(field);
+    field.style.width=(Math.max(1,field.value.length)+.35)+'ch';
+    const raw=field.value.replace(/,/g,'').trim(),v=Number(raw);
+    const [lo,hi]=LIMITS[key]||[key==='monthly'?1:0,rate?20:MONEY_MAX[key]];
+    if(!(rate ? /^\d*\.?\d+$/ : /^\d+$/).test(raw)||v<lo||v>hi)
+      return editStatus('Enter '+lo.toLocaleString('en-US')+' to '+hi.toLocaleString('en-US')+(rate?'%.':'.'));
+    if(key==='retire' && (v<=S.age||v>=model().end))return editStatus('Retirement must be after your current age and before savings end.');
+    if(key==='end' && v<=model().retire)return editStatus('Choose an age after retirement.');
+    editStatus();
+    chartTimer=setTimeout(()=>{if(idx===REVEAL)applyEditor({[key]:v});},350);
+  });
+  field.addEventListener('blur',()=>{
+    clearTimeout(chartTimer);
+    if(idx!==REVEAL)return;
+    const raw=field.value.replace(/,/g,'').trim();
+    if(editHint.classList.contains('error')) {fillEditor();editStatus();return;}
+    if(Number(raw)!==S[key]) applyEditor({[key]:Number(raw)});
+    else fillEditor();
+  });
+  field.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){clearTimeout(chartTimer);fillEditor();editStatus();field.blur();}
+    if(e.key==='Enter')field.blur();
+  });
+}
+$('restore-values').addEventListener('click',()=>{if(originalAnswers)applyEditor(originalAnswers)});
 function setIndex(i) {
   if (i === idx) return;
+  if(i===CHANGE) planBaseline={...S};
   const previousIndex = idx;
+  if(previousIndex===CHANGE && i!==CHANGE){
+    scenOn.clear();scenBase=null;syncScenBtns();scenMessage();
+  }
   const wasBreak = idx >= PLAN;
   idx = i;
   if (i >= PLAN && !wasBreak && !stageSvg.hasAttribute('hidden')) startSweep();
@@ -2713,6 +2995,11 @@ function setIndex(i) {
   document.querySelector('.progress').after(reviewStrip);
   document.querySelector('.dots').after(reviewToggle);
   drawReview(i,previousIndex);
+  $('target-edit').hidden=i!==REVEAL;
+  if(i===REVEAL){
+    if(!originalAnswers)originalAnswers=Object.fromEntries(editKeys.map(k=>[k,S[k]]));
+    fillEditor();editStatus();
+  }
   document.querySelector('.progress').hidden = i === REVEAL || i >= PLAN;
   if (previousIndex >= 0) {
     const title = slides[i].querySelector('h3');
@@ -2734,7 +3021,8 @@ function setIndex(i) {
   $('back').disabled = i === 0;
   $('next').hidden = i === slides.length - 1;
   $('next').disabled = i === slides.length - 1 || (i === 0 && !S.spendSet);
-  $('next').innerHTML = i === REVEAL - 1 ? 'Reveal my target number' : i === REVEAL ? 'Plan how to get there &rarr;' : i === PLAN && CHANGE === PLAN + 1 ? 'Change inputs or explore scenarios &rarr;' : 'Next &rarr;';
+  $('back').textContent=i===CHANGE?'← View updated plan':'← Back';
+  $('next').innerHTML = i === REVEAL - 1 ? 'Reveal my target number' : i === REVEAL ? 'Plan how to get there &rarr;' : i === PLAN - 1 ? 'See my savings plan &rarr;' : i === PLAN && CHANGE === PLAN + 1 ? 'Change inputs or explore scenarios &rarr;' : 'Next &rarr;';
   setHead(activeName);
   updateText(model());
   setViz(i);
@@ -2787,10 +3075,65 @@ document.querySelectorAll('.info').forEach(b => b.addEventListener('click', () =
   b.setAttribute('aria-expanded', open); note.hidden = !open;
 }));
 </script>
-<footer class="site-foot">
-  <div class="site-w">
-    <div><b>PINECONE</b><span>Free personal finance education from the Stanford Initiative for Financial Decision-Making.</span></div>
-    <nav aria-label="Footer"><a href="#">Topics</a><a href="#">Tools</a><a href="#">About IFDM</a></nav>
+<footer class="site-footer design">
+  <div class="shell">
+    <div class="footer-links">
+      <a class="lockup" href="https://ifdm.stanford.edu/" aria-label="Stanford Initiative for Financial Decision-Making">
+        <svg viewBox="0 0 257 62.84" aria-hidden="true">
+          <text x="0" y="42" textLength="105" lengthAdjust="spacingAndGlyphs" font-family="Georgia,Times New Roman,serif" font-size="31.5" fill="#8c1515" letter-spacing="-1.1">Stanford</text>
+          <path d="M111 15V47.5" stroke="#555" stroke-width="1"/>
+          <g font-size="14.6" fill="#151515" font-family="Arial,sans-serif" font-weight="500">
+            <text x="118" y="28" textLength="137" lengthAdjust="spacingAndGlyphs">Initiative for Financial</text>
+            <text x="118" y="44">Decision-Making</text>
+          </g>
+        </svg>
+      </a>
+      <div class="foot-column">
+        <h3>Topics</h3>
+        <button type="button" data-directory="Money basics">Money basics</button>
+            <button type="button" data-directory="Budgeting">Budgeting</button>
+            <button type="button" data-directory="Saving">Saving</button>
+            <button type="button" data-directory="Credit and debt">Credit and debt</button>
+            <button type="button" data-directory="Housing">Housing</button>
+            <button type="button" data-directory="Investing">Investing</button>
+            <button type="button" data-directory="Workplace saving">Workplace saving</button>
+            <button type="button" data-directory="Retirement">Retirement</button>
+      </div>
+      <div class="foot-column calculator-column">
+        <h3>Calculators</h3>
+        <div class="calculator-lists">
+          <div class="foot-column">
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/savings-calculator">Savings</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/debt-calculator">Debt payoff</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/retirement-savings-calculator">Retirement savings</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/mortgage-calculator">Mortgage</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/mortgage-refinancing-calculator">Mortgage refinancing</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/interest-calculator">Interest</a>
+          </div>
+          <div class="foot-column">
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/inflation-impact-calculator">Inflation impact</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/present-value-calculator">Present value</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/compounding-frequency-calculator">Compounding frequency</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators/time-value-money-calculator">Time value of money</a>
+            <a href="https://ifdm.stanford.edu/resourcehub/calculators">All calculators</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-column">
+        <h3>About</h3>
+        <a href="#about">About Pinecone</a>
+        <a href="https://ifdm.stanford.edu/about-us">About IFDM</a>
+        <a href="https://ifdm.stanford.edu/contact">Contact us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">
+        <a href="https://www.stanford.edu/site/terms/">Terms of use</a>
+        <a href="https://www.stanford.edu/site/privacy/">Privacy</a>
+        <a href="https://www.stanford.edu/accessibility">Accessibility</a>
+      </div>
+      <p>Dolore magna aliqua ut enim ad.</p>
+    </div>
   </div>
 </footer>
 <div class="kit-switch" role="radiogroup" aria-label="UI kit (prototype only)"><span>UI kit</span>
